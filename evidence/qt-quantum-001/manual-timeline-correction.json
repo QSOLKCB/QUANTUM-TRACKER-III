@@ -22,7 +22,8 @@
     "manual-correction-unit.log": "c0365a19f5a341ccb1138daeb99247c800eb7572d39727acfaaedad1d800c255",
     "manual-correction-archive.log": "3b1bf68f8afda1cff7a2f033d851676c9eff02e4513d317a39f7b4f097504e27",
     "manual-correction-performance.json": "37b4027947cb7008420bcea24c64d8ae02f41c6e53fa740d3366416beea64c73",
-    "initial-exact-review.md": "bdc35bfa1269106e8f998e7a9d73af8b20c806210d8df63739d35c4456269c1b"
+    "initial-exact-review.md": "bdc35bfa1269106e8f998e7a9d73af8b20c806210d8df63739d35c4456269c1b",
+    "review-correction-changed-files.json": "677ff3bc01f6fa5ddd57a1c15590b3ce46524254ab96b8dcc1deb8bdadd011a6"
   },
   "final_identity": "Post-commit PR/external report"
 }
