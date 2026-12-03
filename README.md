@@ -10,7 +10,7 @@ Classic tracker composition meets Keyjazz, arbitrary binary sample interpretatio
 
 ## Status
 
-**v0.4.0 candidate — SIGNAL FORGE.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. The sample laboratory adds explicit PCM reinterpretation, immutable-source edits, tuning, loops, undo/redo, analysis and original procedural RAW instruments. A strict native IT sample-mode subset now supports bounded import/export and independent Schism validation. SIGNAL FORGE adds worker-rendered conventional instruments, ADSR/voice policies, a channel mixer, bounded effects and spectral monitoring. Quantum instruments remain the next candidate. No public release or deployed demo is claimed.
+**v0.5.0 candidate — QUANTUM FORGE.** The browser tracker supports WAV/raw PCM import, polyphonic keyboard audition, four-channel pattern editing, orders, playback, portable projects and WAV export. RAW FORGE adds explicit PCM reinterpretation, immutable-source edits, tuning, loops, undo/redo and analysis. MODULE HERITAGE admits a strict IT sample-mode subset with independent Schism validation. SIGNAL FORGE adds conventional instruments, ADSR, a mixer, bounded effects and spectral monitoring. QUANTUM FORGE renders TORUS, a simulated three-level state, a finite quantum walk and numeric trajectories into playable samples with reproducibility receipts. These are four stacked review candidates; no public release or deployed demo is claimed.
 
 ## Run locally
 
@@ -27,7 +27,8 @@ Load a sample, play it on the computer keyboard, discover a melody, record it in
 | TRACKER CORE / KEYJAZZ | Candidate: pattern and order editors, audition, step entry and sample-indexed transport; live capture planned |
 | RAW FORGE | Candidate: signed/unsigned 8/16/24/32-bit and float32, endian/stride, waveform selection/edits, tuning, loops, analysis and provenance |
 | SIGNAL FORGE | Candidate: nine synthesis models, ADSR, voice limits, channel mixing, bounded effects and spectral lab |
-| QUANTUM / LATTICE / CHAOS FORGE | Simulated qutrits, quasiperiodic modulation, E8 roots, ternary, nonlinear systems, bytebeat |
+| QUANTUM FORGE | Candidate: TORUS, classical QUTRIT simulation, finite quantum walk, seven trajectory mappings, synchronized bounded state views |
+| LATTICE / CHAOS FORGE | Future: lattice instruments, nonlinear systems and bytebeat; E8/codebook identities have preparation fixtures only |
 | PHOTON FORGE | Synchronized generative visuals, spectral analysis, shaders and mathematical geometry |
 | CODE / PATCH FORGE | Musical languages, expression editor, live coding and graphical routing |
 | PLUGIN FORGE | QAP/QVP contracts, optional WAM/ISF adapters, native interoperability experiments |
@@ -41,6 +42,7 @@ Native VST binaries cannot run directly in the browser. A local, opt-in native V
 
 ## Documentation
 
+- [QUANTUM FORGE and independent numerical laboratory](docs/QUANTUM-FORGE.md)
 - [SIGNAL FORGE](docs/SIGNAL-FORGE.md)
 - [Instrument schema](docs/INSTRUMENT-SCHEMA.md)
 - [Performance observatory](docs/PERFORMANCE-OBSERVATORY.md)

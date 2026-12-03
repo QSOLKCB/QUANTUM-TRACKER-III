@@ -1,0 +1,23 @@
+{
+  "schema": "qt.negative-results.v1",
+  "findings": [
+    {
+      "issue": "4096-value finite trajectory passed input validation but metadata exceeded 64 KiB after rendering",
+      "disposition": "Fixed: 120 KiB descriptor preflight and 128 KiB metadata; roundtrip regression"
+    },
+    {
+      "issue": "Ping-pong voice phase was reported as a PCM frame",
+      "before": "Loop [2,7), report 8 versus next PCM frame 4; fractional regression expected 14/3 but got 16/3",
+      "disposition": "Fixed source-position fold; failed and passed logs retained"
+    },
+    {
+      "issue": "Identical PCM with altered rate/channel layout falsely enabled visual synchronization",
+      "disposition": "Fixed full layout comparison; browser tests preserve manual fallback"
+    }
+  ],
+  "limitations": [
+    "The first local browser-performance attempt could not bind localhost in the restricted sandbox; the authorized local browser run then passed. No application failure was inferred.",
+    "No normalization repair is applied to mask numerical failure.",
+    "Optional density matrix/QEC recovery models remain unimplemented."
+  ]
+}

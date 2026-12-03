@@ -1,0 +1,12 @@
+{
+  "schema": "qt.quantum.artifact-crosscheck.v1",
+  "claimClass": "NUMERICAL SIMULATION / ARTISTIC MAPPING",
+  "pcmFrames": 8000,
+  "stereoChannelsCompared": 2,
+  "maxPCMErrorInt16": 0,
+  "pcmToleranceInt16": 1,
+  "spectrumBins": 513,
+  "maxSpectrumAbsoluteError": 0,
+  "spectrumTolerance": 1e-7,
+  "comparison": "Independent Python direct PM/WAV/DFT against JavaScript generator/analysis; D1 only; host Math and cmath differ"
+}

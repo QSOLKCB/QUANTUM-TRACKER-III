@@ -1,0 +1,189 @@
+{
+  "schema": "qt.milestone.validation.v1",
+  "mission": "QT-QUANTUM-001",
+  "baseline_commit": "ae71a5ee42c931ce5a9c9b603d928892a420a445",
+  "baseline_tree": "c853b11e12fb5ae8934981c6895ea4349d7b14e5",
+  "candidate_identity": "Recorded after commit in PR description and external receipt; not self-referential",
+  "commands": [
+    "python3 scripts/verify_archive.py",
+    "bun test tests",
+    "uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py",
+    "uv run --no-project python scripts/reference_quantum.py --check",
+    "bun scripts/quantum_observatory.js /tmp/qt-quantum-extreme-reproduced.json",
+    "uv run --no-project --with playwright==1.56.0 python scripts/smoke_quantum_performance.py --output /tmp/qt-quantum-browser-performance.json"
+  ],
+  "environment": {
+    "bun": "1.4.5",
+    "uv": "uv 0.13.9 (x86_64-unknown-linux-gnu)",
+    "systemPython": "3.14.4",
+    "labPython": "3.13.14",
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "unit": {
+    "pass": 121,
+    "fail": 0,
+    "assertions": 86910
+  },
+  "browser": {
+    "result": "PASS",
+    "retainedOriginalWAVSHA256": "c337ea8c6345d5fccb84a0c944b232306862b728043939ff57afafee0fe5b951",
+    "coverage": [
+      "All predecessor assertions preserved",
+      "Each mathematical engine rendered and auditioned through real Keyjazz",
+      "Audio-driven state cursor",
+      "Nonfinite trajectory rejected atomically",
+      "Standalone PCM/receipt download and load before regeneration",
+      "Changed rate/channel interpretation falls back to manual model preview"
+    ]
+  },
+  "independent_numerical": {
+    "fixtureSHA256": "ce1e778b9614befc0d7af5ca4d3807d8b29914d755d73414e747303a7fc4edf1",
+    "qutrit": "Independent complex matrix exponential; Cayley second-order convergence, Gram matrix and energy checks",
+    "walk": "Nine independent dense-operator states; all odd ring sizes at maximum step count normalized",
+    "e8": {
+      "integerRoots": 112,
+      "halfRoots": 128,
+      "unique": 240,
+      "squaredNorm": 2
+    },
+    "ternary": {
+      "domain": [
+        33,
+        3
+      ],
+      "cardinality": 99,
+      "midiRange": [
+        14,
+        112
+      ],
+      "exhaustiveForwardInverse": true
+    },
+    "torus": {
+      "independentFrames": 8000,
+      "maximumInt16Error": 0,
+      "spectrumBins": 513,
+      "maximumSpectrumError": 0,
+      "claim": "D1 under recorded environment, not cross-browser D2"
+    }
+  },
+  "review_corrections": [
+    "4096 full-precision trajectory receipt admission now checked before rendering",
+    "Receipt identifies computational work limits",
+    "Ping-pong preview folds phase into source position",
+    "Recipe synchronization requires matching PCM, rate and channels"
+  ],
+  "performance": {
+    "worker_ms": 1263.0,
+    "frames_advanced_while_worker": 61440,
+    "audible_frames_advanced": 60416,
+    "during_worker_status_reports": 30,
+    "held_voice_in_all_reports": true,
+    "geometry_enabled_disabled_median_ms": [
+      16.7,
+      16.7
+    ],
+    "claim": "Observed software progress only; no hardware continuity or timing guarantee"
+  },
+  "archive_tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68",
+  "licence": "Original Apache-2.0 algorithms and fixtures. No donor source or scientific dependency admitted.",
+  "limits": [
+    "Classical computational art; no physical discovery, quantum hardware or QEC recovery claim",
+    "Real-symmetric closed-state Hamiltonian only; no density-matrix model",
+    "Direct phase modulation and pitch transposition can alias",
+    "Four seconds maximum; stored int16 stereo; seed reserved, no random draws in these engines",
+    "State display is delayed snapshot telemetry; latest voice only; not sample-accurate video",
+    "No full lattice/chaos/photon/plugin implementation",
+    "Hardware listening, physical latency and cross-browser D2 remain unmeasured"
+  ],
+  "owner_checklist": [
+    "Render TORUS, QUTRIT, WALK and trajectory presets",
+    "Play and release chords; test Panic and focus loss",
+    "Tune and loop a sample in RAW; assign SIGNAL ADSR",
+    "Enter a melody and play the arrangement",
+    "Save standalone instrument and full project; reopen without regeneration",
+    "Inspect recipe, scientific plot and state previews"
+  ],
+  "sourceSHA256": {
+    "css/tracker.css": "4ce811726c3d668311433ad845ec0941f7e8b86032f7d87aabaa1b1cc3c4e8ac",
+    "index.html": "fb132d2fc349e68a746cf802e1ffa3507ffc0150a5aba289430aacb5646450ec",
+    "scripts/performance_observatory.js": "42fd8b438a6e1126cbf90ea371a3d273939724cbdc786383ef790ca544433ada",
+    "scripts/quantum_observatory.js": "5c79aacffe5eb0e2e9973ef8b90c3da34499aeb22abaa0f776260fab023f9711",
+    "scripts/reference_quantum.py": "4846d43fc53da92933cc841950fc6d9e4f3a9e51c38ee4dc264f1a7e148b3ab7",
+    "scripts/reference_raw.py": "0d19a0531cb6a762ec247e8ec42d9388dedd944fd6ce729143a152e614d5db1d",
+    "scripts/reference_signal.py": "95e0ba31798de936839cc6c3f7d59fda2786bbbc1cb08ca48eb38f27f28a1d2c",
+    "scripts/smoke_browser.py": "2d2f4f52dcefa9fba10723fcd5658ffaf1c9f8c425b19eee32cf433e100493c1",
+    "scripts/smoke_performance.py": "39bd533f46eba16a8223359679e669ce2b1131f6bbe8f2e396097957c547018e",
+    "scripts/smoke_quantum_performance.py": "9ad8c6f3873ad78d2bdd30539da39201157515020797f92746d2b00fff4509bb",
+    "scripts/verify_archive.py": "af00d73cb0da0e9e4f7772b4786c3cd3b21e83aaddfd2fd43d60514f4dff12ad",
+    "scripts/verify_it_native.py": "b7794deec0143d36249ca3fde6f8ad683c9783a46c2f04b431e5c801d396629a",
+    "src/app.js": "864d7219de8e70dc41acf0b1d0d1a69d92c06f16b6d25eeb047d4b75258990b5",
+    "src/engine.js": "4d987a46ed5638b4bc01145e680bb95bcbb447df79af234a073559e129531cbc",
+    "src/export-worker.js": "349f026cff421bd9e012b8c38506ebbc43d8265965dcdf8e2b9d37757845f274",
+    "src/generator-contract.js": "69ae3628f4121a040f7c91fb0acc835d1cc77a72ddf6618cd9f80f1882e8f306",
+    "src/generator-worker.js": "a7c2cd71c2f9a61ba58323885def2908bf1982683e1bf097827c524f75772b95",
+    "src/it.js": "c31db8c8e7edc5e24b4c87efd820f53a38ebd9238ae1db744f6b865bc68668cb",
+    "src/model.js": "a921b19c62c1f755bb6401f56e4bb4456c95f34254fe477cb1fdff39f3e2f1e5",
+    "src/quantum-ui.js": "1eea07ec9e18b94cd948186aec9f3466f8ac54c7f9dd3c545664a55254336ec0",
+    "src/quantum.js": "6f061444246f60a9955f982dc95f7b1d87cf2192e2ae2e9b6fa7cdd313a67f63",
+    "src/raw-forge.js": "c2dcecc67cfd283f90099a28369af420f5a57419b0500943f63f390c0596ef97",
+    "src/raw-ui.js": "066de4885df409f1962ffa3e312c3b6be053f71ee6317dbaf2dd14f497372c66",
+    "src/samples.js": "06b87cdb50c7f9a725056aea2775d27b346ab88344ad766ce4952145ecd9a6f9",
+    "src/signal-ui.js": "60baa4cf6ba86a0a134f0d422d830d7ed3c3735e15ccaad2c361ec738280f20b",
+    "src/signal-worker.js": "fc6248ddf2453b07954bb21417943b76fdce953fd85c7e2e005f90de9c2ff1e1",
+    "src/signal.js": "c03bdc4aaedc2a65ea0d07776aa74f82d317ab9840d7d654b4a3b6ef07707138",
+    "src/worklet.js": "b7a6fbbfe561d29a91c2c314415363e4994890a50c91f8ecb3845fd6a0e1eef7",
+    "tests/fixtures/it/empty32.it": "a571ee66a1c734714817f6a8620690839ecd1fceedb4dee7eb2c7b56312945b3",
+    "tests/fixtures/it/malformed-offset.it": "224cd4249419c6ce83787eaffd8d8f9697829ea1f03ff536d7b0f08eedc11c31",
+    "tests/fixtures/it/mono-mask-reuse.it": "25a117386ff66b80a714e2d05fdbdf53904ec7e7ac3585dfcda64fa42400d551",
+    "tests/fixtures/it/mono-signed8.it": "d6794d6b29d6099ca5dae64efe5ea8f1b7a53ddc00bac622c973e63c4911f53e",
+    "tests/fixtures/it/multiple-orders.it": "51722b48837425f719f67f75e9d19fe3bd4210f356ba40d4ebec007e93dad8ad",
+    "tests/fixtures/it/pingpong.it": "25fca931c43909253cff89842a2e4e8034bacd4ca282495bfb029cc32042ea32",
+    "tests/fixtures/it/reference.json": "a6dc2e772f1007594aef40878f17f32c32c5a80caaca43cff1af9562e8f5855f",
+    "tests/fixtures/it/stereo-signed16.it": "3d8ca5f37a2197c783197237fa99d3e32d11802fed7727e3018b7ab0fa20994f",
+    "tests/fixtures/it/stereo-unsigned8.it": "529e9f3f1aec7e0fe2a240b5e70844bffdd89995147b6d4d729119495883a88e",
+    "tests/fixtures/it/truncated.it": "fa0de5f1bcfad240cff192dfcff14d846beb4d8b9f8d8dc2029c10476401c0ac",
+    "tests/fixtures/it/unsupported-instrument-mode.it": "5670fbc60bd9be5b433fc1dcfef3e9b3859668237ad1226a4767bc4defdf2bb1",
+    "tests/fixtures/it/unsupported-tempo-effect.it": "0de364d675a3fd984189aa69020df10d0bcd315895cf83b71ed5bd4fec30d701",
+    "tests/fixtures/quantum-reference.json": "ce1e778b9614befc0d7af5ca4d3807d8b29914d755d73414e747303a7fc4edf1",
+    "tests/fixtures/raw-reference.json": "89739595515ecbe977c637da37bfc94b2ac4269c11ed848a91fe1bbde8f7fbf5",
+    "tests/fixtures/signal-reference.json": "c5819849438c3a940275e785d288f360744a0d99682729aab13df7a81eee0589",
+    "tests/it.test.js": "1f24bcfc73ca8ee15dca620f1a6f4f366c1d9baa07dfec27f60f8c8aef24cf98",
+    "tests/keyjazz.test.js": "16c3e177e5bdcda3c0288c59d6cee071d9497963253f9bc7c7fcf0ced7e293ac",
+    "tests/module-engine.test.js": "5d9e8f7ca0abab69973b65dddaad502d190a06665a334f8306c63835df4eafee",
+    "tests/oracles/module-engine.js": "b91e1b9144df7619c317980679645af57bc0d7d769bba63c985b10d283ea3ee7",
+    "tests/quantum-boundaries.test.js": "0935ba8bcb9427ac9974c1b22bf4fb88bac8d2581f84cea7956e5e79000b556a",
+    "tests/quantum.test.js": "0de366519413e13748c5174c311d032c21c76176aa6dd29472a54f66b9cd6409",
+    "tests/raw-forge.test.js": "920837c67773313af2ccc032f97c98419dfd43e279c5ae61ab70fd924ccd3cbc",
+    "tests/raw-project.test.js": "ef33f5570ef35835bdd18a172db10b4f971ab3915d4f834685d679e9f8c30565",
+    "tests/signal-engine.test.js": "943f96c1f7e9c323fb22ae1649d09e34bfe82e2c2f99625da339480ce9528f84",
+    "tests/signal.test.js": "499bbe198735111f76ad1e82e349dd9c196e233ec1eed088145679df30d12176",
+    "tests/worklet.test.js": "7f4e8cff88e6bafcfe13bb255cf1e6fe80d911602681dd735f61106d76587a43"
+  },
+  "artifacts": {
+    "artifact-crosscheck.json": "0625b940eb01b19bd4490f97f5f13eceed008520a59003bd5735805dab7daf67",
+    "artifact-verification.json": "b1f8b337eff9b01dcddff7e473fefe9dde1ee7bc8ef5085ef03af9927a34e617",
+    "browser-performance.json": "c87205b719bab0615bc9e6b716d6f1df84472cd081293c59d9d98696e172544a",
+    "browser.log": "d9b588ae3e3478152ae231e1deaa7f045801c0fc115c508fefd4c6987b315307",
+    "core-review.md": "806958d1525fdbc473c354c4b930db6d3ac6839d64ce662fd977c2296bf83f46",
+    "extreme-observations.json": "8c9d03b1e88c4a96da2a61eb533f936d71016a919840afdc2346ec9d769e4228",
+    "extreme-reproduction.json": "ebcddc577b3752ee2b3a25132b3001fea934d9ecf8ecd31a41935d813f67926b",
+    "integration-corrected-hashes.json": "89463f88c5b1966f02405eb86f7b7c1c0f837c96aad8bef0cf4f1bdac852d85f",
+    "integration-initial-hashes.json": "2cfa3a3a87191a3aad9be53a9acc03228552bfe5c71f7ad8d116096803e7807f",
+    "integration-review.md": "1a7289f476bf8f30af725c87962ce023bc7669ee51c91181fc5df64d0c2ff65f",
+    "layout-probe.json": "fb0c95fda27c151f5d31c56cf4986e1068466812b0f4af450bb8dc955b61165c",
+    "preview-correction.log": "f3214ad1d658932f1a531e1c564432877e6c52d9e9f2c94826b9695f2bc46c3e",
+    "preview-failure.log": "901d52921b7099eb474578c89fe157d9ea1b28a009d7009144f42899457d441e",
+    "preview-probe.json": "73851d217d7ea1c36ca6e5864087b115dbc802bf15b304c6c61a54626116d41c",
+    "research/SHA256SUMS": "9e4ca01c1c84a8f87e55676113c26cf0d31eeaf548b267f8808e3a2cae2b8329",
+    "research/numerical-arrays.json": "94552d49a88e52cf47f2962dce1daeaa0c537e6747db540cb3d35964d94343a5",
+    "research/parameters.json": "918e0da230c81ab0cd9687a5e22463d82558acddbcf4942315f787f3f43bb254",
+    "research/qutrit-populations.svg": "c4018e1abc2b4c68ee7b9648a1e51ae8c912a0b565aff1e71dc839063002208a",
+    "research/qutrit.csv": "5790507567058fae384548964bc7f4191c644fe3dd8afd8908e8489a4f42d05f",
+    "research/torus-original.wav": "cb5d628d5c0192cc5254bbfba9f11f3df06751fce4a3ab46587306294b0f11a9",
+    "research/torus-spectrum.csv": "f8da3d30dcd785a28b37d5620620d17ca220c55ae079d59c1522c296ad0e2b24",
+    "unit.log": "927cff6b40c789011203e39e82b26a48d655e42dece465b4204035f04f47ef98",
+    "workbench.png": "d49c16b87331697128119a4dce77d9423910b8e637a5290102b61dca0f5af6e6"
+  }
+}

@@ -1,6 +1,6 @@
 # Development and verification
 
-The active v0.1.0 candidate has a dependency-free browser runtime and archive-integrity verification. To verify the foundation from a checkout:
+The active v0.5.0 candidate has a dependency-free browser runtime and archive-integrity verification. To verify preservation from a checkout:
 
 ```sh
 python3 scripts/verify_archive.py
@@ -25,7 +25,7 @@ uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-CI uses uv 0.9.13 and Playwright 1.56.0 for the isolated browser tool; the tool environment is not a fully locked research environment. The smoke test serves only the active app from a temporary subpath. Local browser installation may require OS dependencies. Python reference unit tests beyond browser validation are future work.
+CI uses uv 0.9.13 and Playwright 1.56.0 for the isolated browser tool; the tool environment is not a fully locked research environment. The smoke test serves only the active app from a temporary subpath. Local browser installation may require OS dependencies. Independent standard-library Python references are available for RAW, IT, SIGNAL and QUANTUM; their checked-in numerical fixtures also feed the Bun suite.
 
 ## Evidence
 
@@ -40,3 +40,13 @@ uv run --no-project --with playwright==1.56.0 python scripts/smoke_performance.p
 ```
 
 The Bun benchmark uses Bun's built-in `node:os` compatibility namespace solely for host metadata. This does not add Node/npm as a development or runtime dependency. On the observed Ubuntu 26.04 host, pinned Playwright 1.56 required the Ubuntu24 browser download override; CI remains Ubuntu24 with checksum-pinned Bun1.3.3/uv0.9.13.
+
+QUANTUM laboratory commands:
+
+```sh
+uv run --no-project python scripts/reference_quantum.py --check
+uv run --no-project python scripts/reference_quantum.py --check --artifacts /tmp/qt-quantum-research
+bun test tests/quantum.test.js tests/quantum-boundaries.test.js
+```
+
+The laboratory uses only the Python standard library. Artifact manifests record the executing Python version, parameters, source hashes and output checksums. None is required to play saved instruments. Use `QT_QUANTUM_SCREENSHOT=/tmp/quantum.png` with the browser smoke command to capture the tested workbench.

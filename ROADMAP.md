@@ -1,6 +1,6 @@
 # Roadmap — The Art of Computation
 
-Status: foundation merged; v0.1.0 KEYJAZZ is merged; v0.2.0 RAW FORGE, v0.3.0 MODULE HERITAGE and v0.4.0 SIGNAL FORGE are stacked review candidates. Subsequent milestones remain unaccepted until their own gates pass. Each milestone requires a separate reviewable implementation and evidence PR where appropriate; versions are targets, not published releases.
+Status: foundation and v0.1.0 KEYJAZZ are merged. v0.2.0 RAW FORGE, v0.3.0 MODULE HERITAGE, v0.4.0 SIGNAL FORGE and v0.5.0 QUANTUM FORGE are stacked review candidates in that order. Owner review and musical acceptance remain required. Subsequent milestones remain unimplemented; E8 and ternary fixtures prepare their interfaces only. Versions are targets, not published releases.
 
 | Target | Mission | Acceptance deliverable |
 | --- | --- | --- |

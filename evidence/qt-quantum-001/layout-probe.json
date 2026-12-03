@@ -1,0 +1,9 @@
+{
+  "projectAccepted": true,
+  "storedSampleRate": 16000,
+  "recipeRate": 8000,
+  "matchingPCMHash": true,
+  "sourceFrame": 80,
+  "displayedSourceTime": 0.005,
+  "recipeSourceTime": 0.01
+}

@@ -76,6 +76,30 @@ test("worklet reuses status, bounds outstanding reports and coalesces stalled UI
    qack();qrender(64);expect(q.sent).toHaveLength(3); // stable idle resumes
    expect(left.every(x=>x===0)&&right.every(x=>x===0)).toBe(true);
   }
+
+  // A ping-pong voice stores an unfolded phase. Visual telemetry must report
+  // the reflected fractional source position, using the selected bank index.
+  {
+   const q=new Processor(),qsend=m=>q.port.onmessage({data:m});
+   const qrender=n=>{for(let i=0;i<n;i++)expect(q.process([],outputs)).toBe(true);};
+   const qack=()=>qsend({type:"status-ack",frames:q.sent.at(-1).frames});
+   const source={name:"original fractional preview fixture",rate:8000,channels:1,pcm:Int16Array.from({length:16},(_,i)=>i*1000),root:60,fine:0,loop:{mode:"pingpong",start:1,end:6}};
+   qsend({type:"bank",samples:[sample,source]});qsend({type:"on",slot:3,note:60,sample:1});
+   qrender(1);expect(q.sent).toHaveLength(1);
+   const first=q.sent[0];expect(first.previewSample).toBe(1);
+   // 128*(8000/48000)=21+1/3; phase relative to start is 4+1/3
+   // modulo eight, hence the reflected position is 1+(8-(4+1/3)).
+   expect(first.previewPosition).toBeCloseTo(14/3,10);
+   expect(q.engine.live.voices[3].pos).toBeCloseTo(16/3,10);
+   qrender(64);expect(q.sent).toHaveLength(1);expect(first.previewPosition).toBeCloseTo(14/3,10);
+   qack();qrender(1);expect(q.sent).toHaveLength(2);expect(q.sent[1].previewSample).toBe(1);
+   expect(q.sent[1].previewPosition).toBeGreaterThanOrEqual(1);expect(q.sent[1].previewPosition).toBeLessThanOrEqual(5);
+   expect(q.sent[1].frames-first.frames).toBeGreaterThanOrEqual(2048);expect(q.records[1]).toBe(q.records[0]);
+   qsend({type:"panic"});qrender(16);expect(q.sent).toHaveLength(2); // preserve pending report
+   qack();qrender(1);expect(q.sent).toHaveLength(3);
+   expect(q.sent[2].previewSample).toBe(-1);expect(q.sent[2].previewPosition).toBe(0);expect(q.sent[2].voices).toBe(0);
+   qrender(64);expect(q.sent).toHaveLength(3);qack();qrender(64);expect(q.sent).toHaveLength(3);
+  }
  }finally{
   for(const key of ["AudioWorkletProcessor","sampleRate","registerProcessor"]){
    if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];

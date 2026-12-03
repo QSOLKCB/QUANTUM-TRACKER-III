@@ -249,11 +249,86 @@ def main():
                 page.locator("#effects-apply").click()
                 assert page.locator("#status").inner_text().startswith("Error:")
                 page.locator("#fx-filter-frequency").fill("1200")
+                # QUANTUM FORGE: four classical engines, state snapshots and standalone PCM portability.
+                for preset, engine in [(0, "torus"), (3, "qutrit"), (5, "walk"), (6, "trajectory")]:
+                    count = page.locator("#sample option").count()
+                    page.locator("#quantum-preset").select_option(str(preset))
+                    page.locator("#quantum-rate").fill("8000")
+                    page.locator("#quantum-duration").fill("0.5")
+                    page.locator("#quantum-render").click()
+                    page.wait_for_function("count => document.querySelector('#sample').options.length === count + 1", arg=count)
+                    page.wait_for_function("!document.querySelector('#quantum-render').disabled")
+                    page.locator("#edit").evaluate("el => {if(el.getAttribute('aria-pressed') === 'true') el.click();}")
+                    page.locator("#grid").focus()
+                    page.keyboard.down("z")
+                    page.wait_for_function("document.querySelector('#quantum-clock').dataset.mode === 'audio'")
+                    assert int(page.locator("#quantum-clock").get_attribute("data-frame")) > 0
+                    page.keyboard.up("z")
+                    page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
+                    assert engine in page.locator("#quantum-receipt-preview").inner_text()
+                count = page.locator("#sample option").count()
+                page.locator("#quantum-param-series").fill("[0, 1e309]")
+                page.locator("#quantum-render").click()
+                assert page.locator("#status").inner_text().startswith("Error:")
+                assert page.locator("#sample option").count() == count
+                with page.expect_download() as d:
+                    page.locator("#quantum-save").click()
+                instrument_file = root / "instrument.qt.json"
+                d.value.save_as(instrument_file)
+                instrument_model = json.loads(instrument_file.read_text())
+                assert len(instrument_model["samples"]) == 1
+                instrument = instrument_model["samples"][0]
+                assert instrument["generator"]["descriptor"]["engine"] == "trajectory"
+                assert instrument["original"] == instrument["pcm"]
+                assert hashlib.sha256(base64.b64decode(instrument["pcm"])).hexdigest() == instrument["generator"]["receipt"]["pcmSHA256"]
+                with page.expect_download() as d:
+                    page.locator("#quantum-receipt").click()
+                receipt_file = root / "receipt.json"
+                d.value.save_as(receipt_file)
+                assert json.loads(receipt_file.read_text()) == instrument["generator"]
+                page.once("dialog", lambda dialog: dialog.accept())
+                page.locator("#new").click()
+                page.locator("#project-file").set_input_files(str(instrument_file))
+                page.wait_for_function("document.querySelector('#sample').options.length === 1")
+                # Playback works from stored PCM before any model regeneration.
+                page.locator("#grid").focus()
+                page.keyboard.down("z")
+                page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '1'")
+                page.keyboard.up("z")
+                page.locator("#quantum-load-recipe").click()
+                page.wait_for_function("document.querySelector('#status').textContent.startsWith('Loaded saved recipe')")
+                assert page.locator("#sample option").count() == 1
+                # Identical integer PCM with a different rate/channel layout must
+                # not claim synchronization with the original model timeline.
+                for field, value in [("rate", 16000), ("channels", 1)]:
+                    changed = json.loads(instrument_file.read_text())
+                    changed["samples"][0][field] = value
+                    changed_file = root / ("changed-" + field + ".qt.json")
+                    changed_file.write_text(json.dumps(changed))
+                    page.locator("#project-file").set_input_files(str(changed_file))
+                    page.wait_for_function("document.querySelector('#status').textContent === 'Project opened.'")
+                    page.locator("#quantum-load-recipe").click()
+                    page.wait_for_function("document.querySelector('#status').textContent.includes('rate/channel layout differs')")
+                    page.locator("#grid").focus()
+                    page.keyboard.down("z")
+                    page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '1'")
+                    assert page.locator("#quantum-clock").get_attribute("data-mode") == "manual"
+                    page.keyboard.up("z")
+                    page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
+                page.locator("#quantum-preset").select_option("3")
+                page.locator("#quantum-duration").fill("1")
+                page.locator("#quantum-render").click()
+                page.wait_for_function("document.querySelector('#sample').options.length === 2")
+                page.wait_for_function("!document.querySelector('#quantum-render').disabled")
+                page.locator("#quantum-workbench").scroll_into_view_if_needed()
+                page.locator("#quantum-scrub").fill("500")
+                if os.environ.get("QT_QUANTUM_SCREENSHOT"):
+                    page.locator("#quantum-workbench").screenshot(path=os.environ["QT_QUANTUM_SCREENSHOT"])
                 if os.environ.get("QT_SCREENSHOT"):
                     page.screenshot(path=os.environ["QT_SCREENSHOT"], full_page=True)
                 assert not errors, errors
                 print("Chromium", browser.version, "PCM SHA-256", hashlib.sha256(output.read_bytes()).hexdigest())
-                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection, SIGNAL generation/voices/mix/effects/roundtrip")
+                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection, SIGNAL generation/voices/mix/effects/roundtrip, QUANTUM engines/state/receipts/standalone PCM")
                 browser.close()
         finally:
             server.shutdown()

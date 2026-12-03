@@ -1,0 +1,26 @@
+bun test v1.4.5 (a7733435c)
+
+tests/worklet.test.js:
+87 |    qsend({type:"bank",samples:[sample,source]});qsend({type:"on",slot:3,note:60,sample:1});
+88 |    qrender(1);expect(q.sent).toHaveLength(1);
+89 |    const first=q.sent[0];expect(first.previewSample).toBe(1);
+90 |    // 128*(8000/48000)=21+1/3; phase relative to start is 4+1/3
+91 |    // modulo eight, hence the reflected position is 1+(8-(4+1/3)).
+92 |    expect(first.previewPosition).toBeCloseTo(14/3,10);
+                                      ^
+error: expect(received).toBeCloseTo(expected, precision)
+
+Expected: 4.666666666666667
+Received: 5.333333333333338
+
+Expected precision: 10
+Expected difference: < 0.00000000005
+Received difference: 0.6666666666666714
+
+      at <anonymous> (<checkout>/tests/worklet.test.js:92:34)
+(fail) worklet reuses status, bounds outstanding reports and coalesces stalled UI [28.70ms]
+
+ 0 pass
+ 1 fail
+ 927 expect() calls
+Ran 1 test across 1 file. [33.00ms]

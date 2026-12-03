@@ -1,3 +1,4 @@
+import {validateGenerator,MAX_GENERATOR_METADATA} from "./generator-contract.js";
 import {validateInstrument,validateEffects} from "./signal.js";
 // Original Apache-2.0 tracker model. No native tracker source incorporated.
 export const ROWS=32, CHANNELS=4, MAX_PATTERNS=16, MAX_ORDERS=16, MAX_SAMPLES=16;
@@ -34,7 +35,13 @@ export function checkSample(s){
   need(r.kind!=="wav"||(["u8","s16"].includes(r.format)&&r.endian==="le"&&r.nonfinite===0),"Unsupported original WAV decoding receipt");
  }
  if(s.instrument!==undefined){const i=validateInstrument(s.instrument,frames);need(i.root===(s.root??60)&&i.fine===(s.fine??0),"Instrument tuning disagrees with sample");const l=s.loop??{mode:"off"};need(i.loop.mode===l.mode&&(l.mode==="off"||(i.loop.start===l.start&&i.loop.end===l.end)),"Instrument loop disagrees with sample");}
- if(s.generator!==undefined)need(s.generator&&s.generator.schema==="qt.signal.v1"&&JSON.stringify(s.generator).length<=65536,"Unsupported generator receipt");
+ if(s.generator!==undefined){const g=s.generator;need(g&&typeof g==="object"&&JSON.stringify(g).length<=MAX_GENERATOR_METADATA,"Generator receipt exceeds bounds");
+  if(g.schema!=="qt.signal.v1"){
+   need(g.schema===undefined&&Object.keys(g).every(k=>["descriptor","receipt"].includes(k)),"Unsupported mathematical generator metadata");
+   const d=validateGenerator(g.descriptor),r=g.receipt;need(r&&r.schema==="qt.generator.receipt.v1"&&r.engine===d.engine&&r.version===d.version&&r.channels===2&&r.rate===d.rate&&r.frames===Math.round(d.rate*d.duration)&&typeof r.pcmSHA256==="string"&&/^[a-f0-9]{64}$/.test(r.pcmSHA256)&&Number.isFinite(r.maxNormError)&&r.maxNormError>=0&&r.maxNormError<1e-8,"Invalid mathematical generator receipt");
+   need(s.original===undefined||s.original.length===r.frames*r.channels,"Original generated PCM dimensions disagree with receipt");
+  }
+ }
  return s;
 }
 export function validateMixer(value){

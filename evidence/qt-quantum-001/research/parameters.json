@@ -1,0 +1,86 @@
+{
+  "schema": "qt.quantum.research-artifacts.v1",
+  "qutrit": {
+    "g01": 0.7,
+    "g12": 1.1,
+    "g02": -0.2,
+    "d0": 0.2,
+    "d1": -0.3,
+    "d2": 0.6,
+    "initial": "phase"
+  },
+  "qutritMethod": {
+    "propagator": "complex matrix exponential; scaling, Taylor series and squaring",
+    "hbar": 1,
+    "hamiltonianUnits": "inverse seconds",
+    "sampleTimesSeconds": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "taylorTermTolerance": 1e-18,
+    "maximumTaylorTerms": 80
+  },
+  "walk": {
+    "sites": 7,
+    "initialCoin": "balanced",
+    "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "method": "dense complex Hadamard-coin/periodic-shift matrix"
+  },
+  "torus": {
+    "rate": 8000,
+    "duration": 1,
+    "frequency": 220,
+    "ratio": 1.4142135623730951,
+    "depth": 2,
+    "phase1": 0,
+    "phase2": 0,
+    "oscillators": 1,
+    "amplitude": 0.5,
+    "attackSeconds": 0.01,
+    "releaseSeconds": 0.1,
+    "channels": 1,
+    "frames": 8000,
+    "pcmEncoding": "signed int16 little-endian",
+    "quantization": "floor(x*32767+0.5), then saturate to [-32768,32767]",
+    "normalization": "none"
+  },
+  "spectrum": {
+    "source": "torus-original.wav",
+    "startFrame": 0,
+    "frames": 1024,
+    "window": "rectangular",
+    "pcmScale": "1/32768",
+    "dftScale": "1/N",
+    "bins": 513,
+    "binSpacingHz": 7.8125,
+    "method": "direct complex DFT"
+  },
+  "pythonVersion": "3.13.14",
+  "sourceSHA256": {
+    "scripts/reference_quantum.py": "4846d43fc53da92933cc841950fc6d9e4f3a9e51c38ee4dc264f1a7e148b3ab7",
+    "src/quantum.js": "6f061444246f60a9955f982dc95f7b1d87cf2192e2ae2e9b6fa7cdd313a67f63",
+    "src/generator-contract.js": "69ae3628f4121a040f7c91fb0acc835d1cc77a72ddf6618cd9f80f1882e8f306"
+  },
+  "fixtureSHA256": "ce1e778b9614befc0d7af5ca4d3807d8b29914d755d73414e747303a7fc4edf1",
+  "claimClass": [
+    "NUMERICAL SIMULATION",
+    "ARTISTIC MAPPING"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The v0.1.0 candidate uses `src/model.js`, `samples.js`, `engine.js`, `worklet.js`, `export-worker.js` and `app.js`. A bounded, compiled song snapshot and separate live voice bank share a scalar mixer. The AudioWorklet handles real-time audio; the worker handles offline WAV export. Canvas waveform preview is the initial visual component. See [KEYJAZZ](KEYJAZZ.md) for actual limits; the broader architecture below is planned.
+The v0.5.0 candidate retains the `src/model.js`, `samples.js`, `engine.js`, `worklet.js`, `export-worker.js` and `app.js` core. RAW, IT, SIGNAL and QUANTUM modules extend it with validated data interfaces. A bounded, compiled song snapshot and separate live voice bank share a scalar mixer. AudioWorklet handles audio; workers handle WAV export and instrument generation. Canvas displays bounded audio/state snapshots. See the milestone documents for implemented limits; the directory layout and plugin architecture below remain proposals.
 
 ## Execution boundaries
 
@@ -61,3 +61,9 @@ This is a proposed layout, not a description of existing modules. The first impl
 ## SIGNAL candidate execution boundaries
 
 `signal-worker.js` generates bounded PCM outside the UI/audio threads. `signal.js` holds validated instrument/effect descriptors and original scalar DSP. The engine preallocates voice slots and effect buffers; configuration happens outside `process()`, while live and offline rendering share the same mixer/effects/tail contract. `signal-ui.js` displays bounded AnalyserNode snapshots at a reduced refresh rate. AudioWorklet status retains one outstanding acknowledged record at intervals of at least 2048 frames; extra channel meters reuse typed storage. Rendering has no dependency on drawing.
+
+## QUANTUM candidate execution boundaries
+
+`generator-contract.js` validates descriptors without model computation. `quantum.js` supplies the original models and provenance generation to `generator-worker.js`; the worklet never imports it. `quantum-ui.js` manages one pending job and commits only an admitted sample into the current project. Stored PCM is the instrument playback asset. Optional model regeneration recovers visual state without replacing or adding a sample.
+
+The existing acknowledged status record adds the most recently started audible voice's sample identity and source-frame position. A bounded scan runs only when reporting, never per sample; these fields drive state cursors with the same telemetry backpressure. Source-frame position also follows transposition and loops. Scrubbing when idle is explicitly labelled a visual preview. Drawing cannot advance or delay audio events.
