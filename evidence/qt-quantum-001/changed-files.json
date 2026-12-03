@@ -25,6 +25,7 @@
   "evidence/qt-quantum-001/preview-correction.log",
   "evidence/qt-quantum-001/preview-failure.log",
   "evidence/qt-quantum-001/preview-probe.json",
+  "evidence/qt-quantum-001/research/.gitattributes",
   "evidence/qt-quantum-001/research/SHA256SUMS",
   "evidence/qt-quantum-001/research/numerical-arrays.json",
   "evidence/qt-quantum-001/research/parameters.json",

@@ -13,6 +13,10 @@
     {
       "issue": "Identical PCM with altered rate/channel layout falsely enabled visual synchronization",
       "disposition": "Fixed full layout comparison; browser tests preserve manual fallback"
+    },
+    {
+      "issue": "Repository text normalization changed newly admitted Python CRLF CSV bytes in initial candidate 33ced40, invalidating their independent artifact checksums in a fresh checkout",
+      "disposition": "Narrow research/*.csv -text attribute preserves exact original CSV bytes. Corrective commit retains history; fresh-checkout hash verification required."
     }
   ],
   "limitations": [

@@ -1,0 +1,2 @@
+# Preserve the independent Python CSV bytes covered by SHA256SUMS.
+*.csv -text
