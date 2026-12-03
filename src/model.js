@@ -1,6 +1,7 @@
 // Original Apache-2.0 tracker model. No native tracker source incorporated.
 export const ROWS=32, CHANNELS=4, MAX_PATTERNS=16, MAX_ORDERS=16, MAX_SAMPLES=16;
-export const MAX_PCM=2*1024*1024, MAX_BANK=8*1024*1024, MAX_PROJECT=16*1024*1024;
+export const MAX_PCM=2*1024*1024, MAX_BANK=8*1024*1024, MAX_PROJECT=40*1024*1024;
+export const MAX_ASSETS=24*1024*1024, MAX_SOURCE=MAX_PCM+65536;
 export const MAX_SECONDS=120, EXPORT_RATE=48000, MASTER=0.12;
 export const KEYS=["KeyZ","KeyS","KeyX","KeyD","KeyC","KeyV","KeyG","KeyB","KeyH","KeyN","KeyJ","KeyM",
  "KeyQ","Digit2","KeyW","Digit3","KeyE","KeyR","Digit5","KeyT","Digit6","KeyY","Digit7","KeyU"];
@@ -12,12 +13,20 @@ export function noteName(n){return n===-1?"OFF":["C-","C#","D-","D#","E-","F-","
 export function keyNote(code,octave){const i=KEYS.indexOf(code);return i<0||!integer(octave,0,7)?null:12*(octave+1)+i;}
 export function checkSample(s){
  need(s&&typeof s.name==="string"&&s.name.length<=100&&integer(s.rate,8000,96000)&&[1,2].includes(s.channels)&&s.pcm instanceof Int16Array&&s.pcm.byteLength>0&&s.pcm.byteLength<=MAX_PCM&&s.pcm.length%s.channels===0,"Invalid sample");
+ const frames=s.pcm.length/s.channels;
+ need(s.root===undefined||integer(s.root,0,119),"Invalid root note");
+ need(s.fine===undefined||(Number.isFinite(s.fine)&&Math.abs(s.fine)<=100),"Invalid fine tuning");
+ if(s.loop!==undefined){const l=s.loop;need(l&&["off","forward","pingpong"].includes(l.mode)&&integer(l.start,0,frames-1)&&integer(l.end,l.start+1,frames)&&(l.mode==="off"||l.end-l.start>=2),"Invalid loop");}
+ if(s.source!==undefined)need(s.source instanceof Uint8Array&&s.source.byteLength>0&&s.source.byteLength<=MAX_SOURCE,"Invalid source bytes");
+ if(s.original!==undefined)need(s.original instanceof Int16Array&&s.original.byteLength>0&&s.original.byteLength<=MAX_PCM,"Invalid original PCM");
+ if(s.edits!==undefined)need(Array.isArray(s.edits)&&s.edits.length<=128&&JSON.stringify(s.edits).length<=32768,"Edit history exceeds bounds");
+ if(s.interpretation!==undefined)need(s.interpretation&&typeof s.interpretation==="object"&&JSON.stringify(s.interpretation).length<=2048,"Invalid interpretation receipt");
  return s;
 }
 export function validate(p){
  need(p&&typeof p.title==="string"&&p.title.length<=80&&integer(p.bpm,32,255)&&integer(p.speed,1,12),"Invalid song settings");
  need(Array.isArray(p.samples)&&p.samples.length<=MAX_SAMPLES,"Invalid sample bank");
- let bytes=0;for(const s of p.samples){checkSample(s);bytes+=s.pcm.byteLength;}need(bytes<=MAX_BANK,"Sample bank too large");
+ let bytes=0,assets=0;for(const s of p.samples){checkSample(s);bytes+=s.pcm.byteLength;assets+=s.pcm.byteLength+(s.source?.byteLength||0)+(s.original?.byteLength||0);}need(bytes<=MAX_BANK,"Sample bank too large");need(assets<=MAX_ASSETS,"Aggregate sample assets too large");
  need(Array.isArray(p.patterns)&&integer(p.patterns.length,1,MAX_PATTERNS),"Invalid patterns");
  for(const pat of p.patterns){need(Array.isArray(pat)&&pat.length===ROWS,"Invalid rows");
   for(const row of pat){need(Array.isArray(row)&&row.length===CHANNELS,"Invalid channels");
@@ -36,29 +45,33 @@ export function compile(p,rate){
   for(let c=0;c<CHANNELS;c++){const cell=row[c];if(cell!==null)events.push({at,c,note:cell[0],sample:cell[1]});}}
  return {events,rowFrames,length:frame(total)};
 }
-function encode(pcm){
- const bytes=new Uint8Array(pcm.length*2), v=new DataView(bytes.buffer);
- for(let i=0;i<pcm.length;i++)v.setInt16(i*2,pcm[i],true);
- let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
- return btoa(s);
+function encodeBytes(bytes){
+ let text="";for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(text);
 }
-function decode(s){
- need(typeof s==="string"&&s.length>0&&s.length<=4*Math.ceil(MAX_PCM/3)&&s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s),"Invalid PCM encoding");
- const raw=atob(s);need(raw.length>0&&raw.length%2===0&&raw.length<=MAX_PCM&&btoa(raw)===s,"Invalid PCM length or noncanonical encoding");
- const pcm=new Int16Array(raw.length/2);
- for(let i=0;i<pcm.length;i++)pcm[i]=raw.charCodeAt(i*2)|(raw.charCodeAt(i*2+1)<<8);
- return pcm;
+function encodePCM(pcm){const bytes=new Uint8Array(pcm.byteLength),v=new DataView(bytes.buffer);for(let i=0;i<pcm.length;i++)v.setInt16(i*2,pcm[i],true);return encodeBytes(bytes);}
+function encodedLength(s,max){
+ need(typeof s==="string"&&s.length>0&&s.length<=4*Math.ceil(max/3)&&s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s),"Invalid asset encoding");
+ const size=s.length/4*3-(s.endsWith("==")?2:s.endsWith("=")?1:0);need(size>0&&size<=max,"Invalid asset length");return size;
 }
+function decodeBytes(text,max){encodedLength(text,max);const raw=atob(text);need(btoa(raw)===text,"Noncanonical asset encoding");const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
+function decodePCM(text){const size=encodedLength(text,MAX_PCM);need(size%2===0,"Invalid PCM length");const bytes=decodeBytes(text,MAX_PCM),v=new DataView(bytes.buffer),pcm=new Int16Array(size/2);for(let i=0;i<pcm.length;i++)pcm[i]=v.getInt16(i*2,true);return pcm;}
+function sampleMetadata(s){return {root:s.root??60,fine:s.fine??0,loop:s.loop??{mode:"off",start:0,end:s.pcm.length/s.channels},edits:s.edits??[],...(s.interpretation?{interpretation:s.interpretation}:{})};}
 export function serialize(p){
- validate(p);return JSON.stringify({schema:"qt.project.v1",title:p.title,bpm:p.bpm,speed:p.speed,patterns:p.patterns,orders:p.orders,
- samples:p.samples.map(s=>({name:s.name,rate:s.rate,channels:s.channels,pcm:encode(s.pcm)}))});
+ validate(p);const text=JSON.stringify({schema:"qt.project.v2",title:p.title,bpm:p.bpm,speed:p.speed,patterns:p.patterns,orders:p.orders,
+ samples:p.samples.map(s=>({name:s.name,rate:s.rate,channels:s.channels,...sampleMetadata(s),pcm:encodePCM(s.pcm),...(s.original?{original:encodePCM(s.original)}:{}),...(s.source?{source:encodeBytes(s.source)}:{})}))});need(text.length<=MAX_PROJECT,"Project too large");return text;
 }
 export function deserialize(text){
  need(typeof text==="string"&&text.length<=MAX_PROJECT,"Project too large");
- const raw=JSON.parse(text);need(raw&&raw.schema==="qt.project.v1"&&Array.isArray(raw.samples)&&raw.samples.length<=MAX_SAMPLES,"Unsupported project");
- let encoded=0;for(const s of raw.samples){need(s&&typeof s.pcm==="string","Invalid sample encoding");encoded+=s.pcm.length;}
- need(encoded<=4*Math.ceil(MAX_BANK/3)+MAX_SAMPLES*4,"Encoded sample bank too large");
- const samples=raw.samples.map(s=>({name:s.name,rate:s.rate,channels:s.channels,pcm:decode(s.pcm)}));
+ const raw=JSON.parse(text);need(raw&&["qt.project.v1","qt.project.v2"].includes(raw.schema)&&Array.isArray(raw.samples)&&raw.samples.length<=MAX_SAMPLES,"Unsupported project version");
+ let pcmTotal=0,assetTotal=0;
+ for(const s of raw.samples){need(s&&typeof s==="object","Invalid sample");const n=encodedLength(s.pcm,MAX_PCM);need(n%2===0,"Invalid PCM length");pcmTotal+=n;assetTotal+=n;
+  if(raw.schema==="qt.project.v2"){if(s.source!==undefined)assetTotal+=encodedLength(s.source,MAX_SOURCE);if(s.original!==undefined){const k=encodedLength(s.original,MAX_PCM);need(k%2===0,"Invalid original PCM");assetTotal+=k;}}
+ }
+ need(pcmTotal<=MAX_BANK&&assetTotal<=MAX_ASSETS,"Aggregate sample assets too large");
+ const samples=raw.samples.map(s=>{const out={name:s.name,rate:s.rate,channels:s.channels,pcm:decodePCM(s.pcm)};
+  if(raw.schema==="qt.project.v2"){for(const key of ["root","fine","loop","edits","interpretation"])if(s[key]!==undefined)out[key]=s[key];if(s.source!==undefined)out.source=decodeBytes(s.source,MAX_SOURCE);if(s.original!==undefined)out.original=decodePCM(s.original);}
+  return out;
+ });
  return validate({title:raw.title,bpm:raw.bpm,speed:raw.speed,patterns:raw.patterns,orders:raw.orders,samples});
 }
 export function demo(){

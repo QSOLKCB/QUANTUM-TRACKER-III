@@ -1,0 +1,687 @@
+{
+  "schema": "qt.raw.reference.v1",
+  "claimClass": "SOFTWARE PROPERTY",
+  "oracle": "Python standard library int.from_bytes / struct / cmath",
+  "vectors": [
+    {
+      "name": "u8-le",
+      "bytes": "AAF/gIH+/w==",
+      "options": {
+        "format": "u8",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32512,
+        -256,
+        0,
+        256,
+        32256,
+        32512
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7500465015345953,
+        "dc": -0.002232142857142857,
+        "channelDC": [
+          -0.002232142857142857
+        ],
+        "clippedFrames": 1
+      },
+      "pcmSHA256": "2ec0a8d343873f9e64508495af84b56178e57b9d7977c940b9acded962e28162",
+      "sourceSHA256": "00ed9893391327e6b077c36e5c584f7edf92b86c77c848f9c71d31f2c3b28dca"
+    },
+    {
+      "name": "u8-be",
+      "bytes": "AAF/gIH+/w==",
+      "options": {
+        "format": "u8",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32512,
+        -256,
+        0,
+        256,
+        32256,
+        32512
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7500465015345953,
+        "dc": -0.002232142857142857,
+        "channelDC": [
+          -0.002232142857142857
+        ],
+        "clippedFrames": 1
+      },
+      "pcmSHA256": "2ec0a8d343873f9e64508495af84b56178e57b9d7977c940b9acded962e28162",
+      "sourceSHA256": "00ed9893391327e6b077c36e5c584f7edf92b86c77c848f9c71d31f2c3b28dca"
+    },
+    {
+      "name": "s8-le",
+      "bytes": "gIH/AAF+fw==",
+      "options": {
+        "format": "s8",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32512,
+        -256,
+        0,
+        256,
+        32256,
+        32512
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7500465015345953,
+        "dc": -0.002232142857142857,
+        "channelDC": [
+          -0.002232142857142857
+        ],
+        "clippedFrames": 1
+      },
+      "pcmSHA256": "2ec0a8d343873f9e64508495af84b56178e57b9d7977c940b9acded962e28162",
+      "sourceSHA256": "e54c04f05fce1473b7f41bcd49fa1367de15122459e8060c4857d09b5ed5e26e"
+    },
+    {
+      "name": "s8-be",
+      "bytes": "gIH/AAF+fw==",
+      "options": {
+        "format": "s8",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32512,
+        -256,
+        0,
+        256,
+        32256,
+        32512
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7500465015345953,
+        "dc": -0.002232142857142857,
+        "channelDC": [
+          -0.002232142857142857
+        ],
+        "clippedFrames": 1
+      },
+      "pcmSHA256": "2ec0a8d343873f9e64508495af84b56178e57b9d7977c940b9acded962e28162",
+      "sourceSHA256": "e54c04f05fce1473b7f41bcd49fa1367de15122459e8060c4857d09b5ed5e26e"
+    },
+    {
+      "name": "u16-le",
+      "bytes": "AAABAP9/AIABgP7///8=",
+      "options": {
+        "format": "u16",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32767,
+        -1,
+        0,
+        1,
+        32766,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.755905877249805,
+        "dc": -8.719308035714285e-06,
+        "channelDC": [
+          -8.719308035714285e-06
+        ],
+        "clippedFrames": 2
+      },
+      "pcmSHA256": "ba1ff7334c1d44a3af63be06ea365d7b7e7037c5e660bb6ea217f6677a9f6498",
+      "sourceSHA256": "9fc91f0753c17f0bee82ade1ee2b0bc1a05970aee1085b67972ce303fb0ae3ac"
+    },
+    {
+      "name": "u16-be",
+      "bytes": "AAAAAX//gACAAf/+//8=",
+      "options": {
+        "format": "u16",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32767,
+        -1,
+        0,
+        1,
+        32766,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.755905877249805,
+        "dc": -8.719308035714285e-06,
+        "channelDC": [
+          -8.719308035714285e-06
+        ],
+        "clippedFrames": 2
+      },
+      "pcmSHA256": "ba1ff7334c1d44a3af63be06ea365d7b7e7037c5e660bb6ea217f6677a9f6498",
+      "sourceSHA256": "a4e0d5ad55cbbc52826210240211073df70f26906bfe1a17164ecd2f8f44eefe"
+    },
+    {
+      "name": "s16-le",
+      "bytes": "AIABgP//AAABAP5//38=",
+      "options": {
+        "format": "s16",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32767,
+        -1,
+        0,
+        1,
+        32766,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.755905877249805,
+        "dc": -8.719308035714285e-06,
+        "channelDC": [
+          -8.719308035714285e-06
+        ],
+        "clippedFrames": 2
+      },
+      "pcmSHA256": "ba1ff7334c1d44a3af63be06ea365d7b7e7037c5e660bb6ea217f6677a9f6498",
+      "sourceSHA256": "ba1ff7334c1d44a3af63be06ea365d7b7e7037c5e660bb6ea217f6677a9f6498"
+    },
+    {
+      "name": "s16-be",
+      "bytes": "gACAAf//AAAAAX/+f/8=",
+      "options": {
+        "format": "s16",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32767,
+        -1,
+        0,
+        1,
+        32766,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.755905877249805,
+        "dc": -8.719308035714285e-06,
+        "channelDC": [
+          -8.719308035714285e-06
+        ],
+        "clippedFrames": 2
+      },
+      "pcmSHA256": "ba1ff7334c1d44a3af63be06ea365d7b7e7037c5e660bb6ea217f6677a9f6498",
+      "sourceSHA256": "9efb4f240a9698a62a9179e98f6ef7e5431019e470032a4b763afe894e47f9d2"
+    },
+    {
+      "name": "u24-le",
+      "bytes": "AAAAAQAA//9/AACAAQCA/v//////",
+      "options": {
+        "format": "u24",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "346ea4731f6b5080606f73fc7c6aa66c05fe0dcb039b8ca1c5412112466b95c7"
+    },
+    {
+      "name": "u24-be",
+      "bytes": "AAAAAAABf///gAAAgAAB///+////",
+      "options": {
+        "format": "u24",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "097653b7229f292762b2398e501bac0219a53ce9eb2de83cf7984d931e1166b8"
+    },
+    {
+      "name": "s24-le",
+      "bytes": "AACAAQCA////AAAAAQAA/v9///9/",
+      "options": {
+        "format": "s24",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "a92868cf3dd9227ed541f9b25d0b949f216b731e762ee80af3823aff8f151951"
+    },
+    {
+      "name": "s24-be",
+      "bytes": "gAAAgAAB////AAAAAAABf//+f///",
+      "options": {
+        "format": "s24",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "b44b043fbad4259d3ee7e70b65bb46aab24094c51d5cee42da3b9394e907fe7e"
+    },
+    {
+      "name": "u32-le",
+      "bytes": "AAAAAAEAAAD///9/AAAAgAEAAID+/////////w==",
+      "options": {
+        "format": "u32",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "c5f51fd616664692f3b797a74f63659399bde5fcc522eb884ca9164ead1edd0f"
+    },
+    {
+      "name": "u32-be",
+      "bytes": "AAAAAAAAAAF/////gAAAAIAAAAH////+/////w==",
+      "options": {
+        "format": "u32",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "4b1361c442a3990a0a2d3f00b67b334ea015698f70eedc0f8e6e0d10f1836256"
+    },
+    {
+      "name": "s32-le",
+      "bytes": "AAAAgAEAAID/////AAAAAAEAAAD+//9/////fw==",
+      "options": {
+        "format": "s32",
+        "endian": "le",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "b862279d8e2bec08b3685bb09c3907c54a31a310e68edc96fad54fdbd72bb625"
+    },
+    {
+      "name": "s32-be",
+      "bytes": "gAAAAIAAAAH/////AAAAAAAAAAF////+f////w==",
+      "options": {
+        "format": "s32",
+        "endian": "be",
+        "rate": 22050,
+        "channels": 1
+      },
+      "pcm": [
+        -32768,
+        -32768,
+        -1,
+        0,
+        0,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 7,
+        "duration": 0.00031746031746031746,
+        "rate": 22050,
+        "channels": 1,
+        "peak": 1.0,
+        "rms": 0.7559174116341271,
+        "dc": -1.3078962053571428e-05,
+        "channelDC": [
+          -1.3078962053571428e-05
+        ],
+        "clippedFrames": 4
+      },
+      "pcmSHA256": "cf584898052fd9e8328a5eaf254b3975df3a625ec424afb7f9d2dbe270231738",
+      "sourceSHA256": "19db53f772a30cdae4cbd30afc622365ef3e8d4356fb83708fa464c72bbc42d3"
+    },
+    {
+      "name": "f32-le",
+      "bytes": "AACA/wAAwH8AAIB/AAAAwAAAgL8AAAC/AACAtwAAAAAAAIA3AAAAPwAAgD8AAABA",
+      "options": {
+        "format": "f32",
+        "endian": "le",
+        "rate": 48000,
+        "channels": 2
+      },
+      "pcm": [
+        0,
+        0,
+        0,
+        -32768,
+        -32768,
+        -16384,
+        0,
+        0,
+        1,
+        16384,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 6,
+        "duration": 0.000125,
+        "rate": 48000,
+        "channels": 2,
+        "peak": 1.0,
+        "rms": 0.6123641299968418,
+        "dc": -2.5431315104166665e-06,
+        "channelDC": [
+          0.0,
+          -5.086263020833333e-06
+        ],
+        "clippedFrames": 3
+      },
+      "pcmSHA256": "a3d8574f270ab443fab25b695bbfccf70ccedfd30cdf4e67e1131cefca9fbf42",
+      "sourceSHA256": "446ff844982a4d8b7b3ef366e4ed0ae150978755b410b1715ab85f8aa6857dcc"
+    },
+    {
+      "name": "f32-be",
+      "bytes": "/4AAAH/AAAB/gAAAwAAAAL+AAAC/AAAAt4AAAAAAAAA3gAAAPwAAAD+AAABAAAAA",
+      "options": {
+        "format": "f32",
+        "endian": "be",
+        "rate": 48000,
+        "channels": 2
+      },
+      "pcm": [
+        0,
+        0,
+        0,
+        -32768,
+        -32768,
+        -16384,
+        0,
+        0,
+        1,
+        16384,
+        32767,
+        32767
+      ],
+      "analysis": {
+        "frames": 6,
+        "duration": 0.000125,
+        "rate": 48000,
+        "channels": 2,
+        "peak": 1.0,
+        "rms": 0.6123641299968418,
+        "dc": -2.5431315104166665e-06,
+        "channelDC": [
+          0.0,
+          -5.086263020833333e-06
+        ],
+        "clippedFrames": 3
+      },
+      "pcmSHA256": "a3d8574f270ab443fab25b695bbfccf70ccedfd30cdf4e67e1131cefca9fbf42",
+      "sourceSHA256": "73f3d97c4ca753aef5ae5daff989a9e32ed3d96d86764b2cbe59af2659b4af7a"
+    }
+  ],
+  "spectrum": {
+    "pcm": [
+      0,
+      11314,
+      16000,
+      11314,
+      0,
+      -11314,
+      -16000,
+      -11314,
+      0,
+      11314,
+      16000,
+      11314,
+      0,
+      -11314,
+      -16000,
+      -11314,
+      0,
+      11314,
+      16000,
+      11314,
+      0,
+      -11314,
+      -16000,
+      -11314,
+      0,
+      11314,
+      16000,
+      11314,
+      0,
+      -11314,
+      -16000,
+      -11314
+    ],
+    "size": 32,
+    "magnitudes": [
+      0.0,
+      1.720024471381013e-17,
+      7.757919228897728e-18,
+      3.999750981867622e-17,
+      0.24414377017737737,
+      5.136693138225934e-17,
+      4.0049201387917773e-17,
+      1.3248932803044573e-16,
+      1.7861098807173961e-16,
+      1.3488590557385638e-16,
+      4.2712612100832585e-17,
+      3.961716871784149e-17,
+      3.1451773772729966e-06,
+      1.142327263471558e-16,
+      1.0758432774310844e-16,
+      2.915500078908944e-16,
+      3.512084783088675e-16
+    ]
+  }
+}

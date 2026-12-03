@@ -96,9 +96,60 @@ def main():
                     pcm = array("h", f.readframes(f.getnframes()))
                     assert pcm[200] == 1966 and pcm[200] == pcm[201]
                     assert pcm[(5760 + 100) * 2] == 0 and max(pcm) == 1966
+                # RAW FORGE: the same selected source is reinterpreted without reopening.
+                page.locator("#sample").select_option("1")
+                page.locator("#raw-format").select_option("s16")
+                page.locator("#raw-endian").select_option("be")
+                page.locator("#raw-channels").select_option("2")
+                page.locator("#raw-offset").fill("1")
+                page.locator("#raw-stride").fill("6")
+                page.locator("#reinterpret").click()
+                page.wait_for_function("document.querySelector('#sample-info').textContent.includes('5461 frames')")
+                page.locator("#selection-start").fill("10")
+                page.locator("#selection-end").fill("110")
+                page.locator("#root-note").fill("57")
+                page.locator("#fine-tune").fill("25")
+                page.locator("#loop-mode").select_option("pingpong")
+                page.locator("#apply-loop").click()
+                page.locator("#grid").focus()
+                page.keyboard.down("z")
+                page.wait_for_function("Number(document.querySelector('#audio-status').dataset.voices) === 1")
+                page.wait_for_timeout(150)
+                page.keyboard.up("z")
+                page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
+                page.locator("#sample-operation").select_option("crop")
+                page.locator("#apply-edit").click()
+                assert "100 frames" in page.locator("#sample-info").inner_text()
+                page.locator("#sample-undo").click()
+                assert "5461 frames" in page.locator("#sample-info").inner_text()
+                page.locator("#sample-redo").click()
+                assert "100 frames" in page.locator("#sample-info").inner_text()
+                page.locator("#selection-start").fill("101")
+                page.locator("#apply-edit").click()
+                assert page.locator("#status").inner_text().startswith("Error:")
+                assert "100 frames" in page.locator("#sample-info").inner_text()
+                with page.expect_download() as d:
+                    page.locator("#save").click()
+                edited = root / "edited.qt.json"
+                d.value.save_as(edited)
+                edited_model = json.loads(edited.read_text())
+                assert edited_model["schema"] == "qt.project.v2"
+                assert edited_model["samples"][1]["source"] == model["samples"][1]["source"]
+                assert edited_model["samples"][1]["root"] == 57
+                assert edited_model["samples"][1]["fine"] == 25
+                assert len(edited_model["samples"][1]["edits"]) == 3
+                page.locator("#new").click()
+                page.locator("#project-file").set_input_files(str(edited))
+                page.wait_for_function("document.querySelector('#sample').options.length === 2")
+                page.locator("#sample").select_option("1")
+                assert "100 frames" in page.locator("#sample-info").inner_text()
+                page.locator("#selection-start").fill("0")
+                page.locator("#selection-end").fill("100")
+                if os.environ.get("QT_SCREENSHOT"):
+                    page.screenshot(path=os.environ["QT_SCREENSHOT"], full_page=True)
                 assert not errors, errors
                 print("Chromium", browser.version, "PCM SHA-256", hashlib.sha256(output.read_bytes()).hexdigest())
-                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV")
+                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance")
                 browser.close()
         finally:
             server.shutdown()

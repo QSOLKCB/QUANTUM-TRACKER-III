@@ -27,6 +27,7 @@ jobs:
           tar -xzf uv.tar.gz
           echo "$RUNNER_TEMP/bun-linux-x64-baseline" >> "$GITHUB_PATH"
           echo "$RUNNER_TEMP/uv-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+      - run: python3 scripts/reference_raw.py --check
       - run: bun --version && bun test tests
       - run: uv --version && uvx --from playwright==1.56.0 playwright install --with-deps chromium
       - run: uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py

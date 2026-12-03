@@ -1,14 +1,17 @@
+import {rawPCM} from "./raw-forge.js";
+import {mountRawForge} from "./raw-ui.js";
 import {blank,demo,validate,appendSample,emptyPattern,compile,serialize,deserialize,noteName,keyNote,KEYS,ROWS,CHANNELS,MAX_PATTERNS,MAX_PROJECT} from "./model.js";
-import {wav,raw8,MAX_FILE,MAX_RAW} from "./samples.js";
+import {wav,MAX_FILE,MAX_RAW} from "./samples.js";
 const $=id=>document.getElementById(id);
 let project=demo(),pattern=0,row=0,channel=0,sample=0,octave=4,editing=false,dirty=false,busy=false,ctx=null,node=null,monitor=null,initializing=false,worker=null;
 const held=new Set();
+let rawLab=null;
 function status(s){$("status").textContent=s;}
 function fail(e){status("Error: "+(e.message||e));}
 function send(m){if(node)node.port.postMessage(m);}
 function mark(value=true){dirty=value;$("dirty").textContent=dirty?"Unsaved changes":"";}
 function ready(){return node&&ctx?.state==="running";}
-function bank(){panic();send({type:"bank",samples:project.samples});}
+function bank(){panic();send({type:"bank",samples:project.samples.map(({name,rate,channels,pcm,root,fine,loop})=>({name,rate,channels,pcm,root,fine,loop}))});}
 function clearHeld(){held.clear();renderKeys();}
 function panic(){send({type:"panic"});clearHeld();$("position").textContent="Stopped";}
 function replace(p){validate(p);project=p;pattern=row=channel=sample=0;setEdit(false);bank();sync();mark(false);}
@@ -30,10 +33,11 @@ function renderGrid(scroll=false){
 }
 function renderSample(){
  const s=project.samples[sample],cv=$("wave"),c=cv.getContext("2d"),w=cv.width,h=cv.height;c.clearRect(0,0,w,h);c.fillStyle="#0b151c";c.fillRect(0,0,w,h);c.strokeStyle="#43636b";c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
- if(!s){$("sample-info").textContent="No sample selected";return;}
+ if(!s){$("sample-info").textContent="No sample selected";rawLab?.refresh();return;}
  const frames=s.pcm.length/s.channels;c.strokeStyle="#8cd7c6";c.beginPath();
  for(let x=0;x<w;x++){const start=Math.floor(x*frames/w),end=Math.min(frames,Math.max(start+1,Math.floor((x+1)*frames/w)));let lo=32767,hi=-32768;for(let i=start*s.channels;i<end*s.channels;i++){lo=Math.min(lo,s.pcm[i]);hi=Math.max(hi,s.pcm[i]);}c.moveTo(x,h/2-hi*h/65536);c.lineTo(x,h/2-lo*h/65536);}c.stroke();
  $("sample-info").textContent=s.rate+" Hz / "+s.channels+" channel(s) / "+frames+" frames / "+(frames/s.rate).toFixed(3)+" s";
+ rawLab?.refresh();
 }
 function renderKeys(){
  $("octave").value=octave;$("oct-down").disabled=octave===0;$("oct-up").disabled=octave===7;
@@ -94,7 +98,7 @@ async function readFile(e,kind){
  try{
   if(file.size===0||file.size>(kind==="project"?MAX_PROJECT:kind==="raw"?MAX_RAW:MAX_FILE))throw new Error("File exceeds supported size or is empty");
   if(kind==="project"){const p=deserialize(await file.text());if(safeReplace(p))status("Project opened.");}
-  else{const rate=Number($("raw-rate").value),signed=$("raw-format").value==="signed",bytes=await file.arrayBuffer();const s=kind==="raw"?raw8(bytes,file.name,signed,rate):wav(bytes,file.name);project=appendSample(project,s);sample=project.samples.length-1;bank();sync();mark();status("Imported "+s.name+" — ready for Keyjazz.");}
+  else{const bytes=await file.arrayBuffer();const decoded=kind==="raw"?rawPCM(bytes,file.name,rawLab.options()):wav(bytes,file.name);const s={...decoded,source:new Uint8Array(bytes),original:decoded.pcm.slice(),edits:[]};project=appendSample(project,s);sample=project.samples.length-1;bank();sync();mark();status("Imported "+s.name+" — ready for Keyjazz.");}
  }catch(e){fail(e);}finally{busy=false;}
 }
 $("wav-file").onchange=e=>readFile(e,"wav");$("raw-file").onchange=e=>readFile(e,"raw");$("project-file").onchange=e=>readFile(e,"project");
@@ -108,4 +112,8 @@ $("export").onclick=()=>{
   worker.onerror=e=>{fail(new Error(e.message||"Render worker failed"));done();};worker.postMessage(project);
  }catch(e){worker?.terminate();worker=null;$("export").disabled=false;fail(e);}
 };
+rawLab=mountRawForge({getSample:()=>project.samples[sample],
+ validateCandidate:s=>validate({...project,samples:project.samples.map((old,i)=>i===sample?s:old)}),
+ replaceSample:s=>{const candidate={...project,samples:project.samples.map((old,i)=>i===sample?s:old)};validate(candidate);project=candidate;bank();mark();},
+ addSample:s=>{const candidate={...project,samples:[...project.samples,...(Array.isArray(s)?s:[s])]};validate(candidate);project=candidate;sample=project.samples.length-1;bank();sync();mark();},fail,status,focus:()=>$("grid").focus()});
 sync();mark(false);

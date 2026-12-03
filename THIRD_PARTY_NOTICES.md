@@ -9,3 +9,7 @@ The active foundation contains original documentation/tooling and the existing A
 - Prefer explicit boundaries and separately licensed optional components; process boundaries alone do not guarantee legal separation. Owner approval and compliance review precede distribution.
 
 For each admitted dependency record name, origin, exact version/commit, file/component licence, notices, modification status, build/download hashes, distribution obligations and the reason it is required. No automatic CDN loading or opaque dependency installation.
+
+## RAW FORGE research admission
+
+The [reference catalog](research/REFERENCE-CATALOG.md) records exact identities and component restrictions for all supplied references. RAW conversion, editing, loops, analysis and Python fixtures are original implementations; demonstration bytes are newly authored text, integer patterns and deterministic noise. No research source, musical recording or external DSP code is incorporated. Schism/Psycle remain external GPL oracles. MPL/CC/mixed and ambiguous source licences are documented without blanket relicensing. Private SAW-1 laboratory assets are excluded.

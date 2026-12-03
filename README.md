@@ -10,7 +10,7 @@ Classic tracker composition meets Keyjazz, arbitrary binary sample interpretatio
 
 ## Status
 
-**v0.1.0 candidate — KEYJAZZ.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. Advanced synthesis, module compatibility, plugin hosts and generative visuals remain planned. No public release or deployed demo is claimed.
+**v0.2.0 candidate — RAW FORGE.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. The sample laboratory adds explicit PCM reinterpretation, immutable-source edits, tuning, loops, undo/redo, analysis and original procedural RAW instruments. Synthesis, module interoperability and quantum instruments remain later milestones. No public release or deployed demo is claimed.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Load a sample, play it on the computer keyboard, discover a melody, record it in
 | Forge | Capability / direction |
 | --- | --- |
 | TRACKER CORE / KEYJAZZ | Candidate: pattern and order editors, audition, step entry and sample-indexed transport; live capture planned |
-| RAW FORGE | Candidate: signed/unsigned 8-bit raw data and waveform preview; advanced edits and loops planned |
+| RAW FORGE | Candidate: signed/unsigned 8/16/24/32-bit and float32, endian/stride, waveform selection/edits, tuning, loops, analysis and provenance |
 | SIGNAL FORGE | Sample playback, envelopes, filters, mixing and conventional synthesis |
 | QUANTUM / LATTICE / CHAOS FORGE | Simulated qutrits, quasiperiodic modulation, E8 roots, ternary, nonlinear systems, bytebeat |
 | PHOTON FORGE | Synchronized generative visuals, spectral analysis, shaders and mathematical geometry |
@@ -41,6 +41,8 @@ Native VST binaries cannot run directly in the browser. A local, opt-in native V
 
 ## Documentation
 
+- [RAW FORGE workflow and conversion contract](docs/RAW-FORGE.md)
+- [Research reference catalog](research/REFERENCE-CATALOG.md)
 - [Agent instructions](AGENTS.md)
 - [Roadmap](ROADMAP.md)
 - [Architecture](docs/ARCHITECTURE.md)

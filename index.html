@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Quantum Tracker III | Keyjazz</title>
+<meta name="color-scheme" content="dark"><title>Quantum Tracker III | RAW FORGE</title>
 <link rel="stylesheet" href="./css/tracker.css">
 </head>
 <body>
-<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>KEYJAZZ <span>v0.1.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
+<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>RAW FORGE <span>v0.2.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
 <main>
 <section class="strip" aria-label="Project">
 <label>Song <input id="title" maxlength="80"></label><button id="new">New</button><button id="demo">Demo</button><button id="open">Open project</button><input id="project-file" type="file" accept=".qt.json,.json,application/json" hidden><button id="save">Save project</button><button id="export">Export WAV</button><span id="dirty"></span>
@@ -22,8 +22,9 @@
 <div id="grid" tabindex="0" aria-label="Pattern grid, arrows move cursor" role="region"></div>
 <p class="hint">Click a cell. Arrows navigate. Space toggles step entry. Delete clears. A note uses the selected sample.</p></section>
 <aside class="panel samples"><h2>02 / SAMPLE FORGE</h2><div class="strip"><button id="wav">Import WAV</button><input id="wav-file" type="file" accept=".wav,audio/wav" hidden><button id="raw">Import RAW / any file</button><input id="raw-file" type="file" hidden></div>
-<div class="strip"><label>RAW format <select id="raw-format"><option value="unsigned">Unsigned 8-bit</option><option value="signed">Signed 8-bit</option></select></label><label>Rate <input id="raw-rate" type="number" min="8000" max="96000" value="22050"></label></div>
+<div class="strip"><label>RAW format <select id="raw-format"><option value="u8">Unsigned 8-bit</option><option value="s8">Signed 8-bit</option><option value="u16">Unsigned 16-bit</option><option value="s16">Signed 16-bit</option><option value="u24">Unsigned 24-bit</option><option value="s24">Signed 24-bit</option><option value="u32">Unsigned 32-bit</option><option value="s32">Signed 32-bit</option><option value="f32">IEEE float32</option></select></label><label>Rate <input id="raw-rate" type="number" min="8000" max="96000" value="22050"></label></div>
 <label>Sample <select id="sample"></select></label><canvas id="wave" width="640" height="160" aria-label="Sample waveform"></canvas><p id="sample-info" class="hint"></p>
+<div id="raw-workbench"></div>
 <h2>03 / KEYJAZZ</h2><div class="strip"><button id="oct-down">Octave −</button><output id="octave">4</output><button id="oct-up">Octave +</button></div>
 <div id="keys" aria-label="Keyboard note mapping"></div><p class="hint">Z S X D C V G B H N J M · Q 2 W 3 E R 5 T 6 Y 7 U. Hold multiple keys to play chords. Release to fade. C-4 plays at original sample rate. Use lower volume with arbitrary data.</p>
 <label>Monitor gain <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6"></label>
