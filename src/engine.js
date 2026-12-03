@@ -6,8 +6,8 @@ class Mixer{
  off(slot){const v=this.voices[slot];if(v?.sample&&v.release<0)v.release=32;}
  tick(){
   let l=0,r=0,count=0;
-  for(const v of this.voices){
-   const s=v.sample;if(!s)continue;const frames=s.pcm.length/s.channels,i=Math.floor(v.pos);
+  for(let slot=0;slot<this.voices.length;slot++){
+   const v=this.voices[slot],s=v.sample;if(!s)continue;const frames=s.pcm.length/s.channels,i=Math.floor(v.pos);
    if(i>=frames||v.release===0){v.sample=null;continue;}
    const j=Math.min(i+1,frames-1),frac=v.pos-i,a=i*s.channels,b=j*s.channels;
    let gain=Math.min(1,(v.age+1)/16)/32768;if(v.release>=0){gain*=v.release/32;v.release--;}

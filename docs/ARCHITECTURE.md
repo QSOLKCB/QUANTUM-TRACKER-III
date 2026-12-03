@@ -1,4 +1,8 @@
-# Architecture — proposed
+# Architecture — baseline and proposed extensions
+
+## Current implementation
+
+The v0.1.0 candidate uses `src/model.js`, `samples.js`, `engine.js`, `worklet.js`, `export-worker.js` and `app.js`. A bounded, compiled song snapshot and separate live voice bank share a scalar mixer. The AudioWorklet handles real-time audio; the worker handles offline WAV export. Canvas waveform preview is the initial visual component. See [KEYJAZZ](KEYJAZZ.md) for actual limits; the broader architecture below is planned.
 
 ## Execution boundaries
 

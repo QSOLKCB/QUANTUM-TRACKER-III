@@ -44,3 +44,13 @@ test("WAV PCM parsing and truncation",()=>{
  expect(s.channels).toBe(2);expect(s.rate).toBe(48000);expect(s.pcm[200]).toBe(1966);
  expect(()=>wav(b.slice(0,b.byteLength-1),"bad")).toThrow();const copy=b.slice(0);new DataView(copy).setUint16(20,3,true);expect(()=>wav(copy,"float")).toThrow();
 });
+
+test("stereo PCM 8-bit, odd chunk padding, invalid align",()=>{
+ const b=new ArrayBuffer(58),v=new DataView(b);const tag=(at,s)=>{for(let i=0;i<s.length;i++)v.setUint8(at+i,s.charCodeAt(i));};
+ tag(0,"RIFF");v.setUint32(4,50,true);tag(8,"WAVE");tag(12,"JUNK");v.setUint32(16,1,true);tag(22,"fmt ");v.setUint32(26,16,true);v.setUint16(30,1,true);v.setUint16(32,2,true);v.setUint32(34,8000,true);v.setUint32(38,16000,true);v.setUint16(42,2,true);v.setUint16(44,8,true);tag(46,"data");v.setUint32(50,4,true);new Uint8Array(b).set([0,128,255,64],54);
+ expect([...wav(b,"stereo").pcm]).toEqual([-32768,0,32512,-16384]);v.setUint16(42,1,true);expect(()=>wav(b,"bad")).toThrow();
+});
+test("sample bank bound and sample references",()=>{
+ const p=blank();p.samples=Array.from({length:4},(_,i)=>({name:String(i),rate:48000,channels:1,pcm:new Int16Array(MAX_PCM/2)}));
+ expect(validate(p)).toBe(p);expect(()=>appendSample(p,{name:"too much",rate:48000,channels:1,pcm:new Int16Array(1)})).toThrow();
+});

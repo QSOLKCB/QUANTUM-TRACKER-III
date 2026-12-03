@@ -65,7 +65,7 @@ export function demo(){
  const p=blank();p.title="Machine sketch";const rate=22050, tone=new Int16Array(rate), drum=new Int16Array(4400);
  for(let i=0;i<tone.length;i++){const phase=(i*220%rate)/rate;tone[i]=Math.round((1-4*Math.abs(phase-.5))*18000*(1-i/tone.length));}
  let seed=42;for(let i=0;i<drum.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;drum[i]=Math.round(((seed>>>16)-32768)*.65*(1-i/drum.length)**3);}
- p.samples=[{name:"Triangle C-4",rate,channels:1,pcm:tone},{name:"Machine noise",rate,channels:1,pcm:drum}];
+ p.samples=[{name:"Triangle 220 Hz (root C-4)",rate,channels:1,pcm:tone},{name:"Machine noise",rate,channels:1,pcm:drum}];
  for(let r=0;r<ROWS;r+=4){p.patterns[0][r][0]=[60,1];p.patterns[0][r][1]=[[48,55,51,58][Math.floor(r/8)],0];}
  for(let r=2;r<ROWS;r+=8)p.patterns[0][r][2]=[72+(r%3),0];
  return validate(p);

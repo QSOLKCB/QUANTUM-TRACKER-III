@@ -11,7 +11,7 @@ function ready(){return node&&ctx?.state==="running";}
 function bank(){panic();send({type:"bank",samples:project.samples});}
 function clearHeld(){held.clear();renderKeys();}
 function panic(){send({type:"panic"});clearHeld();$("position").textContent="Stopped";}
-function replace(p){validate(p);project=p;pattern=row=channel=sample=0;bank();sync();mark(false);}
+function replace(p){validate(p);project=p;pattern=row=channel=sample=0;setEdit(false);bank();sync();mark(false);}
 function safeReplace(p){if(dirty&&!confirm("Discard unsaved project changes?"))return false;replace(p);return true;}
 function options(el,values,selected){el.replaceChildren();for(let i=0;i<values.length;i++){const o=document.createElement("option");o.value=String(i);o.textContent=values[i];el.append(o);}el.value=String(selected);}
 function sync(){

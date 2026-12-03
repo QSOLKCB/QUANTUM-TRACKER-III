@@ -62,9 +62,15 @@ def main():
                 page.locator("#panic").click()
                 page.wait_for_function("document.querySelector('#audio-status').dataset.playing === 'false' && document.querySelector('#audio-status').dataset.voices === '0'")
                 raw = root / "machine.txt"
-                raw.write_bytes(bytes(range(256)) * 8)
+                raw.write_bytes(bytes(range(256)) * 128)
                 page.locator("#raw-file").set_input_files(str(raw))
-                page.wait_for_function("document.querySelector('#sample-info').textContent.includes('2048 frames')")
+                page.wait_for_function("document.querySelector('#sample-info').textContent.includes('32768 frames')")
+                page.locator("#grid").focus()
+                page.locator("#edit").click()  # return to audition
+                page.keyboard.down("q")
+                page.wait_for_function("Number(document.querySelector('#audio-status').dataset.voices) === 1")
+                page.keyboard.up("q")
+                page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
                 bad = root / "broken.wav"
                 bad.write_bytes(b"not a wave")
                 page.locator("#wav-file").set_input_files(str(bad))
