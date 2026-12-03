@@ -25,5 +25,6 @@ export function wav(buffer,name){
  const stride=fmt.bits/8;require(fmt.align===fmt.channels*stride&&fmt.byteRate===fmt.rate*fmt.align&&data.size>0&&data.size%fmt.align===0&&data.size/stride*2<=MAX_PCM,"Invalid or oversized PCM data");
  const pcm=new Int16Array(data.size/stride);
  for(let i=0;i<pcm.length;i++)pcm[i]=stride===1?(v.getUint8(data.start+i)-128)*256:v.getInt16(data.start+i*2,true);
- return checkSample({name:label(name),rate:fmt.rate,channels:fmt.channels,pcm});
+ return checkSample({name:label(name),rate:fmt.rate,channels:fmt.channels,pcm,
+  interpretation:{format:fmt.bits===8?"u8":"s16",endian:"le",channels:fmt.channels,rate:fmt.rate,offset:data.start,stride:fmt.align,frames:pcm.length/fmt.channels,trailingBytes:0,nonfinite:0}});
 }
