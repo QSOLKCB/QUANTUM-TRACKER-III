@@ -32,7 +32,7 @@ class TrackerProcessor extends AudioWorkletProcessor{
    // Initial report, active playback, and changed state/counters only.
    // Stable silence has no reason to keep serializing status messages.
    if(s.frames===0||playing||voices!==0||s.voices!==voices||s.playing!==playing||
-      s.audible!==e.audible||s.clipped!==e.clipped||s.peak!==e.peak||s.row!==e.row){
+      s.audible!==e.audible||s.clipped!==e.clipped||s.limited!==e.effects.clipped||s.peak!==e.peak||s.row!==e.row){
     s.frames=e.frames;s.audible=e.audible;s.peak=e.peak;s.clipped=e.clipped;
     s.voices=voices;s.playing=playing;s.row=e.row;s.limited=e.effects.clipped;for(let i=0;i<4;i++)s.peaks[i]=e.song.peaks[i];
     this.reportPending=true;this.port.postMessage(s);
