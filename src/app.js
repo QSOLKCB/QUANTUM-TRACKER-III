@@ -104,7 +104,7 @@ async function readFile(e,kind){
  try{
   if(file.size===0||file.size>(kind==="project"?MAX_PROJECT:kind==="raw"?MAX_RAW:MAX_FILE))throw new Error("File exceeds supported size or is empty");
   if(kind==="project"){const p=deserialize(await file.text());if(safeReplace(p))status("Project opened.");}
-  else{const bytes=await file.arrayBuffer();const decoded=kind==="raw"?rawPCM(bytes,file.name,rawLab.options()):wav(bytes,file.name);const s={...decoded,source:new Uint8Array(bytes),original:decoded.pcm.slice(),edits:[]};project=appendSample(project,s);sample=project.samples.length-1;bank();sync();mark();status("Imported "+s.name+" — ready for Keyjazz.");}
+  else{const bytes=await file.arrayBuffer();const decoded=kind==="raw"?rawPCM(bytes,file.name,rawLab.options()):wav(bytes,file.name);const s={...decoded,source:new Uint8Array(bytes),original:decoded.pcm.slice(),originalInterpretation:{schema:"qt.source-decoding.v1",kind,...decoded.interpretation},edits:[]};project=appendSample(project,s);sample=project.samples.length-1;bank();sync();mark();status("Imported "+s.name+" — ready for Keyjazz.");}
  }catch(e){fail(e);}finally{busy=false;}
 }
 $("wav-file").onchange=e=>readFile(e,"wav");$("raw-file").onchange=e=>readFile(e,"raw");$("project-file").onchange=e=>readFile(e,"project");

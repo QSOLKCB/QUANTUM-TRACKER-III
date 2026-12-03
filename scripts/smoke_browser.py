@@ -63,6 +63,7 @@ def main():
                 page.wait_for_function("document.querySelector('#audio-status').dataset.playing === 'false' && document.querySelector('#audio-status').dataset.voices === '0'")
                 raw = root / "machine.txt"
                 raw.write_bytes(bytes(range(256)) * 128)
+                page.locator("#raw-rate").fill("8000")
                 page.locator("#raw-file").set_input_files(str(raw))
                 page.wait_for_function("document.querySelector('#sample-info').textContent.includes('32768 frames')")
                 page.locator("#grid").focus()
@@ -83,6 +84,10 @@ def main():
                 model = json.loads(saved.read_text())
                 assert model["patterns"][0][0][0] == [60, 0]
                 assert len(model["samples"]) == 2
+                assert model["samples"][0]["originalInterpretation"]["kind"] == "wav"
+                assert model["samples"][0]["originalInterpretation"]["rate"] == 48000
+                assert model["samples"][1]["originalInterpretation"]["rate"] == 8000
+                assert model["samples"][1]["originalInterpretation"]["channels"] == 1
                 page.locator("#new").click()
                 page.locator("#project-file").set_input_files(str(saved))
                 page.wait_for_function("document.querySelector('#sample').options.length === 2")
@@ -101,6 +106,7 @@ def main():
                 page.locator("#raw-format").select_option("s16")
                 page.locator("#raw-endian").select_option("be")
                 page.locator("#raw-channels").select_option("2")
+                page.locator("#raw-rate").fill("16000")
                 page.locator("#raw-offset").fill("1")
                 page.locator("#raw-stride").fill("6")
                 page.locator("#reinterpret").click()
@@ -137,6 +143,9 @@ def main():
                 assert edited_model["samples"][1]["source"] == model["samples"][1]["source"]
                 assert edited_model["samples"][1]["root"] == 57
                 assert edited_model["samples"][1]["fine"] == 25
+                assert edited_model["samples"][1]["rate"] == 16000
+                assert edited_model["samples"][1]["channels"] == 2
+                assert edited_model["samples"][1]["originalInterpretation"] == model["samples"][1]["originalInterpretation"]
                 assert len(edited_model["samples"][1]["edits"]) == 3
                 page.locator("#new").click()
                 page.locator("#project-file").set_input_files(str(edited))

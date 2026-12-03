@@ -233,7 +233,7 @@ export function rawDemos() {
   const texture = transformBytes(ramp, "corrupt", {seed: 42, probability: 0.125});
   return [["RAW / Computational alphabet", phrase], ["RAW / Counter ramp", ramp], ["RAW / Seeded counter fracture", texture]].map(([name, source]) => {
     const decoded = rawPCM(source, name, {format: "u8", rate: 8000});
-    return checkSample({...decoded, source, original: decoded.pcm.slice(), edits: [], root: 60, fine: 0,
+    return checkSample({...decoded, source, original: decoded.pcm.slice(), originalInterpretation: {schema: "qt.source-decoding.v1", kind: "raw", ...decoded.interpretation}, edits: [], root: 60, fine: 0,
       loop: {mode: "forward", start: 0, end: decoded.pcm.length}});
   });
 }

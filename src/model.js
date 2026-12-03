@@ -21,6 +21,17 @@ export function checkSample(s){
  if(s.original!==undefined)need(s.original instanceof Int16Array&&s.original.byteLength>0&&s.original.byteLength<=MAX_PCM,"Invalid original PCM");
  if(s.edits!==undefined)need(Array.isArray(s.edits)&&s.edits.length<=128&&JSON.stringify(s.edits).length<=32768,"Edit history exceeds bounds");
  if(s.interpretation!==undefined)need(s.interpretation&&typeof s.interpretation==="object"&&JSON.stringify(s.interpretation).length<=2048,"Invalid interpretation receipt");
+ if(s.originalInterpretation!==undefined){
+  const r=s.originalInterpretation;
+  need(r&&r.schema==="qt.source-decoding.v1"&&["raw","wav"].includes(r.kind)&&JSON.stringify(r).length<=2048,"Invalid original decoding receipt");
+  need(s.original instanceof Int16Array&&s.source instanceof Uint8Array,"Original decoding receipt requires retained source and PCM");
+  need(["u8","s8","u16","s16","u24","s24","u32","s32","f32"].includes(r.format)&&["le","be"].includes(r.endian),"Invalid original PCM format");
+  need(integer(r.rate,8000,96000)&&[1,2].includes(r.channels)&&integer(r.frames,1,MAX_PCM/2)&&r.frames*r.channels===s.original.length,"Original decoding dimensions disagree with PCM");
+  const payload=Number(r.format.slice(1))/8*r.channels;
+  need(integer(r.offset,0,s.source.length-1)&&integer(r.stride,payload,MAX_SOURCE)&&r.offset+(r.frames-1)*r.stride+payload<=s.source.length,"Original decoding range exceeds source");
+  need(integer(r.trailingBytes,0,s.source.length)&&integer(r.nonfinite,0,r.frames*r.channels),"Invalid original decoding counters");
+  need(r.kind!=="wav"||(["u8","s16"].includes(r.format)&&r.endian==="le"&&r.nonfinite===0),"Unsupported original WAV decoding receipt");
+ }
  return s;
 }
 export function validate(p){
@@ -56,7 +67,7 @@ function encodedLength(s,max){
 }
 function decodeBytes(text,max){encodedLength(text,max);const raw=atob(text);need(btoa(raw)===text,"Noncanonical asset encoding");const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function decodePCM(text){const size=encodedLength(text,MAX_PCM);need(size%2===0,"Invalid PCM length");const bytes=decodeBytes(text,MAX_PCM),v=new DataView(bytes.buffer),pcm=new Int16Array(size/2);for(let i=0;i<pcm.length;i++)pcm[i]=v.getInt16(i*2,true);return pcm;}
-function sampleMetadata(s){return {root:s.root??60,fine:s.fine??0,loop:s.loop??{mode:"off",start:0,end:s.pcm.length/s.channels},edits:s.edits??[],...(s.interpretation?{interpretation:s.interpretation}:{})};}
+function sampleMetadata(s){return {root:s.root??60,fine:s.fine??0,loop:s.loop??{mode:"off",start:0,end:s.pcm.length/s.channels},edits:s.edits??[],...(s.interpretation?{interpretation:s.interpretation}:{}),...(s.originalInterpretation?{originalInterpretation:s.originalInterpretation}:{})};}
 export function serialize(p){
  validate(p);const text=JSON.stringify({schema:"qt.project.v2",...(p.playback?{playback:p.playback}:{}),title:p.title,bpm:p.bpm,speed:p.speed,patterns:p.patterns,orders:p.orders,
  samples:p.samples.map(s=>({name:s.name,rate:s.rate,channels:s.channels,...sampleMetadata(s),pcm:encodePCM(s.pcm),...(s.original?{original:encodePCM(s.original)}:{}),...(s.source?{source:encodeBytes(s.source)}:{})}))});need(text.length<=MAX_PROJECT,"Project too large");return text;
@@ -70,7 +81,7 @@ export function deserialize(text){
  }
  need(pcmTotal<=MAX_BANK&&assetTotal<=MAX_ASSETS,"Aggregate sample assets too large");
  const samples=raw.samples.map(s=>{const out={name:s.name,rate:s.rate,channels:s.channels,pcm:decodePCM(s.pcm)};
-  if(raw.schema==="qt.project.v2"){for(const key of ["root","fine","loop","edits","interpretation"])if(s[key]!==undefined)out[key]=s[key];if(s.source!==undefined)out.source=decodeBytes(s.source,MAX_SOURCE);if(s.original!==undefined)out.original=decodePCM(s.original);}
+  if(raw.schema==="qt.project.v2"){for(const key of ["root","fine","loop","edits","interpretation","originalInterpretation"])if(s[key]!==undefined)out[key]=s[key];if(s.source!==undefined)out.source=decodeBytes(s.source,MAX_SOURCE);if(s.original!==undefined)out.original=decodePCM(s.original);}
   return out;
  });
  return validate({...(raw.playback!==undefined?{playback:raw.playback}:{}),title:raw.title,bpm:raw.bpm,speed:raw.speed,patterns:raw.patterns,orders:raw.orders,samples});
