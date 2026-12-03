@@ -1,5 +1,13 @@
-/build*/
-/dist/
-/artifacts/
-*.partial
+# Active development outputs (historical rules remain in archive)
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+coverage/
+build/
+dist/
+artifacts/
+.env
+.env.*
+!.env.example
