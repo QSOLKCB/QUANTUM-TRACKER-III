@@ -46,7 +46,8 @@ async function enable(){
  try{
   if(!ctx){ctx=new AudioContext();await ctx.resume();await ctx.audioWorklet.addModule(new URL("./worklet.js",import.meta.url));
    node=new AudioWorkletNode(ctx,"qt-tracker",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});monitor=ctx.createGain();monitor.gain.value=Number($("volume").value);node.connect(monitor).connect(ctx.destination);
-   node.port.onmessage=({data:m})=>{const a=$("audio-status");a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped;$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";};
+   const audioNode=node;
+   audioNode.port.onmessage=({data:m})=>{if(node!==audioNode)return;try{const a=$("audio-status");a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped;$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";}finally{audioNode.port.postMessage({type:"status-ack",frames:m.frames});}};
    node.onprocessorerror=()=>{panic();node.disconnect();node=null;monitor=null;const old=ctx;ctx=null;old?.close().catch(()=>{});$("enable").disabled=false;status("Audio processor failed. Enable audio to restart.");};
    ctx.onstatechange=()=>{if(ctx?.state!=="running"){panic();$("enable").disabled=false;}};
    bank();

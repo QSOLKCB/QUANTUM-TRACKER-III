@@ -1,7 +1,7 @@
 import {CHANNELS,KEYS,MASTER,EXPORT_RATE,compile} from "./model.js";
 class Mixer{
  constructor(count,rate){this.rate=rate;this.voices=Array.from({length:count},()=>({sample:null,pos:0,step:0,age:0,release:-1}));this.left=0;this.right=0;this.active=0;}
- clear(){for(const v of this.voices)v.sample=null;this.active=0;}
+ clear(){for(let i=0;i<this.voices.length;i++)this.voices[i].sample=null;this.active=0;}
  on(slot,sample,note){const v=this.voices[slot];if(!v||!sample)return;v.sample=sample;v.pos=0;v.step=sample.rate/this.rate*2**((note-60)/12);v.age=0;v.release=-1;}
  off(slot){const v=this.voices[slot];if(v?.sample&&v.release<0)v.release=32;}
  tick(){
