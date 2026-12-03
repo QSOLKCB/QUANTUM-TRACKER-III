@@ -116,10 +116,11 @@ export function mountQuantumForge({getProject,getSample,getSampleIndex,addSample
  function dot(c,x,y,color='#e6c279'){c.fillStyle=color;c.beginPath();c.arc(x,y,5,0,2*Math.PI);c.fill();}
  function paint(fraction,live){
   if(!previewSample||!visual)return;
-  const frames=previewSample.pcm.length/previewSample.channels,position=Math.max(0,Math.min(frames-1,Math.round(fraction*(frames-1)))),time=position/previewSample.rate;
+  const frames=previewSample.pcm.length/previewSample.channels,position=Math.max(0,Math.min(frames-1,Math.round(fraction*(frames-1))));
+  const receipt=previewSample.generator.receipt,modelPosition=Math.round(fraction*(receipt.frames-1)),duration=receipt.frames/receipt.rate,time=modelPosition/receipt.rate;
   const wave=$('quantum-wave'),wc=wave.getContext('2d');wc.drawImage(waveCache,0,0);wc.strokeStyle='#e6c279';wc.beginPath();wc.moveTo(position/frames*wave.width,0);wc.lineTo(position/frames*wave.width,wave.height);wc.stroke();
-  $('quantum-clock').dataset.mode=live?'audio':'manual';$('quantum-clock').dataset.frame=position;
-  $('quantum-clock').textContent=(live?'Audio frame snapshot':'Manual recipe preview')+' · frame '+position+' · '+time.toFixed(3)+' s'+(!synchronizable?' · PCM or layout differs':'');
+  $('quantum-clock').dataset.mode=live?'audio':'manual';$('quantum-clock').dataset.frame=modelPosition;
+  $('quantum-clock').textContent=(live?'Audio frame snapshot':'Manual recipe preview')+' · '+(live?'frame ':'model frame ')+modelPosition+' · '+time.toFixed(3)+' s'+(!synchronizable?' · PCM or layout differs':'');
   if(live)$('quantum-scrub').value=Math.round(fraction*1000);
   const cv=$('quantum-state'),c=cv.getContext('2d'),w=cv.width,h=cv.height;c.fillStyle='#0b151c';c.fillRect(0,0,w,h);c.font='12px monospace';c.lineWidth=1.5;
   if(!$('quantum-visual-enable').checked){c.fillStyle='#91a9ad';c.fillText('Geometry disabled; audio scheduling is unchanged.',12,24);return;}
@@ -132,7 +133,7 @@ export function mountQuantumForge({getProject,getSample,getSampleIndex,addSample
   }else if(visual.engine==='qutrit'&&state){
    const colors=['#8cd7c6','#e6c279','#a9b8ff'];
    for(let k=0;k<3;k++){
-    path(c,points,p=>[16+p.time/(frames/previewSample.rate)*(w*.55-32),h-42-p.populations[k]*(h-64)],colors[k]);
+    path(c,points,p=>[16+p.time/duration*(w*.55-32),h-42-p.populations[k]*(h-64)],colors[k]);
     const x=w*.62+k*75;c.fillStyle=colors[k];c.fillRect(x,h-42-state.populations[k]*(h-64),42,state.populations[k]*(h-64));
     c.fillText('|'+k+'⟩ '+state.populations[k].toFixed(3),x-10,h-25);
     const [re,im]=state.amplitudes[k];c.font='10px monospace';c.fillText(re.toFixed(2)+(im<0?'':'+')+im.toFixed(2)+'i',x-12,h-7);c.font='12px monospace';
@@ -146,7 +147,7 @@ export function mountQuantumForge({getProject,getSample,getSampleIndex,addSample
    c.fillText('Periodic ring · '+walk.sites+' sites · probability scale 0…'+peak.toFixed(3),12,h-9);
   }else if(visual.engine==='trajectory'&&state){
    let lo=Infinity,hi=-Infinity;for(const point of points){lo=Math.min(lo,point.value);hi=Math.max(hi,point.value);}
-   const map=p=>[16+p.time/(frames/previewSample.rate)*(w-32),h-36-(hi===lo?.5:(p.value-lo)/(hi-lo))*(h-64)];path(c,points,map,'#8cd7c6');dot(c,...map(state));
+   const map=p=>[16+p.time/duration*(w-32),h-36-(hi===lo?.5:(p.value-lo)/(hi-lo))*(h-64)];path(c,points,map,'#8cd7c6');dot(c,...map(state));
    c.fillStyle='#c0d5ce';c.fillText('Explicit trajectory → '+state.target+' · '+state.value.toPrecision(5),12,18);
   }else{c.fillStyle='#91a9ad';c.fillText('No visual snapshot available.',12,24);}
  }

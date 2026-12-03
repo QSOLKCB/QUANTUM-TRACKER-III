@@ -315,6 +315,10 @@ def main():
                     assert page.locator("#quantum-clock").get_attribute("data-mode") == "manual"
                     page.keyboard.up("z")
                     page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
+                    page.locator("#quantum-scrub").fill("1000")
+                    assert page.locator("#quantum-clock").get_attribute("data-frame") == "3999"
+                    assert "model frame 3999" in page.locator("#quantum-clock").inner_text()
+                    assert "0.500 s" in page.locator("#quantum-clock").inner_text()
                 page.locator("#quantum-preset").select_option("3")
                 page.locator("#quantum-duration").fill("1")
                 page.locator("#quantum-render").click()
