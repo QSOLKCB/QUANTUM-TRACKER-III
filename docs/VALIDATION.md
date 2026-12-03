@@ -28,3 +28,7 @@ Evidence receipt: source commit/tree, toolchain versions, parameters, fixture an
 ## RAW FORGE candidate
 
 `bun test tests` adds all integer formats/endian orders, 24-bit sign extension, float nonfinite policy, stride/offset/trailing frames, independent Python amplitude/DFT/hash vectors, immutable transforms, edit identities, history limits, v1 migration/v2 portability and loop seam/reflection checks. `python3 scripts/reference_raw.py --check` independently regenerates committed fixture values. Browser smoke retains the baseline exact WAV assertion and adds actual looped Keyjazz, reinterpretation, crop/undo/redo, failed-edit preservation and retained-source round trips. See `evidence/qt-raw-001/`. Physical listening and latency remain owner acceptance checks.
+
+## MODULE HERITAGE candidate
+
+Tests distinguish structural PCM/events, canonical QT events, native-original versus native-export PCM, and QT versus native rendering. Seven independent Python fixtures undergo 14 Schism renders; exact equality for those native pairs does not imply QT/native PCM equivalence. The browser imports, auditions, plays and exports a supported module, then rejects truncation while preserving the project. IT sample-mode OFF is explicitly retained through project save/load and is not the QT key-release envelope. See `evidence/qt-module-001/` and the compatibility matrix.

@@ -1,0 +1,373 @@
+{
+  "cases": {
+    "empty32.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          []
+        ],
+        "samples": [],
+        "speed": 6,
+        "tempo": 125,
+        "title": "Original QT empty"
+      },
+      "parameters": {
+        "empty": true
+      },
+      "sha256": "a571ee66a1c734714817f6a8620690839ecd1fceedb4dee7eb2c7b56312945b3"
+    },
+    "malformed-offset.it": {
+      "reject": true,
+      "sha256": "224cd4249419c6ce83787eaffd8d8f9697829ea1f03ff536d7b0f08eedc11c31"
+    },
+    "mono-mask-reuse.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ]
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 1,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "forward",
+              "start": 0
+            },
+            "pcm16leSha256": "bbd3e9c70a011adc5fb69b7f709d5b56d90190b7cc186c5d5af0d8b4a603f28d"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 1ch 16bit signed"
+      },
+      "parameters": {},
+      "sha256": "25a117386ff66b80a714e2d05fdbdf53904ec7e7ac3585dfcda64fa42400d551"
+    },
+    "mono-signed8.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ]
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 1,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "forward",
+              "start": 0
+            },
+            "pcm16leSha256": "d6e52e19831465da991e0855a6d6142a466ff528490bab70323b86612a578b95"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 1ch 8bit signed"
+      },
+      "parameters": {
+        "bits": 8
+      },
+      "sha256": "d6794d6b29d6099ca5dae64efe5ea8f1b7a53ddc00bac622c973e63c4911f53e"
+    },
+    "multiple-orders.it": {
+      "expected": {
+        "orders": [
+          0,
+          1
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ],
+          []
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 1,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "forward",
+              "start": 0
+            },
+            "pcm16leSha256": "bbd3e9c70a011adc5fb69b7f709d5b56d90190b7cc186c5d5af0d8b4a603f28d"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 1ch 16bit signed"
+      },
+      "parameters": {
+        "multiple": true
+      },
+      "sha256": "51722b48837425f719f67f75e9d19fe3bd4210f356ba40d4ebec007e93dad8ad"
+    },
+    "pingpong.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ]
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 1,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "pingpong",
+              "start": 0
+            },
+            "pcm16leSha256": "bbd3e9c70a011adc5fb69b7f709d5b56d90190b7cc186c5d5af0d8b4a603f28d"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 1ch 16bit signed"
+      },
+      "parameters": {
+        "pingpong": true
+      },
+      "sha256": "25fca931c43909253cff89842a2e4e8034bacd4ca282495bfb029cc32042ea32"
+    },
+    "stereo-signed16.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ]
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 2,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "forward",
+              "start": 0
+            },
+            "pcm16leSha256": "834cbcd91ae20e05e8e06b15c107423d65955eba465a8c6b7f6aafb4eaf0bae9"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 2ch 16bit signed"
+      },
+      "parameters": {
+        "channels": 2
+      },
+      "sha256": "3d8ca5f37a2197c783197237fa99d3e32d11802fed7727e3018b7ab0fa20994f"
+    },
+    "stereo-unsigned8.it": {
+      "expected": {
+        "orders": [
+          0
+        ],
+        "patterns": [
+          [
+            [
+              0,
+              0,
+              60,
+              1
+            ],
+            [
+              4,
+              0,
+              60,
+              1
+            ],
+            [
+              8,
+              0,
+              72,
+              1
+            ],
+            [
+              16,
+              0,
+              255,
+              null
+            ]
+          ]
+        ],
+        "samples": [
+          {
+            "c5Speed": 22050,
+            "channels": 2,
+            "frames": 1000,
+            "loop": {
+              "end": 1000,
+              "mode": "forward",
+              "start": 0
+            },
+            "pcm16leSha256": "3db719e85789bd8fbe28db01f0dd7ab36e3345ae3321f106849faa67c01edb33"
+          }
+        ],
+        "speed": 6,
+        "tempo": 125,
+        "title": "QT 2ch 8bit unsigned"
+      },
+      "parameters": {
+        "bits": 8,
+        "channels": 2,
+        "signed": false
+      },
+      "sha256": "529e9f3f1aec7e0fe2a240b5e70844bffdd89995147b6d4d729119495883a88e"
+    },
+    "truncated.it": {
+      "reject": true,
+      "sha256": "fa0de5f1bcfad240cff192dfcff14d846beb4d8b9f8d8dc2029c10476401c0ac"
+    },
+    "unsupported-instrument-mode.it": {
+      "reject": true,
+      "sha256": "5670fbc60bd9be5b433fc1dcfef3e9b3859668237ad1226a4767bc4defdf2bb1"
+    },
+    "unsupported-tempo-effect.it": {
+      "reject": true,
+      "sha256": "0de364d675a3fd984189aa69020df10d0bcd315895cf83b71ed5bd4fec30d701"
+    }
+  },
+  "generator": "scripts/verify_it_native.py",
+  "licence": "Apache-2.0; original synthetic samples and patterns",
+  "schema": "qt.it.fixture-reference.v1"
+}

@@ -1,0 +1,449 @@
+{
+  "cases": {
+    "empty32.it": {
+      "exportSha256": "c628ea86c83179fc661bec8efad7ac6ecbe836d3d13e5f16f723becda585f11b",
+      "fixtureSha256": "a571ee66a1c734714817f6a8620690839ecd1fceedb4dee7eb2c7b56312945b3",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "nonzero": 0,
+        "peak": 0.0,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 0 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "d4ba3481727ed8574c8c1c92b002327be8917b1b99796dfaf8c39b6a44b40471"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "nonzero": 0,
+        "peak": 0.0,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 0 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "d4ba3481727ed8574c8c1c92b002327be8917b1b99796dfaf8c39b6a44b40471"
+      }
+    },
+    "mono-mask-reuse.it": {
+      "exportSha256": "5e461b84d271dec5508f98745a228331308fa641c3884af67ebd32ac14d72c6a",
+      "fixtureSha256": "25a117386ff66b80a714e2d05fdbdf53904ec7e7ac3585dfcda64fa42400d551",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 326836,
+        "peak": 0.06854248046875,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "729f0cd1cf7a2dfba3f8f686328b1419420ce7d5e17aa6ee22b30cb71e7a584d"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 326836,
+        "peak": 0.06854248046875,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "729f0cd1cf7a2dfba3f8f686328b1419420ce7d5e17aa6ee22b30cb71e7a584d"
+      }
+    },
+    "mono-signed8.it": {
+      "exportSha256": "24e1e59d84815288c8867efbccee2c1aabbdcca9dba0932b9d7a80c71a612a40",
+      "fixtureSha256": "d6794d6b29d6099ca5dae64efe5ea8f1b7a53ddc00bac622c973e63c4911f53e",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 326836,
+        "peak": 0.0673828125,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "190d3b12d49a14046e914d8d683faf977f060d6f43747e3827c7d3cef99d3bc4"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 326836,
+        "peak": 0.0673828125,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "190d3b12d49a14046e914d8d683faf977f060d6f43747e3827c7d3cef99d3bc4"
+      }
+    },
+    "multiple-orders.it": {
+      "exportSha256": "83d8d4078bb80d554882d4fc3bb5872f625046f89e5895b2cd00608e89219a58",
+      "fixtureSha256": "51722b48837425f719f67f75e9d19fe3bd4210f356ba40d4ebec007e93dad8ad",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 338688,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 651976,
+        "peak": 0.06854248046875,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 7.68,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 2 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 1.29 MiB (0:07) written in 0.00 sec\n",
+        "wavSha256": "818b863f75618118fcfbaf4db4fce147016ff99a6612ce535e385cb0d676bef2"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 338688,
+        "frequencyHz": [
+          [
+            441.0,
+            441.0
+          ],
+          [
+            882.0,
+            882.0
+          ],
+          [
+            882.0,
+            882.0
+          ]
+        ],
+        "nonzero": 651976,
+        "peak": 0.06854248046875,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 7.68,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 2 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 1.29 MiB (0:07) written in 0.00 sec\n",
+        "wavSha256": "818b863f75618118fcfbaf4db4fce147016ff99a6612ce535e385cb0d676bef2"
+      }
+    },
+    "pingpong.it": {
+      "exportSha256": "431d02daf70d139322306c78426da56b8ee4bd7ad58a5b2c932101678f7030bf",
+      "fixtureSha256": "25fca931c43909253cff89842a2e4e8034bacd4ca282495bfb029cc32042ea32",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.2028518859246,
+            441.2028518859246
+          ],
+          [
+            882.4033844042991,
+            882.4033844042991
+          ],
+          [
+            879.9885974914481,
+            879.9885974914481
+          ]
+        ],
+        "nonzero": 326980,
+        "peak": 0.074798583984375,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "d46f227829b31e2a891efd3600d690c8bc0c0894912f1aa4229faff1760602a4"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.2028518859246,
+            441.2028518859246
+          ],
+          [
+            882.4033844042991,
+            882.4033844042991
+          ],
+          [
+            879.9885974914481,
+            879.9885974914481
+          ]
+        ],
+        "nonzero": 326980,
+        "peak": 0.074798583984375,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "d46f227829b31e2a891efd3600d690c8bc0c0894912f1aa4229faff1760602a4"
+      }
+    },
+    "stereo-signed16.it": {
+      "exportSha256": "10f7ba48e3b1c246635bd976508bd9f759e98f5d6a90c75267fa9286e79a0a29",
+      "fixtureSha256": "3d8ca5f37a2197c783197237fa99d3e32d11802fed7727e3018b7ab0fa20994f",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            882.0
+          ],
+          [
+            882.0,
+            1764.0
+          ],
+          [
+            882.0,
+            1764.0
+          ]
+        ],
+        "nonzero": 325991,
+        "peak": 0.1036376953125,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "cb14c26e11387ddf31f95f2ab03e7a0d7b783c35bc0cb7cce78564ad8ef9f991"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            882.0
+          ],
+          [
+            882.0,
+            1764.0
+          ],
+          [
+            882.0,
+            1764.0
+          ]
+        ],
+        "nonzero": 325991,
+        "peak": 0.1036376953125,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "cb14c26e11387ddf31f95f2ab03e7a0d7b783c35bc0cb7cce78564ad8ef9f991"
+      }
+    },
+    "stereo-unsigned8.it": {
+      "exportSha256": "9fd5c23a13dee20244654b46fe143728634b9e6cfe7b6c4dbaca65d58792be56",
+      "fixtureSha256": "529e9f3f1aec7e0fe2a240b5e70844bffdd89995147b6d4d729119495883a88e",
+      "independentSemanticRoundTrip": true,
+      "nativeOriginalVsExportExactPCM": true,
+      "original": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            882.0
+          ],
+          [
+            882.0,
+            1764.0
+          ],
+          [
+            882.0,
+            1764.0
+          ]
+        ],
+        "nonzero": 325991,
+        "peak": 0.101409912109375,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Impulse Tracker 2.14\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "31e72294c353e98ed63d049b0966f59cf743b0b12d69b2926204a3e11f3f9de6"
+      },
+      "qtExport": {
+        "channels": 2,
+        "exit": 0,
+        "frames": 169344,
+        "frequencyHz": [
+          [
+            441.0,
+            882.0
+          ],
+          [
+            882.0,
+            1764.0
+          ],
+          [
+            882.0,
+            1764.0
+          ]
+        ],
+        "nonzero": 325991,
+        "peak": 0.101409912109375,
+        "rate": 44100,
+        "sampleWidth": 2,
+        "seconds": 3.84,
+        "stderr": "",
+        "stdout": "Schism Tracker 20261118\n\nIn portable mode.\n\nL\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n Unknown tracker\n 1 patterns, 1 samples\n\n\nE\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\n 44100 Hz, 16 bit, stereo\n 0.65 MiB (0:03) written in 0.00 sec\n",
+        "wavSha256": "31e72294c353e98ed63d049b0966f59cf743b0b12d69b2926204a3e11f3f9de6"
+      }
+    }
+  },
+  "classification": "SOFTWARE PROPERTY / NUMERICAL OBSERVATION",
+  "command": "python3 scripts/verify_it_native.py --schism <reference>/build/schismtracker --evidence evidence/qt-module-001/native-observatory.json",
+  "environment": {
+    "bun": "1.4.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "frequencyToleranceHz": 2,
+  "limitations": [
+    "Native agreement between original and QT-exported IT does not establish equivalence with QT's audio renderer.",
+    "No physical audio, listening or latency measurement.",
+    "WAVs are regenerated in a temporary directory; exact digests and numerical observations retained here."
+  ],
+  "nativePCMEquivalence": false,
+  "referenceWorkingStateUnchanged": true,
+  "schema": "qt.it.native-observatory.v1",
+  "source": {
+    "binarySha256": "658f33e7b0376bd8ef51c854f23e67d9a73a56f263165690cf8c219349dcf499",
+    "commit": "5c96862b2796f7ec950404412fa384a19f27859b",
+    "tree": "80b579fb9d70f1f5541284af6a8978dd6355a5b9"
+  },
+  "sourceFilesSha256": {
+    "scripts/verify_it_native.py": "b7794deec0143d36249ca3fde6f8ad683c9783a46c2f04b431e5c801d396629a",
+    "src/it.js": "33cebe1e3e75a318cc6a052906ebc9dbb97ab3c62d5884339508ff7e8783d871"
+  }
+}

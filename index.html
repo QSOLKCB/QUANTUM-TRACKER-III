@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Quantum Tracker III | RAW FORGE</title>
+<meta name="color-scheme" content="dark"><title>Quantum Tracker III | MODULE HERITAGE</title>
 <link rel="stylesheet" href="./css/tracker.css">
 </head>
 <body>
-<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>RAW FORGE <span>v0.2.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
+<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>MODULE HERITAGE <span>v0.3.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
 <main>
 <section class="strip" aria-label="Project">
-<label>Song <input id="title" maxlength="80"></label><button id="new">New</button><button id="demo">Demo</button><button id="open">Open project</button><input id="project-file" type="file" accept=".qt.json,.json,application/json" hidden><button id="save">Save project</button><button id="export">Export WAV</button><span id="dirty"></span>
+<label>Song <input id="title" maxlength="80"></label><button id="new">New</button><button id="demo">Demo</button><button id="open">Open project</button><input id="project-file" type="file" accept=".qt.json,.json,application/json" hidden><button id="save">Save project</button><button id="export">Export WAV</button><button id="it-open">Open IT subset</button><input id="it-file" type="file" accept=".it" hidden><button id="it-export">Export IT subset</button><span id="dirty"></span>
 </section>
+<p id="module-report" class="hint">IT subset: four channels, 32 rows, sample mode. Unsupported musical content is rejected. Keep the portable QT project for full provenance.</p>
 <section class="strip" aria-label="Transport">
 <label>BPM <input id="bpm" type="number" min="32" max="255"></label><label>Speed <input id="speed" type="number" min="1" max="12"></label>
 <label>Pattern <select id="pattern"></select></label><button id="add-pattern">+ Pattern</button>
