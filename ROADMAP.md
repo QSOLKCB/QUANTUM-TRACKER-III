@@ -1,6 +1,6 @@
 # Roadmap — The Art of Computation
 
-Status: proposed sequencing; only foundation/preservation is in scope today. Each milestone requires a separate reviewable implementation and evidence PR where appropriate; versions are targets, not published releases.
+Status: foundation merged; v0.1.0 KEYJAZZ is the current candidate. Subsequent sequencing is proposed. Each milestone requires a separate reviewable implementation and evidence PR where appropriate; versions are targets, not published releases.
 
 | Target | Mission | Acceptance deliverable |
 | --- | --- | --- |

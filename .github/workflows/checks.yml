@@ -1,4 +1,4 @@
-name: QUANTUM TRACKER III foundation
+name: QUANTUM TRACKER III checks
 on:
   push:
   pull_request:
@@ -11,3 +11,22 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - run: python3 scripts/verify_archive.py
+  keyjazz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Bun and uv binaries
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 2 -o bun.zip https://github.com/oven-sh/bun/releases/download/bun-v1.3.3/bun-linux-x64-baseline.zip
+          echo '281e6cbad969eb2f5ef5724c6cba01da40cd5fead6f8292c50ed60bd4dba78ae  bun.zip' | sha256sum -c -
+          unzip -q bun.zip
+          curl --fail --silent --show-error --location --retry 2 -o uv.tar.gz https://github.com/astral-sh/uv/releases/download/0.9.13/uv-x86_64-unknown-linux-gnu.tar.gz
+          echo 'c45a44144bf23a2182e143227b4ad0bbe41a2bb7161a637c02e968906af53fd1  uv.tar.gz' | sha256sum -c -
+          tar -xzf uv.tar.gz
+          echo "$RUNNER_TEMP/bun-linux-x64-baseline" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/uv-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+      - run: bun --version && bun test tests
+      - run: uv --version && uvx --from playwright==1.56.0 playwright install --with-deps chromium
+      - run: uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py

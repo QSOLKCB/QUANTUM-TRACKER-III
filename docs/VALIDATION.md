@@ -2,9 +2,9 @@
 
 ## Foundation
 
-The archive verifier must show the exact archived Git tree matches the pre-transition main tree. This checks paths, blobs and file modes transitively; it does not rerun native MUSIC tests. No browser or DSP implementation exists in the foundation.
+The archive verifier must show the exact archived Git tree matches the pre-transition main tree. This checks paths, blobs and file modes transitively; it does not rerun native MUSIC tests. The foundation contained no browser or DSP implementation. The v0.1.0 candidate adds those components; see [KEYJAZZ](KEYJAZZ.md).
 
-## First musical release (proposed)
+## First musical release acceptance gates
 
 - WAV and bounded raw 8-bit PCM import from local files, including non-audio bytes; invalid lengths, oversized files and malformed inputs rejected without altering current work.
 - Keyboard audition: at least two octaves, configurable octave, overlapping notes, repeated note policy, no unintended edits, key-up/focus-loss/panic stops voices. Step entry advances correctly, live capture if admitted has documented quantization.

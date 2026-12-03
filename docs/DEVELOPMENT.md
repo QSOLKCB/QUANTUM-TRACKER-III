@@ -1,6 +1,6 @@
 # Development and verification
 
-The foundation is documentation plus archive-integrity verification. It has no app runtime, package install or generated assets beyond the static banner. To verify the foundation from a checkout:
+The active v0.1.0 candidate has a dependency-free browser runtime and archive-integrity verification. To verify the foundation from a checkout:
 
 ```sh
 python3 scripts/verify_archive.py
@@ -8,24 +8,24 @@ python3 scripts/verify_archive.py
 
 This script needs Git and Python 3; no package install. The CI job uses the same check. A shallow checkout is sufficient because it compares the archived subtree object ID to the recorded baseline.
 
-## Planned toolchain
+## Toolchain
 
-- Bun: unit/property tests, test runner, local development utilities. Pin the exact Bun version on the first implementation PR. Use `bun test`; no npm CLI or mandatory Node.js.
+- Bun: unit/property tests, test runner, local development utilities. CI pins Bun 1.3.3. Use `bun test`; no npm CLI or mandatory Node.js.
 - Python: stdlib references first; use uv run, uv add and uv lock for explicitly justified dependencies. Pin the Python version and lock dependencies when introduced.
 - Python Playwright: actual browser integration, audio lifecycle and offline fixture tests. Pin browser/tool versions; browser setup is a development-only dependency.
 - GCC/Clang and Emscripten: optional C99/WASM kernels and Schism feasibility. Record versions, flags, licence inventory and artifacts.
 - Optional research: NumPy, SciPy, SymPy, QuTiP, mpmath, Matplotlib, Pillow, Manim and FFmpeg, installed only in isolated tooling profiles when needed.
 
-Once the app and tests exist, the intended local commands are:
+Run the current tests and local application with:
 
 ```sh
-bun test
-uv run python -m unittest discover -s tests/python
-uv run python scripts/smoke_browser.py
-uv run python -m http.server 8000
+bun test tests
+uvx --from playwright==1.56.0 playwright install chromium
+uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-These commands other than archive verification are future contracts, not currently runnable app tests.
+CI uses uv 0.9.13 and Playwright 1.56.0 for the isolated browser tool; the tool environment is not a fully locked research environment. The smoke test serves only the active app from a temporary subpath. Local browser installation may require OS dependencies. Python reference unit tests beyond browser validation are future work.
 
 ## Evidence
 

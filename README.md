@@ -10,16 +10,22 @@ Classic tracker composition meets Keyjazz, arbitrary binary sample interpretatio
 
 ## Status
 
-**Foundation / pre-release.** This repository currently establishes the design, preservation and validation contracts. The browser application, plugin hosts, mathematical instruments and visual renderer are planned, not implemented. No live demo or release is claimed.
+**v0.1.0 candidate — KEYJAZZ.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. Advanced synthesis, module compatibility, plugin hosts and generative visuals remain planned. No public release or deployed demo is claimed.
+
+## Run locally
+
+From the repository root, run `uv run --no-project python -m http.server 8000 --bind 127.0.0.1`, then open `http://127.0.0.1:8000/`. Click **Enable audio**. Select a sample and play Z/S/X/D/C... or Q/2/W/3/E...; toggle step entry to write notes. Use **New** for a blank arrangement or **Demo** for an original procedural sketch. Import arbitrary bytes via **Import RAW / any file**. Save a portable project and export a stereo WAV.
+
+See [KEYJAZZ controls and limits](docs/KEYJAZZ.md).
 
 ## The instrument first
 
 Load a sample, play it on the computer keyboard, discover a melody, record it into a pattern, arrange patterns into a song and export the result. Preserve the immediate workflow of a traditional tracker rather than forcing a piano roll or timeline.
 
-| Forge | Planned capability |
+| Forge | Capability / direction |
 | --- | --- |
-| TRACKER CORE / KEYJAZZ | Pattern and order editors, audition, step entry, live capture, sample-accurate transport |
-| RAW FORGE | Headerless PCM, text and arbitrary binary data as instruments, waveform editing and loops |
+| TRACKER CORE / KEYJAZZ | Candidate: pattern and order editors, audition, step entry and sample-indexed transport; live capture planned |
+| RAW FORGE | Candidate: signed/unsigned 8-bit raw data and waveform preview; advanced edits and loops planned |
 | SIGNAL FORGE | Sample playback, envelopes, filters, mixing and conventional synthesis |
 | QUANTUM / LATTICE / CHAOS FORGE | Simulated qutrits, quasiperiodic modulation, E8 roots, ternary, nonlinear systems, bytebeat |
 | PHOTON FORGE | Synchronized generative visuals, spectral analysis, shaders and mathematical geometry |
@@ -51,6 +57,6 @@ Native VST binaries cannot run directly in the browser. A local, opt-in native V
 
 The previous native MUSIC project is preserved at [archive/music-native](archive/music-native/README.md) as an exact pre-transition Git tree, including its C99/GTK implementation, tests, packaging, evidence and licences. It is not the active build.
 
-The existing [Apache-2.0 licence](LICENSE) remains in place for original repository work. No Schism, musical language runtime or other upstream source is incorporated by this foundation. Future imports require component-level licence and compatibility review; no blanket relicensing is implied.
+The existing [Apache-2.0 licence](LICENSE) remains in place for original repository work. No Schism, musical language runtime or other upstream source is incorporated by this implementation. Future imports require component-level licence and compatibility review; no blanket relicensing is implied.
 
 QSOL-IMC · Sound / Mathematics / Light / Code
