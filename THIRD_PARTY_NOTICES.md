@@ -1,0 +1,11 @@
+# Third-party policy
+
+The active foundation contains original documentation/tooling and the existing Apache-2.0 licence. No external DSP, tracker, shader or creative-language implementation has been added. Mentioning a project does not incorporate or endorse its code.
+
+- Historical MUSIC source, miniaudio notices and Windows dependency documentation remain in the exact archive; their original licences and obligations are unchanged.
+- Schism Tracker: upstream COPYING at 5c96862b2796f7ec950404412fa384a19f27859b contains GPL version 2. Inspect per-file licence terms and compatibility before any incorporation; Apache-2.0 is not generally compatible with GPL-2.0-only combined distribution. An external oracle does not require vendoring its implementation.
+- Original Impulse Tracker assembly source is a potential behavioural reference; verify exact licence and source headers before reuse.
+- Faust, Csound, SuperCollider, Pure Data, Strudel, Hydra, WAM, ISF, VST3 SDK and all transitive dependencies require pinned licence inventory. Copyleft and generated-code obligations, native plugin licences, trademarks, fonts, samples and presets require separate review. Do not infer one licence for all adapters.
+- Prefer explicit boundaries and separately licensed optional components; process boundaries alone do not guarantee legal separation. Owner approval and compliance review precede distribution.
+
+For each admitted dependency record name, origin, exact version/commit, file/component licence, notices, modification status, build/download hashes, distribution obligations and the reason it is required. No automatic CDN loading or opaque dependency installation.

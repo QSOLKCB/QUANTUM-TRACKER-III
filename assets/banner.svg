@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+<title id="title">QUANTUM TRACKER III</title><desc id="desc">The Art of Computation — Sound, Mathematics, Light, Code</desc>
+<rect width="960" height="240" rx="10" fill="#101820"/><rect x="12" y="12" width="936" height="216" rx="6" fill="none" stroke="#527c83"/>
+<g fill="none" stroke="#6bb5b3" opacity=".24">
+<path d="M24 120 Q100 0 176 120 T328 120 T480 120 T632 120 T784 120 T936 120"/>
+<path d="M24 120 Q100 240 176 120 T328 120 T480 120 T632 120 T784 120 T936 120"/>
+<ellipse cx="480" cy="120" rx="420" ry="76"/><ellipse cx="480" cy="120" rx="360" ry="92"/>
+</g><g font-family="monospace" text-anchor="middle">
+<text x="480" y="50" font-size="15" letter-spacing="7" fill="#9bbdbd">QSOL-IMC</text>
+<text x="480" y="119" font-size="48" font-weight="bold" letter-spacing="2" fill="#e7f2ee">QUANTUM TRACKER III</text>
+<text x="480" y="155" font-size="20" letter-spacing="5" fill="#c9b278">THE ART OF COMPUTATION</text>
+<text x="480" y="199" font-size="13" letter-spacing="4" fill="#9bbdbd">SOUND / MATHEMATICS / LIGHT / CODE</text>
+</g></svg>
