@@ -1,31 +1,46 @@
-# Language and plugin interoperability — proposals
+# Language and plugin interoperability — SIGNAL FORGE assessment
 
-Each adapter is an independent feasibility task, not an installation requirement or current capability. Evaluate exact upstream source, licence, build, offline packaging, audio timing, state serialization and security before admitting it.
+Assessment updated 2026-12-04 (Australia/Adelaide). This is a documented integration assessment, not implemented plugin hosting. Core SIGNAL FORGE synthesis, effects, mixing and portable sample playback remain independent of every optional tool below.
 
-| Technology | Proposed use | Boundary |
+The recorded local executable probe found `emcc`, `faust`, `csound`, `sclang` and `pd` unavailable on PATH; see [baseline evidence](../evidence/qt-raw-001/baseline.json). No optional audio-language installation or original-instrument render was performed. Consequently there is no claimed Faust/Csound/SuperCollider/Pd WAV demonstration. Absence of these executables does not establish that every possible package, server binary or alternate installation is absent. JavaScript package installations and GPU capability were not exhaustively inventoried.
+
+Primary documentation below was inspected on the assessment date. Moving documentation and development branches are feasibility references, not pinned admitted dependencies. Displayed documentation versions are recorded where useful; no latest-release assertion or compatible build result is inferred from them.
+
+## Audio priorities
+
+| Technology | Observed local state | Upstream pathway | Proposed QT disposition |
+| --- | --- | --- | --- |
+| **Faust** | `faust` unavailable; no generated artifact | Compiler emits WebAssembly; web deployment supports WebAudio nodes and offline rendering. [Compiler](https://faustdoc.grame.fr/manual/compiler/), [web deployment](https://faustdoc.grame.fr/manual/deploying/) | First browser-DSP adapter candidate: compile a small original, reviewed DSP ahead of time, then package its generated module and metadata locally. Keep compilation outside the audio callback. Do not embed a compiler or remote compilation service by default. |
+| **Csound** | `csound` unavailable; no native or WASM render | Official browser API exposes WebAudio operation, optional worker/SAB paths, virtual filesystem and offline render events. Its current README documents the v7.0.0+ AudioWorklet transition. [Official browser implementation/API](https://github.com/csound/csound/tree/develop/wasm/browser) | First evaluate an explicitly run original score → bounded WAV → normal sample import. A separate browser runtime adapter may follow only after package/opcode limits, memory, timing and licensing checks. No claim that native opcodes/plugins all work in WASM. |
+| **SuperCollider** | `sclang` unavailable; `scsynth`/`supernova` availability not independently established | Official **3.14.1 help** describes non-realtime rendering from a precomputed OSC score and separate real-time OSC-controlled servers. [NRT guide](https://docs.supercollider.online/Guides/Non-Realtime-Synthesis.html) | Prioritize an optional local NRT generator that exports a WAV and receipt. Defer a live OSC bridge until separately authorized and measured. No SuperCollider browser port is demonstrated. |
+
+These priorities are engineering judgments from the inspected interfaces. Ahead-of-time Faust can fit a small static DSP boundary; offline Csound/SuperCollider can contribute rendered instruments without making their languages mandatory browser runtimes. Their actual suitability still requires an original fixture, resource measurements, parameter/state mapping and independent numerical checks.
+
+## Other candidate adapters
+
+| Technology | Installed / implemented here | Investigated pathway and disposition |
 | --- | --- | --- |
-| Faust | Functional DSP, custom synths and effects | Compile admitted patches to JS/WASM ahead of time |
-| Csound | Algorithmic synthesis, granular/spectral and physical models | Optional browser/WASM runtime or offline generator |
-| SuperCollider | sclang composition and scsynth/supernova DSP | Initially optional local OSC bridge, or bounded offline rendering; browser port requires separate evidence |
-| Pure Data | Graphical patches | Evaluate WebPd-supported subset or optional local bridge |
-| Strudel / TidalCycles | Pattern algebra | Explicit event conversion to tracker patterns; licence review; Tidal external optional |
-| Bytebeat | Integer expression synthesis | Restricted expression AST, fixed operations, bounded work; no eval |
-| Hydra | Live-coded visuals | Optional trusted adapter, explicit execution |
-| GLSL / WGSL | Visual and compute shaders | WebGL2 baseline; WebGPU feature detection and fallback |
-| ISF | Metadata-driven visual shader compatibility | Document supported subset and resource bounds |
-| WAM | Browser audio plugin compatibility | Explicit trust, pin versions, no auto-fetch |
-| VST3 | Native instruments/effects | Optional separate local C++ host; no native binaries in browser |
+| Pure Data / WebPd | `pd` unavailable; no adapter | WebPd compiles supported patch graphs to JavaScript or AssemblyScript/WASM and excludes the native graphical editor/GEM. Its documented CLI requires Node.js, so that CLI is not admitted to the required Bun-only workflow. Defer to a separately assessed optional build/export path or local bridge; no blanket `.pd` compatibility. [Upstream WebPd](https://github.com/sebpiq/WebPd) |
+| Strudel | No QT integration; local package availability not established | Separate pattern core/mini-notation packages and output packages make bounded event conversion a plausible first adapter. Defer live REPL/transpiler execution and external sample fetches; preserve explicit timing, seed and unsupported-event diagnostics. [Official package map](https://strudel.cc/technical-manual/packages/) |
+| WAM | No host or plugins admitted | API describes ES-module initialization, audio nodes, serializable state and scheduled events. A future host needs a bounded event/state adapter and per-plugin tests; API support is not a trust boundary. No automatic URL import. [WAM API](https://github.com/WebAudioModules/api) |
+| VST3 | No host, SDK build or native plugin loading | Upstream **SDK 3.8.x** documents native hosts and platform-dependent delivery. Defer to an optional separately authorized native host/bridge. DLL/SO/bundle import is not browser binary compatibility; source-to-WASM would require an individual plugin experiment. [Steinberg SDK](https://github.com/steinbergmedia/vst3sdk) |
+| Hydra | No engine integrated; package availability not established | The upstream synth engine can be embedded as a visual component, but its repository labels the engine AGPL-3.0; a separate licensing decision is required. Defer trusted visual-only integration; isolate its frame scheduling from audio, exclude microphone/camera/network acquisition by default, and retain Canvas fallback. [Hydra synth engine](https://github.com/hydra-synth/hydra-synth) |
+| GLSL / WebGL2 | Core visuals currently Canvas; GPU behavior not tested | Candidate optional visual shader backend, with context-loss recovery, bounded texture/resolution budgets and fixed admitted shaders. The inspected WebGL 2.0 page identifies itself as an editor's draft dated 2026-06-30. [Khronos specification](https://registry.khronos.org/webgl/specs/latest/2.0/) |
+| WGSL / WebGPU | No implementation or device conformance result | Defer compute/shader acceleration until capability checks and identical-fixture A/B measurements justify it. The inspected WGSL publication is a **Candidate Recommendation Draft, 2026-11-28**, not a guarantee of device support. [Dated W3C specification](https://www.w3.org/TR/2026/CRD-WGSL-20261128/) |
+| ISF / restricted bytebeat | No adapter | Retain as future proposals: metadata-driven admitted shaders and a bounded allowlisted expression AST respectively. No generic JavaScript evaluation or automatic shader/plugin execution. |
 
-Useful upstream references: [Faust](https://faustdoc.grame.fr/), [Csound](https://csound.com/), [SuperCollider](https://supercollider.github.io/), [Pure Data](https://puredata.info/), [Strudel](https://strudel.cc/), [Hydra](https://hydra.ojack.xyz/), [WAM](https://www.webaudiomodules.com/), [ISF](https://docs.isf.video/), [VST3 SDK](https://github.com/steinbergmedia/vst3sdk).
+## Licensing and offline admission
 
-## QAP / QVP proposed contracts
+No implementation, patch, preset, third-party sample or runtime from this survey is incorporated. An exact component-level license inventory remains required before any adapter is admitted. Upstream [Csound documentation](https://github.com/csound/csound/tree/develop/wasm/browser#license) distinguishes the browser wrapper from its LGPL WASM binary; the [VST3 repository](https://github.com/steinbergmedia/vst3sdk) advertises MIT for its current SDK. Neither observation settles all generated-code, dependency, opcode/plugin, sample, trademark or redistribution obligations. Do not infer Apache compatibility for an entire ecosystem or copy GPL/AGPL implementations into the core. Follow [third-party policy](../THIRD_PARTY_NOTICES.md) for a pinned source/license decision.
 
-QAP (Quantum Audio Processor): versioned descriptor, parameter IDs/ranges, event input with sample offsets, bounded buffer processing, state/preset serialization, deterministic seed, offline support and limits. QVP (Quantum Visual Processor): versioned descriptor, parameter/state snapshots, frame time derived from audio clock, declared buffers, render limits and optional offline frame export.
+An admitted optional package must be self-contained: record exact commits/versions, source and binary hashes, compiler flags, dependency locks where needed, license notices, original patch/score, parameters/seed, output rate/channels/frames and PCM hash. Package an explicit local asset allowlist rather than runtime CDN requests. Test loading from a static subpath with network disabled and optional tooling absent. Store rendered PCM in the portable project so later playback does not depend on regeneration, a local path or an external process.
 
-No arbitrary executable code is loaded from project files. External plugins require deliberate installation/trust and explicit failure isolation. WASM memory isolation alone does not bound execution time.
+For a future original offline demonstration, inspect the score and dependencies first, set duration/output/allocation limits, run it explicitly in isolated local tooling, then verify finite PCM, gain, timing, hashes and provenance before import. No command in the browser may launch a native process. Missing optional tools remain a reported blocker for that demonstration, not for the core instrument.
 
-## Native bridge
+## QAP / QVP contracts and execution boundaries
 
-VST2 is discontinued; VST3 remains a separate technology. Evaluate VST3 SDK 3.8+ MIT terms at the pinned revision, including trademark and third-party restrictions. A conventional DLL/SO/bundle cannot be loaded directly by a browser. A source-to-WASM experiment is plugin-specific, not binary compatibility.
+QAP remains a proposal for versioned parameter schemas, bounded input/output buffers, event sample offsets, state/seed serialization, deterministic offline support and explicit resource limits. QVP remains a proposal for timestamped bounded snapshots, declared visual buffers, audio-derived presentation time and optional offline frames. Neither is a claim of WAM, VST3 or arbitrary language compatibility.
 
-SuperCollider/Pd/VST3 bridges may run as local processes only with owner opt-in. Design authenticated loopback transport, origin validation, bounded message/audio buffers, explicit device selection, no network exposure by default, crash recovery and measured latency. Native plugin binaries execute with native privileges; do not promise sandboxing that has not been implemented. No native bridge required for core playback.
+Unknown project data never becomes executable code. Compilers, expressions, plugins and shaders require deliberate admission; WASM memory separation alone does not bound CPU time, callback allocations or host imports. Keep parsing/compilation outside `AudioWorklet.process()`, cap voices/events/memory, retain panic and conservative gain, and measure underrun/deadline pressure before enabling live integration.
+
+Any future SuperCollider/Pd/VST3 local bridge requires owner opt-in, explicit process/device selection, authenticated loopback transport, origin checks, bounded queues, crash recovery and measured scheduling. It must not expose an unauthenticated service or silently grant native-code trust. No bridge, microphone capture, external API, Node/npm CLI, backend service or mandatory language runtime is added by this assessment.

@@ -30,3 +30,13 @@ CI uses uv 0.9.13 and Playwright 1.56.0 for the isolated browser tool; the tool 
 ## Evidence
 
 Record baseline and candidate commits/trees, command, environment, fixture hashes, observed metrics, failure cases and tolerance. Separate wall-clock measurements from DSP sample-time tests. Browser CI cannot certify physical key-to-speaker latency; use owner acceptance and instrumented hardware tests. Do not call a check green until its result is observed.
+
+SIGNAL references and performance commands (stdlib Python; Bun, no Node executable):
+
+```sh
+uv run --no-project python scripts/reference_signal.py --check
+bun scripts/performance_observatory.js > /tmp/qt-performance.json
+uv run --no-project --with playwright==1.56.0 python scripts/smoke_performance.py --output /tmp/qt-browser-performance.json
+```
+
+The Bun benchmark uses Bun's built-in `node:os` compatibility namespace solely for host metadata. This does not add Node/npm as a development or runtime dependency. On the observed Ubuntu 26.04 host, pinned Playwright 1.56 required the Ubuntu24 browser download override; CI remains Ubuntu24 with checksum-pinned Bun1.3.3/uv0.9.13.

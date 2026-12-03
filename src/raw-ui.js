@@ -16,7 +16,7 @@ export function mountRawForge({getSample,validateCandidate,replaceSample,addSamp
  const options=()=>({format:$('raw-format').value,endian:$('raw-endian').value,channels:n('raw-channels'),rate:n('raw-rate'),offset:n('raw-offset'),stride:n('raw-stride')});
  const selection=()=>({start:n('selection-start'),end:n('selection-end'),value:n('edit-value')});
  const guarded=fn=>()=>{try{fn();}catch(e){fail(e);}};
- function commit(candidate){validateCandidate(candidate);history.commit(candidate);replaceSample(candidate);current=candidate;refresh(false);focus();}
+ function commit(candidate){if(candidate.instrument)candidate={...candidate,instrument:{...candidate.instrument,root:candidate.root??60,fine:candidate.fine??0,loop:candidate.loop??{mode:"off",start:0,end:candidate.pcm.length/candidate.channels}}};validateCandidate(candidate);history.commit(candidate);replaceSample(candidate);current=candidate;refresh(false);focus();}
  function view(){const s=getSample();if(!s)return;const frames=s.pcm.length/s.channels;viewCount=Math.max(1,Math.min(frames,Math.floor(n('view-count')||frames)));viewStart=Math.max(0,Math.min(frames-viewCount,Math.floor(n('view-start')||0)));$('view-start').value=viewStart;$('view-count').value=viewCount;draw();}
  function draw(){const s=getSample();if(!s)return;const cv=$('wave'),c=cv.getContext('2d'),w=cv.width,h=cv.height;c.fillStyle='#0b151c';c.fillRect(0,0,w,h);
   c.fillStyle='#31564f';const a=(n('selection-start')-viewStart)/viewCount*w,b=(n('selection-end')-viewStart)/viewCount*w;c.fillRect(a,0,b-a,h);

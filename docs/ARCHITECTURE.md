@@ -57,3 +57,7 @@ archive/music-native/    exact preserved former application
 ```
 
 This is a proposed layout, not a description of existing modules. The first implementation may start smaller. Keep Apache-2.0 core independent from copyleft upstream code unless the owner approves a compatible architecture and distribution plan.
+
+## SIGNAL candidate execution boundaries
+
+`signal-worker.js` generates bounded PCM outside the UI/audio threads. `signal.js` holds validated instrument/effect descriptors and original scalar DSP. The engine preallocates voice slots and effect buffers; configuration happens outside `process()`, while live and offline rendering share the same mixer/effects/tail contract. `signal-ui.js` displays bounded AnalyserNode snapshots at a reduced refresh rate. AudioWorklet status retains one outstanding acknowledged record at intervals of at least 2048 frames; extra channel meters reuse typed storage. Rendering has no dependency on drawing.

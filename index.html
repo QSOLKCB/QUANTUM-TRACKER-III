@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Quantum Tracker III | MODULE HERITAGE</title>
+<meta name="color-scheme" content="dark"><title>Quantum Tracker III | SIGNAL FORGE</title>
 <link rel="stylesheet" href="./css/tracker.css">
 </head>
 <body>
-<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>MODULE HERITAGE <span>v0.3.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
+<header><div><div class="eyebrow">QSOL-IMC / THE ART OF COMPUTATION</div><h1>QUANTUM TRACKER III</h1><p>SIGNAL FORGE <span>v0.4.0 candidate</span></p></div><div class="header-actions"><button id="enable">Enable audio</button><button id="play">Play song</button><button id="stop">Stop</button><button id="panic" class="danger">Panic</button></div></header>
 <main>
 <section class="strip" aria-label="Project">
 <label>Song <input id="title" maxlength="80"></label><button id="new">New</button><button id="demo">Demo</button><button id="open">Open project</button><input id="project-file" type="file" accept=".qt.json,.json,application/json" hidden><button id="save">Save project</button><button id="export">Export WAV</button><button id="it-open">Open IT subset</button><input id="it-file" type="file" accept=".it" hidden><button id="it-export">Export IT subset</button><span id="dirty"></span>
@@ -31,6 +31,7 @@
 <label>Monitor gain <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6"></label>
 <div class="meter"><div id="meter-fill"></div></div><output id="audio-status" data-audible="0" data-voices="0" data-playing="false">Audio disabled</output>
 </aside></div>
+<section class="panel" id="signal-workbench"></section>
 <p id="status" role="status" aria-live="polite">Load a sample or explore the original built-in sketch. Audio starts only after Enable audio.</p>
 </main><footer>Local files only · no accounts · no telemetry · experimental original tracker</footer>
 <script type="module" src="./src/app.js"></script>

@@ -186,11 +186,74 @@ def main():
                 page.locator("#it-file").set_input_files(str(bad_it))
                 page.wait_for_function("document.querySelector('#status').textContent.startsWith('Error:')")
                 assert page.locator("#title").input_value() == "Browser IT"
+                # SIGNAL FORGE: worker generation, voice ownership, mixer/effects and persistence.
+                page.locator("#new").click()
+                page.locator("#signal-engine").select_option("sine")
+                page.locator("#signal-duration").fill("1")
+                page.locator("#signal-render").click()
+                page.wait_for_function("document.querySelector('#sample').options.length === 1 && document.querySelector('#sample-info').textContent.includes('22050 frames')")
+                page.locator("#inst-polyphony").fill("1")
+                page.locator("#inst-release").fill("0.05")
+                page.locator("#instrument-apply").click()
+                page.locator("#grid").focus()
+                page.keyboard.down("z")
+                page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '1'")
+                page.keyboard.down("x")
+                page.wait_for_timeout(60)
+                page.keyboard.up("z")
+                page.wait_for_timeout(60)
+                assert page.locator("#audio-status").get_attribute("data-voices") == "1"
+                page.keyboard.up("x")
+                page.wait_for_function("document.querySelector('#audio-status').dataset.voices === '0'")
+                page.locator("#edit").click()
+                page.keyboard.press("z")
+                page.locator("#off").click()
+                page.locator("#ch-volume-0").fill("0.75")
+                page.locator("#ch-pan-0").fill("-0.5")
+                page.locator("#mixer-apply").click()
+                page.locator("#signal-workbench details").nth(1).locator("summary").click()
+                page.locator("#effects-bypass").uncheck()
+                page.locator("#fx-filter-type").select_option("lowpass")
+                page.locator("#fx-delay-mix").fill("0.25")
+                page.locator("#effects-apply").click()
+                page.locator("#measure-response").click()
+                assert "Measured 4096-frame" in page.locator("#status").inner_text()
+                page.locator("#play").click()
+                page.wait_for_function("document.querySelector('#audio-status').dataset.playing === 'true'")
+                page.wait_for_timeout(100)
+                page.locator("#panic").click()
+                with page.expect_download() as d:
+                    page.locator("#save").click()
+                signal_project = root / "signal.qt.json"
+                d.value.save_as(signal_project)
+                signal_model = json.loads(signal_project.read_text())
+                assert signal_model["samples"][0]["instrument"]["polyphony"] == 1
+                assert signal_model["samples"][0]["generator"]["engine"] == "sine"
+                assert signal_model["samples"][0]["original"] == signal_model["samples"][0]["pcm"]
+                assert signal_model["mixer"]["channels"][0]["pan"] == -0.5
+                assert signal_model["effects"]["delay"]["mix"] == 0.25
+                page.locator("#new").click()
+                page.locator("#project-file").set_input_files(str(signal_project))
+                page.wait_for_function("document.querySelector('#sample').options.length === 1")
+                assert page.locator("#inst-polyphony").input_value() == "1"
+                assert page.locator("#fx-delay-mix").input_value() == "0.25"
+                with page.expect_download(timeout=30000) as d:
+                    page.locator("#export").click()
+                signal_wav = root / "signal.wav"
+                d.value.save_as(signal_wav)
+                with wave.open(str(signal_wav), "rb") as f:
+                    rendered = array("h", f.readframes(f.getnframes()))
+                    assert max(rendered) > 0 and min(rendered) < 0
+                    assert max(abs(x) for x in rendered) < 32767
+                page.locator("#fx-filter-frequency").fill("99999")
+                page.locator("#effects-apply").click()
+                assert page.locator("#status").inner_text().startswith("Error:")
+                page.locator("#fx-filter-frequency").fill("1200")
                 if os.environ.get("QT_SCREENSHOT"):
                     page.screenshot(path=os.environ["QT_SCREENSHOT"], full_page=True)
                 assert not errors, errors
                 print("Chromium", browser.version, "PCM SHA-256", hashlib.sha256(output.read_bytes()).hexdigest())
-                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection")
+                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection, SIGNAL generation/voices/mix/effects/roundtrip")
                 browser.close()
         finally:
             server.shutdown()

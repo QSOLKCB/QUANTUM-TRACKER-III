@@ -1,0 +1,166 @@
+{
+  "schema": "qt.performance.v1",
+  "classification": "SOFTWARE PROPERTY / OBSERVED PERFORMANCE",
+  "environment": {
+    "bun": "1.4.5",
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "logicalCPUs": 32
+  },
+  "method": {
+    "sampleRate": 48000,
+    "blockFrames": 128,
+    "deadlineMs": 2.6666666666666665,
+    "rounds": 8,
+    "blocksPerRound": 512,
+    "order": "alternate forward/reverse effects order each round; identical looping fixture; 128 warmup blocks each",
+    "optimizationAdopted": false
+  },
+  "cases": [
+    {
+      "voices": 1,
+      "effects": "bypass",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.009170000000011669,
+        "p95": 0.014319999999999666,
+        "p99": 0.032120000000000815,
+        "worst": 0.07672999999999952
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 1,
+      "effects": "filter-delay",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.011470000000002756,
+        "p95": 0.015290000000000248,
+        "p99": 0.015700999999999965,
+        "worst": 0.022670000000001522
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 1,
+      "effects": "full-chain",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.017220000000008895,
+        "p95": 0.02598000000000411,
+        "p99": 0.0276100000000028,
+        "worst": 0.046280000000002985
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 8,
+      "effects": "bypass",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.023669999999924585,
+        "p95": 0.02891999999997097,
+        "p99": 0.04070000000001528,
+        "worst": 0.3073100000000011
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 8,
+      "effects": "filter-delay",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.025809999999978572,
+        "p95": 0.026400000000023738,
+        "p99": 0.030720000000087566,
+        "worst": 0.07877000000007683
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 8,
+      "effects": "full-chain",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.031890000000032614,
+        "p95": 0.033069999999952415,
+        "p99": 0.03645000000000209,
+        "worst": 0.07183000000003403
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 24,
+      "effects": "bypass",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.056170000000065556,
+        "p95": 0.05922999999984313,
+        "p99": 0.06095100000015918,
+        "worst": 0.07290000000011787
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 24,
+      "effects": "filter-delay",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.0592700000000832,
+        "p95": 0.06229999999982283,
+        "p99": 0.06395999999995183,
+        "worst": 0.09870999999998276
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    },
+    {
+      "voices": 24,
+      "effects": "full-chain",
+      "blockMs": {
+        "n": 4096,
+        "median": 0.06543000000010579,
+        "p95": 0.068779999999947,
+        "p99": 0.07045000000016444,
+        "worst": 0.08055000000001655
+      },
+      "overDeadline": 0,
+      "allocatedEffectBufferBytes": 310304
+    }
+  ],
+  "offline": {
+    "seconds": 3.84,
+    "milliseconds": {
+      "n": 8,
+      "median": 15.396428000000014,
+      "p95": 36.974789999999985,
+      "p99": 36.974789999999985,
+      "worst": 36.974789999999985
+    },
+    "medianTimesRealtime": 249.40849916617
+  },
+  "memory": {
+    "observedPeakJSHeap": 4316221,
+    "observedPeakProcessRSS": 57409536,
+    "note": "Sampled process values; not a hard peak or browser AudioWorklet allocation profile"
+  },
+  "limitations": [
+    "Microbenchmark host scheduling is not a hardware underrun or latency measurement",
+    "Callback source reviewed for preventable allocations; browser internal cloning/GC separate",
+    "No parallel renderer or optimization adopted; previous scalar contract retained as oracle"
+  ],
+  "sourceSHA256": {
+    "src/engine.js": "4d987a46ed5638b4bc01145e680bb95bcbb447df79af234a073559e129531cbc",
+    "src/model.js": "19cb8b1e775307eeabee1e0272f69fb33e4869b71542d5b19fee6a7ea321c406",
+    "src/signal.js": "c03bdc4aaedc2a65ea0d07776aa74f82d317ab9840d7d654b4a3b6ef07707138",
+    "scripts/performance_observatory.js": "42fd8b438a6e1126cbf90ea371a3d273939724cbdc786383ef790ca544433ada"
+  }
+}
