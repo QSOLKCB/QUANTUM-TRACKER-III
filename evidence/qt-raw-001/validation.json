@@ -1,0 +1,53 @@
+{
+  "mission": "QT-RAW-001",
+  "baseline_commit": "b67fc1b3a61392f70c4dac916571d1a963a9adb2",
+  "baseline_tree": "1cb56497f9990dc4dfe5c7a343e14e7dbb421095",
+  "candidate_identity": "Recorded after commit in PR body and external post-commit receipt; not self-referential",
+  "implementation": [
+    "9 PCM formats, both endian orders, mono/stereo offset/stride",
+    "immutable-source PCM and byte edits; bounded session history",
+    "loop/tuning, selection and zoom workbench",
+    "v1 migration / portable v2 current-original-source assets",
+    "original RAW demo instruments; bounded DFT and SHA256"
+  ],
+  "tests": {
+    "bun": {
+      "passed": 43,
+      "failed": 0,
+      "assertions": 2428
+    },
+    "browser": "PASS Chromium 141.0.7390.37 / Playwright 1.56.0; actual numerical output and RAW workflow",
+    "python": "18 independent byte conversion and analysis vectors; DFT abs tolerance 1e-14",
+    "telemetry": "original backpressure regression retained and passing"
+  },
+  "reproducibility": {
+    "D0": "legacy events unchanged",
+    "D1": "Python signal analysis and DFT tolerance 1e-14",
+    "D2": "legacy fixture PCM hash unchanged in declared Chromium environment; no cross-browser identity claim"
+  },
+  "archive_tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68",
+  "licence": "Original Apache-2.0 application/fixtures. No donor implementation copied. Read-only reference catalog includes exclusions.",
+  "review": "Separate implementation agent reviewed integration; fixed valid-large-WAV SHA bound and fractional view indices; loop interpolation inspected. Exact commit review remains requested.",
+  "limitations": [
+    "Canonical rendered PCM remains int16; original source retained",
+    "Session undo resets when switching samples or opening projects; recipes remain portable",
+    "History eviction may remove undo for large states",
+    "Spectrum is bounded first-window DFT, not full recording PSD",
+    "No physical listening, latency or Firefox/WebKit evidence",
+    "No releases/tags/merge authorized or performed"
+  ],
+  "owner_checklist": [
+    "Enable audio at conservative monitor level",
+    "Import an inert file; reinterpret rate/endian/channel/stride",
+    "Select loop, tune root/fine, play overlapping keyboard notes",
+    "Apply edits then undo/redo, slice, inspect hashes",
+    "Save/reopen self-contained project and export WAV"
+  ],
+  "artifacts": {
+    "unit.log": "6fc6e82b35741c4efaf3acf548066221f201bc97e2413210e71ccb0b2aeb9c69",
+    "workbench.png": "2ecb0ab6593fef4c58ee182b285e41629560708dd443edfe24d8303e26aaf2fc",
+    "schism-native-tests.log": "059d4b274edc5e7dbae03931ac790e47135e704d43417c8a070db00653b35539",
+    "browser.log": "776c22bd1068441cfa7d14b327bb88420a1fa0c87d33ab394e3cf8d29c35d859",
+    "baseline.json": "bcfb7fa58d30b51bdc7d539af3ccac4b9d4881a765f6b24bf8728291c6628651"
+  }
+}

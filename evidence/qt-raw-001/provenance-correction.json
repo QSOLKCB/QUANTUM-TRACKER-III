@@ -1,0 +1,53 @@
+{
+  "mission": "QT-RAW-001",
+  "kind": "provenance-correction-validation",
+  "baseline_commit": "ce04e68f39132d86da699fa2b1f916ea31f7a9f6",
+  "baseline_tree": "cde6edd9ef11105568da2aa26ee3ba0f4f806146",
+  "finding": "R1: original decoding rate/channels lost after reinterpretation and save",
+  "change": "Add optional qt.source-decoding.v1 originalInterpretation, validate against source/original assets, retain across transformations and project roundtrip; older v2 absence remains unknown.",
+  "toolchain": {
+    "bun": "1.4.5",
+    "uv": "0.13.9",
+    "python_browser": "3.13.14",
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37"
+  },
+  "checks": [
+    {
+      "command": "bun test tests",
+      "passed": 46,
+      "failed": 0,
+      "assertions": 2454
+    },
+    {
+      "command": "uv run --no-project python scripts/reference_raw.py --check",
+      "result": "PASS",
+      "vectors": 18,
+      "fixture_sha256": "89739595515ecbe977c637da37bfc94b2ac4269c11ed848a91fe1bbde8f7fbf5"
+    },
+    {
+      "command": "python3 scripts/verify_archive.py",
+      "result": "PASS",
+      "archive_tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68"
+    },
+    {
+      "command": "uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py",
+      "result": "PASS",
+      "wav_sha256": "c337ea8c6345d5fccb84a0c944b232306862b728043939ff57afafee0fe5b951",
+      "scope": "Existing browser gates plus real WAV/RAW import original receipt, rate/channel reinterpretation and retained original receipt after save/reopen"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "negative_results": [
+    "Initial browser run under restricted sandbox failed creating the loopback socket (PermissionError). Authorized escalation rerun passed."
+  ],
+  "claim": "SOFTWARE PROPERTY",
+  "limitations": [
+    "No hardware listening or physical latency evidence",
+    "Legacy original decoding metadata cannot be recovered when missing; no values invented",
+    "No GitHub CI or independent approval claim for this correction"
+  ]
+}

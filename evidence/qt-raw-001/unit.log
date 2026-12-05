@@ -1,0 +1,57 @@
+bun test v1.4.5 (a7733435c)
+
+tests/keyjazz.test.js:
+(pass) physical key mapping spans exactly two octaves and bounds [0.26ms]
+(pass) raw interpretation, arbitrary text and bounds [0.49ms]
+(pass) project roundtrip preserves PCM and cells; reject malformed references [8.81ms]
+(pass) order sequence, rational row positions and stable channel ordering [0.24ms]
+(pass) live polyphony, note release and panic [0.75ms]
+(pass) live and offline use same engine; WAV header and samples [29.43ms]
+(pass) WAV PCM parsing and truncation [2.48ms]
+(pass) stereo PCM 8-bit, odd chunk padding, invalid align [0.19ms]
+(pass) sample bank bound and sample references [1.43ms]
+
+tests/worklet.test.js:
+(pass) worklet reuses status, bounds outstanding reports and coalesces stalled UI [4.54ms]
+
+tests/raw-project.test.js:
+(pass) v1 migration preserves PCM, deterministic v2 roundtrip retains bytes and provenance [0.34ms]
+(pass) project rejects aggregate assets and invalid loop/tuning without changing input [115.93ms]
+(pass) forward loop halfopen endpoint, seam interpolation, large overshoot and noteoff [0.39ms]
+(pass) pingpong reflects at frame centers without repeated endpoints [0.13ms]
+
+tests/raw-forge.test.js:
+(pass) independent Python PCM/analysis/hash oracle: u8-le [0.72ms]
+(pass) independent Python PCM/analysis/hash oracle: u8-be [0.07ms]
+(pass) independent Python PCM/analysis/hash oracle: s8-le [0.06ms]
+(pass) independent Python PCM/analysis/hash oracle: s8-be [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u16-le [0.08ms]
+(pass) independent Python PCM/analysis/hash oracle: u16-be [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: s16-le [0.04ms]
+(pass) independent Python PCM/analysis/hash oracle: s16-be [0.04ms]
+(pass) independent Python PCM/analysis/hash oracle: u24-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u24-be [0.09ms]
+(pass) independent Python PCM/analysis/hash oracle: s24-le [0.07ms]
+(pass) independent Python PCM/analysis/hash oracle: s24-be [0.07ms]
+(pass) independent Python PCM/analysis/hash oracle: u32-le [0.07ms]
+(pass) independent Python PCM/analysis/hash oracle: u32-be [0.08ms]
+(pass) independent Python PCM/analysis/hash oracle: s32-le [0.06ms]
+(pass) independent Python PCM/analysis/hash oracle: s32-be [0.04ms]
+(pass) independent Python PCM/analysis/hash oracle: f32-le [0.11ms]
+(pass) independent Python PCM/analysis/hash oracle: f32-be [0.06ms]
+(pass) unaligned offset, interleaved stereo, padding stride and incomplete tail have explicit semantics [0.07ms]
+(pass) RAW rejects invalid formats, empty and oversized inputs, offsets, strides and lengths before output [13.79ms]
+(pass) 24-bit sign extension is correct for every high byte and low boundary [3.27ms]
+(pass) byte transforms are immutable, invertible where specified and seeded [0.25ms]
+(pass) frame edits preserve interleaved channels and satisfy reverse/crop identities [0.29ms]
+(pass) gain, fades, normalization and DC removal have independently specified results [0.11ms]
+(pass) edit validation preserves input/history on every rejected proposal [2.83ms]
+(pass) undo/redo restores PCM and metadata, invalidates redo and obeys aggregate history capacity [0.28ms]
+(pass) spectrum matches an independent complex DFT and finite bounds [0.29ms]
+(pass) original RAW demonstrations are bounded, deterministic and portable source instruments [0.39ms]
+(pass) SHA-256 accepts maximum retained WAV source and rejects oversized inputs [2.62ms]
+
+ 43 pass
+ 0 fail
+ 2428 expect() calls
+Ran 43 tests across 4 files. [199.00ms]

@@ -2,18 +2,27 @@ import {CHANNELS,KEYS,MASTER,EXPORT_RATE,compile} from "./model.js";
 class Mixer{
  constructor(count,rate){this.rate=rate;this.voices=Array.from({length:count},()=>({sample:null,pos:0,step:0,age:0,release:-1}));this.left=0;this.right=0;this.active=0;}
  clear(){for(let i=0;i<this.voices.length;i++)this.voices[i].sample=null;this.active=0;}
- on(slot,sample,note){const v=this.voices[slot];if(!v||!sample)return;v.sample=sample;v.pos=0;v.step=sample.rate/this.rate*2**((note-60)/12);v.age=0;v.release=-1;}
+ on(slot,sample,note){const v=this.voices[slot];if(!v||!sample)return;v.sample=sample;v.pos=0;v.step=sample.rate/this.rate*2**((note-(sample.root??60)+(sample.fine??0)/100)/12);v.age=0;v.release=-1;}
  off(slot){const v=this.voices[slot];if(v?.sample&&v.release<0)v.release=32;}
  tick(){
   let l=0,r=0,count=0;
   for(let slot=0;slot<this.voices.length;slot++){
-   const v=this.voices[slot],s=v.sample;if(!s)continue;const frames=s.pcm.length/s.channels,i=Math.floor(v.pos);
+   const v=this.voices[slot],s=v.sample;if(!s)continue;const frames=s.pcm.length/s.channels,loop=s.loop;
+   let position=v.pos;
+   if(loop&&loop.mode!=="off"&&position>=loop.start){
+    const length=loop.end-loop.start;
+    if(loop.mode==="forward")position=loop.start+(position-loop.start)%length;
+    else{const period=2*(length-1),phase=(position-loop.start)%period;position=loop.start+(phase<=length-1?phase:period-phase);}
+   }
+   const i=Math.floor(position);
    if(i>=frames||v.release===0){v.sample=null;continue;}
-   const j=Math.min(i+1,frames-1),frac=v.pos-i,a=i*s.channels,b=j*s.channels;
+   const j=loop?.mode==="forward"&&i===loop.end-1?loop.start:Math.min(i+1,loop&&loop.mode!=="off"?loop.end-1:frames-1),frac=position-i,a=i*s.channels,b=j*s.channels;
    let gain=Math.min(1,(v.age+1)/16)/32768;if(v.release>=0){gain*=v.release/32;v.release--;}
    l+=(s.pcm[a]+(s.pcm[b]-s.pcm[a])*frac)*gain;
    r+=(s.pcm[a+s.channels-1]+(s.pcm[b+s.channels-1]-s.pcm[a+s.channels-1])*frac)*gain;
-   v.pos+=v.step;v.age++;count++;
+   v.pos+=v.step;
+   if(loop&&loop.mode!=="off"&&v.pos>=loop.end){const period=loop.mode==="forward"?loop.end-loop.start:2*(loop.end-loop.start-1);v.pos=loop.start+(v.pos-loop.start)%period;}
+   v.age++;count++;
   }
   this.left=l;this.right=r;this.active=count;
  }
