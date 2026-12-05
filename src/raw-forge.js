@@ -140,7 +140,7 @@ export function editSample(sample, operation, options = {}) {
   const record = {op: operation, start, end};
   if (["gain", "normalize", "decimate", "repeat"].includes(operation)) record.value = value;
   const result = {...sample, pcm, edits: [...(sample.edits ?? []), record]};
-  if (changesLength) result.loop = {mode: "off", start: 0, end: outputFrames};
+  if (changesLength) {result.loop = {mode: "off", start: 0, end: outputFrames};if(result.instrument)result.instrument={...result.instrument,loop:result.loop};}
   return checkSample(result);
 }
 

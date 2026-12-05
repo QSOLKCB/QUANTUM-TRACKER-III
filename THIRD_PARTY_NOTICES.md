@@ -17,3 +17,7 @@ The [reference catalog](research/REFERENCE-CATALOG.md) records exact identities 
 ## MODULE HERITAGE
 
 The IT reader/writer and independently authored Python fixtures use public format layouts; no Schism/Impulse Tracker implementation is copied. Original IT fixtures contain generated tones and blank patterns under Apache-2.0. The verified GPL Schism executable remains external and unmodified; isolated temporary copies are used only by the optional local native-oracle script. No Schism WASM build or GPL browser payload is distributed.
+
+## SIGNAL FORGE
+
+Oscillators, ADSR, mixer and effects are independently authored Apache-2.0 code using elementary equations and the public W3C Audio EQ Cookbook formulas. No copied DSP implementation, impulse-response recording or external plugin/runtime is included. The independent Python reference and generated fixtures are original, stdlib-only. Musical-language documentation is an assessment, not licence clearance or runtime admission. The preserved prior scalar engine is this repository's own code.

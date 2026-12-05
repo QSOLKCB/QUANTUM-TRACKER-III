@@ -1,3 +1,4 @@
+import {validateInstrument,validateEffects} from "./signal.js";
 // Original Apache-2.0 tracker model. No native tracker source incorporated.
 export const ROWS=32, CHANNELS=4, MAX_PATTERNS=16, MAX_ORDERS=16, MAX_SAMPLES=16;
 export const MAX_PCM=2*1024*1024, MAX_BANK=8*1024*1024, MAX_PROJECT=40*1024*1024;
@@ -32,9 +33,17 @@ export function checkSample(s){
   need(integer(r.trailingBytes,0,s.source.length)&&integer(r.nonfinite,0,r.frames*r.channels),"Invalid original decoding counters");
   need(r.kind!=="wav"||(["u8","s16"].includes(r.format)&&r.endian==="le"&&r.nonfinite===0),"Unsupported original WAV decoding receipt");
  }
+ if(s.instrument!==undefined){const i=validateInstrument(s.instrument,frames);need(i.root===(s.root??60)&&i.fine===(s.fine??0),"Instrument tuning disagrees with sample");const l=s.loop??{mode:"off"};need(i.loop.mode===l.mode&&(l.mode==="off"||(i.loop.start===l.start&&i.loop.end===l.end)),"Instrument loop disagrees with sample");}
+ if(s.generator!==undefined)need(s.generator&&s.generator.schema==="qt.signal.v1"&&JSON.stringify(s.generator).length<=65536,"Unsupported generator receipt");
  return s;
 }
+export function validateMixer(value){
+ if(value===undefined)return {schema:"qt.mixer.v1",master:1,channels:Array.from({length:CHANNELS},()=>({volume:1,pan:0,mute:false,solo:false}))};
+ need(value&&value.schema==="qt.mixer.v1"&&Number.isFinite(value.master)&&value.master>=0&&value.master<=2&&Array.isArray(value.channels)&&value.channels.length===CHANNELS,"Invalid mixer");
+ for(const c of value.channels)need(c&&Number.isFinite(c.volume)&&c.volume>=0&&c.volume<=1&&Number.isFinite(c.pan)&&Math.abs(c.pan)<=1&&typeof c.mute==="boolean"&&typeof c.solo==="boolean","Invalid mixer channel");return value;
+}
 export function validate(p){
+ validateMixer(p?.mixer);if(p?.effects!==undefined)validateEffects(p.effects,48000);
  need(p?.playback===undefined||p.playback==="it-sample-v1","Unsupported playback contract");
  need(p&&typeof p.title==="string"&&p.title.length<=80&&integer(p.bpm,32,255)&&integer(p.speed,1,12),"Invalid song settings");
  need(Array.isArray(p.samples)&&p.samples.length<=MAX_SAMPLES,"Invalid sample bank");
@@ -55,7 +64,8 @@ export function compile(p,rate){
  for(let r=0;r<total;r++){const at=frame(r);rowFrames.push(at);
   const row=p.patterns[p.orders[Math.floor(r/ROWS)]][r%ROWS];
   for(let c=0;c<CHANNELS;c++){const cell=row[c];if(cell!==null)events.push({at,c,note:cell[0],sample:cell[1]});}}
- return {events,rowFrames,length:frame(total),...(p.playback?{playback:p.playback}:{})};
+ const contentLength=frame(total),tailFrames=p.effects&&!p.effects.bypass?2*rate:0;
+ return {events,rowFrames,contentLength,length:contentLength+tailFrames,...(p.playback?{playback:p.playback}:{})};
 }
 function encodeBytes(bytes){
  let text="";for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(text);
@@ -67,9 +77,9 @@ function encodedLength(s,max){
 }
 function decodeBytes(text,max){encodedLength(text,max);const raw=atob(text);need(btoa(raw)===text,"Noncanonical asset encoding");const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function decodePCM(text){const size=encodedLength(text,MAX_PCM);need(size%2===0,"Invalid PCM length");const bytes=decodeBytes(text,MAX_PCM),v=new DataView(bytes.buffer),pcm=new Int16Array(size/2);for(let i=0;i<pcm.length;i++)pcm[i]=v.getInt16(i*2,true);return pcm;}
-function sampleMetadata(s){return {root:s.root??60,fine:s.fine??0,loop:s.loop??{mode:"off",start:0,end:s.pcm.length/s.channels},edits:s.edits??[],...(s.interpretation?{interpretation:s.interpretation}:{}),...(s.originalInterpretation?{originalInterpretation:s.originalInterpretation}:{})};}
+function sampleMetadata(s){return {...(s.instrument?{instrument:s.instrument}:{}),...(s.generator?{generator:s.generator}:{}),root:s.root??60,fine:s.fine??0,loop:s.loop??{mode:"off",start:0,end:s.pcm.length/s.channels},edits:s.edits??[],...(s.interpretation?{interpretation:s.interpretation}:{}),...(s.originalInterpretation?{originalInterpretation:s.originalInterpretation}:{})};}
 export function serialize(p){
- validate(p);const text=JSON.stringify({schema:"qt.project.v2",...(p.playback?{playback:p.playback}:{}),title:p.title,bpm:p.bpm,speed:p.speed,patterns:p.patterns,orders:p.orders,
+ validate(p);const text=JSON.stringify({schema:"qt.project.v2",...(p.mixer?{mixer:p.mixer}:{}),...(p.effects?{effects:p.effects}:{}),...(p.playback?{playback:p.playback}:{}),title:p.title,bpm:p.bpm,speed:p.speed,patterns:p.patterns,orders:p.orders,
  samples:p.samples.map(s=>({name:s.name,rate:s.rate,channels:s.channels,...sampleMetadata(s),pcm:encodePCM(s.pcm),...(s.original?{original:encodePCM(s.original)}:{}),...(s.source?{source:encodeBytes(s.source)}:{})}))});need(text.length<=MAX_PROJECT,"Project too large");return text;
 }
 export function deserialize(text){
@@ -81,10 +91,10 @@ export function deserialize(text){
  }
  need(pcmTotal<=MAX_BANK&&assetTotal<=MAX_ASSETS,"Aggregate sample assets too large");
  const samples=raw.samples.map(s=>{const out={name:s.name,rate:s.rate,channels:s.channels,pcm:decodePCM(s.pcm)};
-  if(raw.schema==="qt.project.v2"){for(const key of ["root","fine","loop","edits","interpretation","originalInterpretation"])if(s[key]!==undefined)out[key]=s[key];if(s.source!==undefined)out.source=decodeBytes(s.source,MAX_SOURCE);if(s.original!==undefined)out.original=decodePCM(s.original);}
+  if(raw.schema==="qt.project.v2"){for(const key of ["root","fine","loop","edits","interpretation","originalInterpretation","instrument","generator"])if(s[key]!==undefined)out[key]=s[key];if(s.source!==undefined)out.source=decodeBytes(s.source,MAX_SOURCE);if(s.original!==undefined)out.original=decodePCM(s.original);}
   return out;
  });
- return validate({...(raw.playback!==undefined?{playback:raw.playback}:{}),title:raw.title,bpm:raw.bpm,speed:raw.speed,patterns:raw.patterns,orders:raw.orders,samples});
+ return validate({...(raw.mixer!==undefined?{mixer:raw.mixer}:{}),...(raw.effects!==undefined?{effects:raw.effects}:{}),...(raw.playback!==undefined?{playback:raw.playback}:{}),title:raw.title,bpm:raw.bpm,speed:raw.speed,patterns:raw.patterns,orders:raw.orders,samples});
 }
 export function demo(){
  const p=blank();p.title="Machine sketch";const rate=22050, tone=new Int16Array(rate), drum=new Int16Array(4400);

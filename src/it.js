@@ -160,6 +160,8 @@ export function importIT(buffer){
 
 /** Export only representable musical content. Source/edit receipts always need the .qt.json project. */
 export function exportIT(project){
+ need(project?.effects===undefined&&project?.mixer===undefined,"effects/mixer not representable; retain .qt.json");
+ if(Array.isArray(project?.samples)&&project.samples.length<=MAX_SAMPLES)for(const s of project.samples)need(s?.instrument===undefined,"instrument not representable; retain .qt.json");
  validate(project);asciiOut(project.title,"song title");
  need(project.playback===undefined||project.playback===IT_PLAYBACK,"unsupported playback contract");
  for(const key of Object.keys(project))need(["title","bpm","speed","samples","patterns","orders","playback"].includes(key),`project feature ${key} is not representable; retain .qt.json`);

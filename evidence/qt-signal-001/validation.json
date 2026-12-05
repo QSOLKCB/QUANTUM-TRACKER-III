@@ -1,0 +1,51 @@
+{
+  "mission": "QT-SIGNAL-001",
+  "baseline_commit": "1c5c3331cff24f373e82abc4183f0bdad86b8019",
+  "baseline_tree": "160f08e079e6862162a3030906595b8f269bb15d",
+  "candidate_identity": "Post-commit PR/external exact-head report",
+  "tests": {
+    "bun": {
+      "pass": 106,
+      "fail": 0,
+      "assertions": 83832
+    },
+    "browser": "PASS all baseline/RAW/IT gates and SIGNAL worker generation, voices, mixer, effects, response and project roundtrip",
+    "independent_python": {
+      "filters": 4,
+      "impulse_values": 384,
+      "frequency_values": 20,
+      "adsr_values": 15
+    },
+    "scalar_oracle": "Previous exact source retained, import path adjusted; default PCM equivalent at 8/44.1/48k",
+    "render_parity": "127-frame live blocks versus 1024-frame WAV output quantization exact under declared engine/environment"
+  },
+  "review_corrections": [
+    "Transport stop inspects actual live slots, avoiding cached voice-count race",
+    "Explicit SIGNAL instrument on IT project admits ADSR OFF; untouched IT sample mode remains no-op",
+    "Bounded 2s effect tails shared live/offline"
+  ],
+  "archive_tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68",
+  "licence": "Original Apache-2.0 code/fixtures; no optional audio runtime admitted",
+  "limits": [
+    "Per-bank voice caps:24 live+4 monophonic arrangement slots",
+    "Int16 rendered generator samples; pitch transposition can alias",
+    "Paula-inspired is not hardware-accurate",
+    "No cross-browser/physical latency or hard real-time guarantee",
+    "Optional Faust/Csound/SuperCollider/Pd unavailable; no optional fixture render claimed"
+  ],
+  "owner_checklist": [
+    "Render each SIGNAL engine, play chord and release",
+    "Apply ADSR/polyphony, root and loops",
+    "Compose notes, set channel volume/pan/mute/solo",
+    "Enable bounded effects and measure response",
+    "Toggle spectral drawing while playing",
+    "Save/open project and export finite WAV"
+  ],
+  "artifacts": {
+    "unit.log": "3450e16aa9d5057995f1edf143b0ef5ca21b720f91f6fbbdb1a0fff1c529c037",
+    "workbench.png": "d42f12726b877c01811ebbaea20352df81230d11206e75a711504e67a4104327",
+    "render-performance.json": "b8aeafd39488963afada6fcefe86aea03f51d2c8f1598b495d0e2ca1b9e5e85f",
+    "browser.log": "5384f848898694090159769bcc838c4f7737018e14162fe4e5d55d3e710d5fbc",
+    "browser-performance.json": "1b750fe4e00a20a32593052a1fe67a57303f516794b5e181bf71eb5cdfbadaa4"
+  }
+}

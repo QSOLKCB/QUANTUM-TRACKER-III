@@ -1,3 +1,5 @@
+import {validateEffects} from "./signal.js";
+import {mountSignalForge} from "./signal-ui.js";
 import {importIT,exportIT,MAX_IT_FILE} from "./it.js";
 import {rawPCM} from "./raw-forge.js";
 import {mountRawForge} from "./raw-ui.js";
@@ -6,16 +8,16 @@ import {wav,MAX_FILE,MAX_RAW} from "./samples.js";
 const $=id=>document.getElementById(id);
 let project=demo(),pattern=0,row=0,channel=0,sample=0,octave=4,editing=false,dirty=false,busy=false,ctx=null,node=null,monitor=null,initializing=false,worker=null;
 const held=new Set();
-let rawLab=null;
+let rawLab=null,signalLab=null,analyser=null;
 function status(s){$("status").textContent=s;}
 function fail(e){status("Error: "+(e.message||e));}
 function send(m){if(node)node.port.postMessage(m);}
 function mark(value=true){dirty=value;$("dirty").textContent=dirty?"Unsaved changes":"";}
 function ready(){return node&&ctx?.state==="running";}
-function bank(){panic();send({type:"bank",samples:project.samples.map(({name,rate,channels,pcm,root,fine,loop})=>({name,rate,channels,pcm,root,fine,loop}))});}
+function bank(){panic();send({type:"bank",samples:project.samples.map(({name,rate,channels,pcm,root,fine,loop,instrument})=>({name,rate,channels,pcm,root,fine,loop,instrument}))});send({type:"configure",settings:{mixer:project.mixer,effects:project.effects}});}
 function clearHeld(){held.clear();renderKeys();}
 function panic(){send({type:"panic"});clearHeld();$("position").textContent="Stopped";}
-function replace(p){validate(p);project=p;pattern=row=channel=sample=0;setEdit(false);bank();sync();mark(false);}
+function replace(p){validate(p);if(p.effects)validateEffects(p.effects,ctx?.sampleRate??48000);project=p;pattern=row=channel=sample=0;setEdit(false);bank();sync();mark(false);}
 function safeReplace(p){if(dirty&&!confirm("Discard unsaved project changes?"))return false;replace(p);return true;}
 function options(el,values,selected){el.replaceChildren();for(let i=0;i<values.length;i++){const o=document.createElement("option");o.value=String(i);o.textContent=values[i];el.append(o);}el.value=String(selected);}
 function sync(){
@@ -34,11 +36,11 @@ function renderGrid(scroll=false){
 }
 function renderSample(){
  const s=project.samples[sample],cv=$("wave"),c=cv.getContext("2d"),w=cv.width,h=cv.height;c.clearRect(0,0,w,h);c.fillStyle="#0b151c";c.fillRect(0,0,w,h);c.strokeStyle="#43636b";c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
- if(!s){$("sample-info").textContent="No sample selected";rawLab?.refresh();return;}
+ if(!s){$("sample-info").textContent="No sample selected";rawLab?.refresh();signalLab?.refresh();return;}
  const frames=s.pcm.length/s.channels;c.strokeStyle="#8cd7c6";c.beginPath();
  for(let x=0;x<w;x++){const start=Math.floor(x*frames/w),end=Math.min(frames,Math.max(start+1,Math.floor((x+1)*frames/w)));let lo=32767,hi=-32768;for(let i=start*s.channels;i<end*s.channels;i++){lo=Math.min(lo,s.pcm[i]);hi=Math.max(hi,s.pcm[i]);}c.moveTo(x,h/2-hi*h/65536);c.lineTo(x,h/2-lo*h/65536);}c.stroke();
  $("sample-info").textContent=s.rate+" Hz / "+s.channels+" channel(s) / "+frames+" frames / "+(frames/s.rate).toFixed(3)+" s";
- rawLab?.refresh();
+ rawLab?.refresh();signalLab?.refresh();
 }
 function renderKeys(){
  $("octave").value=octave;$("oct-down").disabled=octave===0;$("oct-up").disabled=octave===7;
@@ -50,9 +52,10 @@ async function enable(){
  if(initializing)return;initializing=true;$("enable").disabled=true;
  try{
   if(!ctx){ctx=new AudioContext();await ctx.resume();await ctx.audioWorklet.addModule(new URL("./worklet.js",import.meta.url));
-   node=new AudioWorkletNode(ctx,"qt-tracker",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});monitor=ctx.createGain();monitor.gain.value=Number($("volume").value);node.connect(monitor).connect(ctx.destination);
+   if(project.effects)validateEffects(project.effects,ctx.sampleRate);
+   node=new AudioWorkletNode(ctx,"qt-tracker",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});monitor=ctx.createGain();monitor.gain.value=Number($("volume").value);analyser=ctx.createAnalyser();node.connect(analyser).connect(monitor).connect(ctx.destination);signalLab?.attach(analyser);
    const audioNode=node;
-   audioNode.port.onmessage=({data:m})=>{if(node!==audioNode)return;try{const a=$("audio-status");a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped;$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";}finally{audioNode.port.postMessage({type:"status-ack",frames:m.frames});}};
+   audioNode.port.onmessage=({data:m})=>{if(node!==audioNode)return;try{const a=$("audio-status");signalLab?.meters(m);a.dataset.frames=String(m.frames);a.dataset.limited=String(m.limited??0);a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped+" | limited "+(m.limited??0);$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";}finally{audioNode.port.postMessage({type:"status-ack",frames:m.frames});}};
    node.onprocessorerror=()=>{panic();node.disconnect();node=null;monitor=null;const old=ctx;ctx=null;old?.close().catch(()=>{});$("enable").disabled=false;status("Audio processor failed. Enable audio to restart.");};
    ctx.onstatechange=()=>{if(ctx?.state!=="running"){panic();$("enable").disabled=false;}};
    bank();
@@ -118,6 +121,10 @@ $("export").onclick=()=>{
   worker.onerror=e=>{fail(new Error(e.message||"Render worker failed"));done();};worker.postMessage(project);
  }catch(e){worker?.terminate();worker=null;$("export").disabled=false;fail(e);}
 };
+signalLab=mountSignalForge({getSample:()=>project.samples[sample],getProject:()=>project,
+ replaceSample:s=>{const candidate={...project,samples:project.samples.map((old,i)=>i===sample?s:old)};validate(candidate);project=candidate;bank();sync();mark();},
+ addSample:s=>{project=appendSample(project,{...s,original:s.pcm.slice()});sample=project.samples.length-1;bank();sync();mark();},
+ configure:settings=>{const candidate={...project,...settings};validate(candidate);if(candidate.effects)validateEffects(candidate.effects,ctx?.sampleRate??48000);project=candidate;bank();mark();status("Mixer/effects applied; playback state reset.");},fail,status,focus:()=>$("grid").focus()});
 rawLab=mountRawForge({getSample:()=>project.samples[sample],
  validateCandidate:s=>validate({...project,samples:project.samples.map((old,i)=>i===sample?s:old)}),
  replaceSample:s=>{const candidate={...project,samples:project.samples.map((old,i)=>i===sample?s:old)};validate(candidate);project=candidate;bank();mark();},

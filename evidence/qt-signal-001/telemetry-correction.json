@@ -1,0 +1,80 @@
+{
+  "mission": "QT-SIGNAL-001",
+  "correction": "Report limiter counter resets during stable silence",
+  "baseline_commit": "bbeb6edafd3c7ee91db8221e2bf021294d80ed37",
+  "baseline_tree": "0136607d97d5cd104b53d475de6b2cb14a2360ac",
+  "candidate_identity": "Recorded after commit in an external receipt; not self-referenced here",
+  "finding": "S1 from independent exact-head integration review: the expanded limiter counter was absent from the idle status change predicate",
+  "change": "Include the limiter-counter difference in the existing report predicate; retain interval, acknowledgment, preallocated record and stable-idle gates",
+  "changed_files": [
+    "src/worklet.js",
+    "tests/worklet.test.js",
+    "evidence/qt-signal-001/telemetry-correction.json"
+  ],
+  "regression": {
+    "before_fix": {
+      "command": "bun test tests/worklet.test.js",
+      "pass": 0,
+      "fail": 1,
+      "assertions": 552,
+      "reason": "Expected zero-counter reset report count 3, observed 2"
+    },
+    "after_fix": {
+      "command": "bun test tests",
+      "pass": 106,
+      "fail": 0,
+      "assertions": 84296
+    },
+    "cases": [
+      "Actual limiter clipping followed by silent note-off",
+      "Panic reset while an idle status remains unacknowledged",
+      "Effects configuration replacement reset while idle",
+      "Stale acknowledgment cannot release pending status",
+      "Acknowledgment admits exactly one zero-counter report after the interval",
+      "Previous cloned report remains unchanged and sender record is reused",
+      "At most one reset status pending; stable idle is suppressed again"
+    ]
+  },
+  "browser": {
+    "command": "uv run --no-project --with playwright==1.56.0 python scripts/smoke_browser.py",
+    "result": "PASS",
+    "chromium": "141.0.7390.37",
+    "export_wav_sha256": "c337ea8c6345d5fccb84a0c944b232306862b728043939ff57afafee0fe5b951"
+  },
+  "archive": {
+    "command": "python3 scripts/verify_archive.py",
+    "result": "PASS",
+    "tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68"
+  },
+  "tools": {
+    "bun": "1.4.5",
+    "uv": "0.13.9",
+    "python3": "3.14.4",
+    "playwright": "1.56.0"
+  },
+  "licence": "Original Apache-2.0 correction and fixture; no external source admitted",
+  "source_sha256": {
+    "src/worklet.js": "1de25db9cb690998294cdab2a54c2f67b321b983d5fef35447d07966ca147385",
+    "tests/worklet.test.js": "efec6daea2058d1c31bed3024e23fea73f616773dc93754f3a375dbb5d4bd23d"
+  },
+  "limits": [
+    "No synthesis or numerical DSP change; independent numerical fixtures were not regenerated or rerun for this predicate correction",
+    "Browser suite tests actual worklet playback; the targeted limiter reset/backpressure reproduction uses the existing MessagePort clone mock",
+    "No new performance, hardware-listening or physical-latency claim"
+  ],
+  "owner_test": "Enable effects with a low limiter ceiling, play a loud instrument until limited frames appear, release to silence, then press Panic or apply effects: limited should return to zero without playing a new note.",
+  "logs": {
+    "regressionBeforeFix": {
+      "sha256": "3a4636bf8aa04c64ce3b0cc5f097bffd46389562edee3eb4897d0bd560a316e7",
+      "output": "bun test v1.4.5 (a7733435c)\n\ntests/worklet.test.js:\n65 |    qsend(reset===\"panic\"?{type:\"panic\"}:{type:\"configure\",settings});\n66 |    expect(q.engine.effects.clipped).toBe(0);\n67 |    qrender(32);expect(q.sent).toHaveLength(2); // unacknowledged quiet report\n68 |    qsend({type:\"status-ack\",frames:q.sent[0].frames});\n69 |    qrender(16);expect(q.sent).toHaveLength(2); // stale acknowledgment\n70 |    qack();qrender(1);expect(q.sent).toHaveLength(3);\n                                         ^\nerror: expect(received).toHaveLength(expected)\n\nExpected length: 3\nReceived length: 2\n\n      at <anonymous> (/tmp/qt-signal-correction/tests/worklet.test.js:70:37)\n(fail) worklet reuses status, bounds outstanding reports and coalesces stalled UI [20.20ms]\n\n 0 pass\n 1 fail\n 552 expect() calls\nRan 1 test across 1 file. [24.00ms]\n"
+    },
+    "fullUnit": {
+      "sha256": "e981a081f57570f48b9b3be1a608de705fd238b25cbcf5f59c2b10d24823ce5c",
+      "output": "bun test v1.4.5 (a7733435c)\n\ntests/worklet.test.js:\n(pass) worklet reuses status, bounds outstanding reports and coalesces stalled UI [26.76ms]\n\ntests/signal.test.js:\n(pass) versioned instrument validates complete tuning/envelope/voice/loop descriptor [0.16ms]\n(pass) ADSR frame boundaries and release agree with independent Python reference [0.24ms]\n(pass) lowpass: independent impulse and complex frequency response [0.12ms]\n(pass) highpass: independent impulse and complex frequency response [0.03ms]\n(pass) bandpass: independent impulse and complex frequency response [0.03ms]\n(pass) peak: independent impulse and complex frequency response [0.03ms]\n(pass) biquad response special values, invalid finite domains and channel isolation [0.08ms]\n(pass) sine: bounded playable deterministic original sample [0.82ms]\n(pass) triangle: bounded playable deterministic original sample [1.22ms]\n(pass) saw: bounded playable deterministic original sample [0.88ms]\n(pass) pulse: bounded playable deterministic original sample [0.90ms]\n(pass) noise: bounded playable deterministic original sample [0.25ms]\n(pass) subtractive: bounded playable deterministic original sample [0.86ms]\n(pass) fm: bounded playable deterministic original sample [0.75ms]\n(pass) additive: bounded playable deterministic original sample [0.80ms]\n(pass) paula: bounded playable deterministic original sample [0.36ms]\n(pass) sine frequency, phase and stationary RMS agree with analytical Python fixture [0.83ms]\n(pass) Fourier synth truncates harmonics below 0.45 rate and is sample-clock dependent [1.02ms]\n(pass) synthesis rejects excessive allocations and work before rendering [0.16ms]\n(pass) Paula-inspired external PCM is quantized with zero-order hold and source immutability [0.36ms]\n(pass) effect bypass is transparent and reset removes delayed state [0.16ms]\n(pass) feedback delay timing and decay independently match sparse Python fixture [0.14ms]\n(pass) compressor is stereo-linked, attenuates sustained peaks, limiter bounds output [0.45ms]\n(pass) all effect state remains finite and feedback tails decay at maximum admitted feedback [17.78ms]\n(pass) invalid effect parameters reject, configuration is copied, measurement is bounded [0.34ms]\n\ntests/signal-engine.test.js:\n(pass) default SIGNAL mixer preserves predecessor scalar PCM for legacy mono/stereo, loops and releases [15.85ms]\n(pass) integrated ADSR uses declared sample boundaries and captures the last emitted level on release [0.28ms]\n(pass) oldest-voice stealing leaves stale key-up harmless and reused slots reset their envelopes [0.18ms]\n(pass) per-channel volume, linear pan, mute, solo and master have independent analytical amplitudes [0.35ms]\n(pass) instrument pan/volume applies equally to song and live voices [0.25ms]\n(pass) configured effects and mixer give byte-identical WAV-window PCM under different render block sizes [71.69ms]\n(pass) failed mixer/effect configuration preserves active voice, output and admitted effect instance [0.17ms]\n(pass) generated instrument, mixer/effects and RAW crop loop reset survive project roundtrip and undo [1.55ms]\n(pass) song effect tail has the declared duration, ends in exact silence and resets before audition [2.37ms]\n(pass) transport stop cannot silence a newly admitted live key before its first audio frame [0.06ms]\n(pass) IT sample-mode OFF remains a legacy no-op while newly attached instruments release explicitly [0.41ms]\n(pass) maximum live and song voice load stays finite with separate limiter and hard-clip counters [0.56ms]\n\ntests/raw-project.test.js:\n(pass) v1 migration preserves PCM, deterministic v2 roundtrip retains bytes and provenance [0.50ms]\n(pass) project rejects aggregate assets and invalid loop/tuning without changing input [112.90ms]\n(pass) forward loop halfopen endpoint, seam interpolation, large overshoot and noteoff [1.56ms]\n(pass) pingpong reflects at frame centers without repeated endpoints [0.51ms]\n(pass) original RAW decoding receipt survives reinterpretation, edits and portable roundtrip [0.77ms]\n(pass) WAV import records its original PCM layout and legacy v2 receipt absence remains explicit [1.11ms]\n(pass) original decoding receipt is bounded and rejects invalid dimensions, versions and source ranges [0.76ms]\n\ntests/raw-forge.test.js:\n(pass) independent Python PCM/analysis/hash oracle: u8-le [0.46ms]\n(pass) independent Python PCM/analysis/hash oracle: u8-be [0.08ms]\n(pass) independent Python PCM/analysis/hash oracle: s8-le [0.05ms]\n(pass) independent Python PCM/analysis/hash oracle: s8-be [0.06ms]\n(pass) independent Python PCM/analysis/hash oracle: u16-le [0.06ms]\n(pass) independent Python PCM/analysis/hash oracle: u16-be [0.04ms]\n(pass) independent Python PCM/analysis/hash oracle: s16-le [0.03ms]\n(pass) independent Python PCM/analysis/hash oracle: s16-be [0.04ms]\n(pass) independent Python PCM/analysis/hash oracle: u24-le [0.04ms]\n(pass) independent Python PCM/analysis/hash oracle: u24-be [0.06ms]\n(pass) independent Python PCM/analysis/hash oracle: s24-le [0.07ms]\n(pass) independent Python PCM/analysis/hash oracle: s24-be [0.05ms]\n(pass) independent Python PCM/analysis/hash oracle: u32-le [0.05ms]\n(pass) independent Python PCM/analysis/hash oracle: u32-be [0.05ms]\n(pass) independent Python PCM/analysis/hash oracle: s32-le [0.03ms]\n(pass) independent Python PCM/analysis/hash oracle: s32-be [0.03ms]\n(pass) independent Python PCM/analysis/hash oracle: f32-le [0.09ms]\n(pass) independent Python PCM/analysis/hash oracle: f32-be [0.05ms]\n(pass) unaligned offset, interleaved stereo, padding stride and incomplete tail have explicit semantics [0.06ms]\n(pass) RAW rejects invalid formats, empty and oversized inputs, offsets, strides and lengths before output [13.06ms]\n(pass) 24-bit sign extension is correct for every high byte and low boundary [3.39ms]\n(pass) byte transforms are immutable, invertible where specified and seeded [0.17ms]\n(pass) frame edits preserve interleaved channels and satisfy reverse/crop identities [0.19ms]\n(pass) gain, fades, normalization and DC removal have independently specified results [0.11ms]\n(pass) edit validation preserves input/history on every rejected proposal [1.98ms]\n(pass) undo/redo restores PCM and metadata, invalidates redo and obeys aggregate history capacity [0.18ms]\n(pass) spectrum matches an independent complex DFT and finite bounds [0.29ms]\n(pass) original RAW demonstrations are bounded, deterministic and portable source instruments [0.27ms]\n(pass) SHA-256 accepts maximum retained WAV source and rejects oversized inputs [2.85ms]\n\ntests/module-engine.test.js:\n(pass) IT sample-mode OFF survives project serialization and differs explicitly from QT release [9.47ms]\n\ntests/keyjazz.test.js:\n(pass) physical key mapping spans exactly two octaves and bounds [0.06ms]\n(pass) raw interpretation, arbitrary text and bounds [0.91ms]\n(pass) project roundtrip preserves PCM and cells; reject malformed references [6.90ms]\n(pass) order sequence, rational row positions and stable channel ordering [0.12ms]\n(pass) live polyphony, note release and panic [0.25ms]\n(pass) live and offline use same engine; WAV header and samples [65.82ms]\n(pass) WAV PCM parsing and truncation [4.96ms]\n(pass) stereo PCM 8-bit, odd chunk padding, invalid align [0.15ms]\n(pass) sample bank bound and sample references [2.18ms]\n\ntests/it.test.js:\n(pass) IT unsigned 8-bit 1 channel split-plane PCM [1.50ms]\n(pass) IT unsigned 8-bit 2 channel split-plane PCM [0.22ms]\n(pass) IT signed 8-bit 1 channel split-plane PCM [0.20ms]\n(pass) IT signed 8-bit 2 channel split-plane PCM [0.20ms]\n(pass) IT unsigned 16-bit 1 channel split-plane PCM [0.26ms]\n(pass) IT unsigned 16-bit 2 channel split-plane PCM [0.16ms]\n(pass) IT signed 16-bit 1 channel split-plane PCM [0.17ms]\n(pass) IT signed 16-bit 2 channel split-plane PCM [0.19ms]\n(pass) packed masks, field reuse, note-off and direct C5Speed pitch mapping [0.14ms]\n(pass) stable export, multiple patterns/orders, explicit empty 32-row patterns [0.26ms]\n(pass) forward and ping-pong half-open loop pointers survive [0.25ms]\n(pass) root transposition folds only representable C5Speed, fine tuning rejects rounding [0.17ms]\n(pass) QT release, long/unencodable titles and unknown musical extensions are never discarded [0.26ms]\n(pass) volume and effect field representation accepts only explicit redundant defaults [0.29ms]\n(pass) unsupported note semantics and implicit sample memory fail explicitly [0.35ms]\n(pass) packed malformed masks, duplicates, truncation, extra rows and channel overflow [0.40ms]\n(pass) header flags, modes, volume/pan, compressed and unsupported sample fields reject [0.35ms]\n(pass) all proper file prefixes are rejected without touching source bytes [1.87ms]\n(pass) overlapping regions, wild pointers, unknown extensions and resource counts fail [0.32ms]\n(pass) bad loops, bad order list and bank rejection preserve caller project [0.24ms]\n(pass) full-bank export succeeds at bounds and oversized aggregate rejects before output [41.56ms]\n(pass) independent Python fixture expectations and malformed fixture corpus [3.81ms]\n\n 106 pass\n 0 fail\n 84296 expect() calls\nRan 106 tests across 8 files. [444.00ms]\n"
+    },
+    "browser": {
+      "sha256": "d5c4d0066bd42275ab34822fd8e2ddc37ddb70e7e64112817407b09073ade47b",
+      "output": "127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/ HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/css/tracker.css HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/signal-ui.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/signal.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/it.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/raw-ui.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/model.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/raw-forge.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/samples.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/worklet.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:32:59] \"GET /tracker/src/engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:33:00] \"GET /tracker/src/export-worker.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 00:33:01] \"GET /tracker/src/signal-worker.js HTTP/1.1\" 200 -\nChromium 141.0.7390.37 PCM SHA-256 c337ea8c6345d5fccb84a0c944b232306862b728043939ff57afafee0fe5b951\nPASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection, SIGNAL generation/voices/mix/effects/roundtrip\n"
+    }
+  }
+}

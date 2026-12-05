@@ -1,4 +1,5 @@
 import {test,expect} from "bun:test";
+import {defaultEffects,defaultInstrument} from "../src/signal.js";
 
 // Model the real MessagePort clone boundary while retaining sender identity.
 test("worklet reuses status, bounds outstanding reports and coalesces stalled UI",async()=>{
@@ -44,6 +45,37 @@ test("worklet reuses status, bounds outstanding reports and coalesces stalled UI
   ack();send({type:"off",slot:0});render(16);expect(p.sent).toHaveLength(5);
   expect(p.sent[4].voices).toBe(0);expect(p.sent[4].peak).toBe(0);
   ack();render(100);expect(p.sent).toHaveLength(5);
+
+  // Limiter counters can change during otherwise stable silence. Both Panic
+  // and replacement configuration must deliver that reset through the same
+  // single-outstanding-report gate, then suppress subsequent quiet reports.
+  for(const reset of ["panic","configure"]){
+   const q=new Processor(),qsend=m=>q.port.onmessage({data:m});
+   const qrender=n=>{for(let i=0;i<n;i++)expect(q.process([],outputs)).toBe(true);};
+   const qack=()=>qsend({type:"status-ack",frames:q.sent.at(-1).frames});
+   const loop={mode:"forward",start:0,end:32};
+   const instrument=defaultInstrument({loop,volume:1,envelope:{attack:0,decay:0,sustain:1,release:0}});
+   const settings={effects:defaultEffects({bypass:false,limiter:{ceiling:.1}})};
+   qsend({type:"bank",samples:[{name:"original limiter reset fixture",rate:48000,channels:1,pcm:new Int16Array(32).fill(32767),root:60,fine:0,loop,instrument}]});
+   qsend({type:"configure",settings});qsend({type:"on",slot:0,note:60,sample:0});
+   qrender(16);expect(q.sent).toHaveLength(1);expect(q.sent[0].limited).toBeGreaterThan(0);
+   qsend({type:"off",slot:0});qrender(16);expect(q.sent).toHaveLength(1);
+   qack();qrender(1);expect(q.sent).toHaveLength(2);
+   const quiet=q.sent[1];expect(quiet.voices).toBe(0);expect(quiet.peak).toBe(0);expect(quiet.limited).toBeGreaterThan(0);
+   qsend(reset==="panic"?{type:"panic"}:{type:"configure",settings});
+   expect(q.engine.effects.clipped).toBe(0);
+   qrender(32);expect(q.sent).toHaveLength(2); // unacknowledged quiet report
+   qsend({type:"status-ack",frames:q.sent[0].frames});
+   qrender(16);expect(q.sent).toHaveLength(2); // stale acknowledgment
+   qack();qrender(1);expect(q.sent).toHaveLength(3);
+   const cleared=q.sent[2];expect(cleared.limited).toBe(0);expect(cleared.voices).toBe(0);
+   expect(cleared.peak).toBe(0);expect(cleared.audible).toBe(quiet.audible);
+   expect(cleared.clipped).toBe(quiet.clipped);expect(cleared.frames-quiet.frames).toBeGreaterThanOrEqual(2048);
+   expect(q.records[2]).toBe(q.records[0]);expect(quiet.limited).toBeGreaterThan(0); // previous clone is immutable
+   qrender(64);expect(q.sent).toHaveLength(3); // at most one outstanding reset
+   qack();qrender(64);expect(q.sent).toHaveLength(3); // stable idle resumes
+   expect(left.every(x=>x===0)&&right.every(x=>x===0)).toBe(true);
+  }
  }finally{
   for(const key of ["AudioWorkletProcessor","sampleRate","registerProcessor"]){
    if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];
