@@ -1,0 +1,12 @@
+{
+  "src/quantum-ui.js": "d67579c8f512d74bdee3b1b950af80244f5596dbd4d603a6acc421037d8e30bf",
+  "src/app.js": "864d7219de8e70dc41acf0b1d0d1a69d92c06f16b6d25eeb047d4b75258990b5",
+  "src/model.js": "a921b19c62c1f755bb6401f56e4bb4456c95f34254fe477cb1fdff39f3e2f1e5",
+  "src/worklet.js": "42520be7856ec8ccfc501a0f295f6f29a950ab450459c92e9ae2f4a706162037",
+  "src/generator-worker.js": "a7c2cd71c2f9a61ba58323885def2908bf1982683e1bf097827c524f75772b95",
+  "src/generator-contract.js": "69ae3628f4121a040f7c91fb0acc835d1cc77a72ddf6618cd9f80f1882e8f306",
+  "src/quantum.js": "6f061444246f60a9955f982dc95f7b1d87cf2192e2ae2e9b6fa7cdd313a67f63",
+  "src/engine.js": "4d987a46ed5638b4bc01145e680bb95bcbb447df79af234a073559e129531cbc",
+  "tests/quantum-boundaries.test.js": "0935ba8bcb9427ac9974c1b22bf4fb88bac8d2581f84cea7956e5e79000b556a",
+  "scripts/smoke_browser.py": "937f3eb478ad0ff2bb3cc2bdede4b53443eb3ca1c736a05b89a67315173372d3"
+}

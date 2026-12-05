@@ -1,0 +1,43 @@
+{
+  "schema": "qt.quantum.artifact-verification.v1",
+  "files": {
+    "qutrit.csv": {
+      "sha256": "5790507567058fae384548964bc7f4191c644fe3dd8afd8908e8489a4f42d05f",
+      "bytes": 620
+    },
+    "torus-original.wav": {
+      "sha256": "cb5d628d5c0192cc5254bbfba9f11f3df06751fce4a3ab46587306294b0f11a9",
+      "bytes": 16044
+    },
+    "torus-spectrum.csv": {
+      "sha256": "f8da3d30dcd785a28b37d5620620d17ca220c55ae079d59c1522c296ad0e2b24",
+      "bytes": 16436
+    },
+    "numerical-arrays.json": {
+      "sha256": "94552d49a88e52cf47f2962dce1daeaa0c537e6747db540cb3d35964d94343a5",
+      "bytes": 17815
+    },
+    "qutrit-populations.svg": {
+      "sha256": "c4018e1abc2b4c68ee7b9648a1e51ae8c912a0b565aff1e71dc839063002208a",
+      "bytes": 861
+    },
+    "parameters.json": {
+      "sha256": "918e0da230c81ab0cd9687a5e22463d82558acddbcf4942315f787f3f43bb254",
+      "bytes": 2010
+    }
+  },
+  "wav": {
+    "rate": 8000,
+    "channels": 1,
+    "frames": 8000,
+    "peak": 0.499969482421875,
+    "rms": 0.34030390881576483
+  },
+  "qutritStates": 9,
+  "qutritMaxNormError": 4.440892098500626e-16,
+  "walkStates": 9,
+  "walkMaxNormError": 1.5543122344752192e-15,
+  "spectrumBins": 513,
+  "sourceHashesVerified": true,
+  "fixtureUnchanged": true
+}

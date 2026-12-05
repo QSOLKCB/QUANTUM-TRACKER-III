@@ -26,3 +26,9 @@ Loops are half-open integer sample-frame intervals with mode `off`, `forward` or
 `qt.effects.v1` is a separately validated stereo-chain configuration. Obtain complete defaults with `defaultEffects()`; construct overrides with `defaultEffects({bypass:false, delay:{mix:0.2}})`. `validateEffects(config, rate)` validates finite parameter bounds before state allocation. See [SIGNAL FORGE](SIGNAL-FORGE.md) for exact order, domains, reset, bypass, tail, alias and gain semantics.
 
 The integrated model stores this descriptor; the renderer enforces voice stealing separately in the live bank (24 total slots) and arrangement bank (four monophonic channel slots). Integration tests cover stale-key release, exhaustion, reuse, envelope timing, stereo balance, mixer bypass and live/offline PCM windows. Full Impulse Tracker New Note Actions and multisampling remain deferred.
+
+## Mathematical generator provenance
+
+For QUANTUM engines, `sample.generator` is `{descriptor, receipt}`. The descriptor has schema `qt.generator.v1`; the receipt has schema `qt.generator.receipt.v1`. They identify engine/version, bounded numeric parameters, method, sample dimensions, limits and canonical original PCM hash. The shared validator lives in `src/generator-contract.js`; model algorithms live separately in `src/quantum.js`. See [QUANTUM FORGE](QUANTUM-FORGE.md) for domains and numerical contracts.
+
+The generated original PCM and metadata remain portable under existing project asset limits. Editing current PCM preserves the original receipt; that receipt does not falsely describe an edited output. A saved standalone instrument is a normal one-sample `.qt.json` project, so the existing loader can play it without a worker or Python. Instrument ADSR/mixer settings can then be assigned through SIGNAL FORGE. Future generator versions reject explicitly rather than silently substituting a different algorithm.

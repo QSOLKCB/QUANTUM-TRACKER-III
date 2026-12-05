@@ -1,0 +1,29 @@
+{
+  "schema": "qt.quantum.review-correction.v1",
+  "reviewed_commit": "16f57417c48965a269592a446c2ce37886b817fe",
+  "reviewed_tree": "d4864c92339ca1a30c12aa3e19443f9abca46a09",
+  "finding": "Manual recipe preview used edited PCM duration, making the full original model trajectory inaccessible after rate/layout changes. Audio and live matching-state display unaffected.",
+  "correction": "State time and plot axes derive from original generator receipt. Manual frame label identifies the model. Current waveform cursor retains relative fraction without claiming synchronization.",
+  "browser_regression": "Changed-rate and changed-channel saved instruments scrub to original model frame 3999 / 0.500 s while remaining manual during audition.",
+  "tests": {
+    "bun_pass": 121,
+    "bun_fail": 0,
+    "assertions": 86910,
+    "browser": "PASS complete suite",
+    "archive": "612a9a671c36ec7e04a6e5149741ad53bc405e68"
+  },
+  "sourceSHA256Overrides": {
+    "src/quantum-ui.js": "a7c86baa576daf368b04e49b09f64a6a1cee7e1c024ff89e79e8a5e6dd586783",
+    "scripts/smoke_browser.py": "4af2a3c65f79ddff88506ef3c87c7bf3c1e2a22bdd4dc5a6a14b18d87846ae9e"
+  },
+  "unchanged_sources": "Other entries in validation.json remain applicable. Historical reviews, logs and timing receipts are retained at their original source identities.",
+  "artifacts": {
+    "manual-correction-browser.log": "d292b185b60cf19d422ba4ddf5f8ed8fb738d130c58c013eb1391018f0534a19",
+    "manual-correction-unit.log": "c0365a19f5a341ccb1138daeb99247c800eb7572d39727acfaaedad1d800c255",
+    "manual-correction-archive.log": "3b1bf68f8afda1cff7a2f033d851676c9eff02e4513d317a39f7b4f097504e27",
+    "manual-correction-performance.json": "37b4027947cb7008420bcea24c64d8ae02f41c6e53fa740d3366416beea64c73",
+    "initial-exact-review.md": "bdc35bfa1269106e8f998e7a9d73af8b20c806210d8df63739d35c4456269c1b",
+    "review-correction-changed-files.json": "677ff3bc01f6fa5ddd57a1c15590b3ce46524254ab96b8dcc1deb8bdadd011a6"
+  },
+  "final_identity": "Post-commit PR/external report"
+}

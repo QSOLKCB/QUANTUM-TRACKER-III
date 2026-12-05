@@ -21,3 +21,7 @@ The IT reader/writer and independently authored Python fixtures use public forma
 ## SIGNAL FORGE
 
 Oscillators, ADSR, mixer and effects are independently authored Apache-2.0 code using elementary equations and the public W3C Audio EQ Cookbook formulas. No copied DSP implementation, impulse-response recording or external plugin/runtime is included. The independent Python reference and generated fixtures are original, stdlib-only. Musical-language documentation is an assessment, not licence clearance or runtime admission. The preserved prior scalar engine is this repository's own code.
+
+## QUANTUM FORGE
+
+TORUS, Cayley propagation, Hadamard walk, trajectory mappings, E8 enumeration and the ternary bijection are independently implemented mathematical algorithms. Browser code, standard-library Python references, original WAV/CSV/JSON/SVG artifacts and presets are original Apache-2.0 work. No QEC, BLOCH, E8, SPECTRAL or other research implementation, source bundle or private dataset is incorporated. The reference catalog distinguishes incompatible licences, rejected numerical shortcuts and deferred models. No QuTiP, NumPy, SciPy or other scientific runtime is distributed or required.

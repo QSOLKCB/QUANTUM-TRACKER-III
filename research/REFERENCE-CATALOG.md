@@ -364,3 +364,11 @@ Recommended independent QT implementation/verification:
 - Use exact GF(3) and error/recovery fixtures only in future QEC GLITCH work, after independent exhaustive checks and provenance/licence admission. No correction claim is required or justified for v0.5 artistic corruption.
 
 No new dependency is needed for this inventory. No tests or hardware measurements are reported as passed.
+
+## Admission outcome through QUANTUM FORGE
+
+The preceding inventory records source inspection, separately from executed implementation evidence. The four stacked candidates admit original RAW conversion/editing and Python vectors, an independent IT subset with original fixtures and an external Schism oracle, original scalar SIGNAL DSP, and original bounded mathematical generators. No donor source or research dataset was copied.
+
+For QUANTUM, generic normalized numeric trajectories provide a useful interface for future NS/NS-SIM diagnostics and geometric/model outputs without importing physical assumptions. The admitted contour is authored locally. Qutrit dynamics use a stated real-symmetric Hamiltonian and Cayley propagator, checked by an independent Python matrix exponential; the finite coined walk has its own dense-operator oracle. E8 and the 99-note ternary mapping receive exact preparation fixtures only. Heuristic state widgets, different root scaling and QEC label-to-frequency multipliers remain rejected as correctness references. Full QEC recovery, density-matrix dissipation, lattice instruments and physical-model adapters remain deferred.
+
+Original independent arrays, WAV, CSV, spectrum, SVG and parameter/checksum manifests are admitted under `evidence/qt-quantum-001/research/`. They contain no reference-repository source or private musical material. Executed results and claim classes appear in the milestone evidence and post-commit reports; the inventory itself is not a blanket execution or licence approval.

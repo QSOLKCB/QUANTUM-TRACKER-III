@@ -1,0 +1,12 @@
+{
+  "loop": {
+    "mode": "pingpong",
+    "start": 2,
+    "end": 7
+  },
+  "reportedPreviewPosition": 8,
+  "actualNextSourceFrame": 4,
+  "storedUnfoldedPhase": 8,
+  "expectedFoldedPosition": 4,
+  "sampleIndex": 0
+}

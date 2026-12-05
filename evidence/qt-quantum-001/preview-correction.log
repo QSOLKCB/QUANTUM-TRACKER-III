@@ -1,0 +1,9 @@
+bun test v1.4.5 (a7733435c)
+
+tests/worklet.test.js:
+(pass) worklet reuses status, bounds outstanding reports and coalesces stalled UI [32.16ms]
+
+ 1 pass
+ 0 fail
+ 1153 expect() calls
+Ran 1 test across 1 file. [36.00ms]

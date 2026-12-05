@@ -1,3 +1,4 @@
+import {mountQuantumForge} from "./quantum-ui.js";
 import {validateEffects} from "./signal.js";
 import {mountSignalForge} from "./signal-ui.js";
 import {importIT,exportIT,MAX_IT_FILE} from "./it.js";
@@ -8,7 +9,8 @@ import {wav,MAX_FILE,MAX_RAW} from "./samples.js";
 const $=id=>document.getElementById(id);
 let project=demo(),pattern=0,row=0,channel=0,sample=0,octave=4,editing=false,dirty=false,busy=false,ctx=null,node=null,monitor=null,initializing=false,worker=null;
 const held=new Set();
-let rawLab=null,signalLab=null,analyser=null;
+let rawLab=null,signalLab=null,analyser=null,quantumLab=null;
+const audioPreview={sample:-1,position:0};
 function status(s){$("status").textContent=s;}
 function fail(e){status("Error: "+(e.message||e));}
 function send(m){if(node)node.port.postMessage(m);}
@@ -16,7 +18,7 @@ function mark(value=true){dirty=value;$("dirty").textContent=dirty?"Unsaved chan
 function ready(){return node&&ctx?.state==="running";}
 function bank(){panic();send({type:"bank",samples:project.samples.map(({name,rate,channels,pcm,root,fine,loop,instrument})=>({name,rate,channels,pcm,root,fine,loop,instrument}))});send({type:"configure",settings:{mixer:project.mixer,effects:project.effects}});}
 function clearHeld(){held.clear();renderKeys();}
-function panic(){send({type:"panic"});clearHeld();$("position").textContent="Stopped";}
+function panic(){audioPreview.sample=-1;send({type:"panic"});clearHeld();$("position").textContent="Stopped";}
 function replace(p){validate(p);if(p.effects)validateEffects(p.effects,ctx?.sampleRate??48000);project=p;pattern=row=channel=sample=0;setEdit(false);bank();sync();mark(false);}
 function safeReplace(p){if(dirty&&!confirm("Discard unsaved project changes?"))return false;replace(p);return true;}
 function options(el,values,selected){el.replaceChildren();for(let i=0;i<values.length;i++){const o=document.createElement("option");o.value=String(i);o.textContent=values[i];el.append(o);}el.value=String(selected);}
@@ -55,7 +57,7 @@ async function enable(){
    if(project.effects)validateEffects(project.effects,ctx.sampleRate);
    node=new AudioWorkletNode(ctx,"qt-tracker",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});monitor=ctx.createGain();monitor.gain.value=Number($("volume").value);analyser=ctx.createAnalyser();node.connect(analyser).connect(monitor).connect(ctx.destination);signalLab?.attach(analyser);
    const audioNode=node;
-   audioNode.port.onmessage=({data:m})=>{if(node!==audioNode)return;try{const a=$("audio-status");signalLab?.meters(m);a.dataset.frames=String(m.frames);a.dataset.limited=String(m.limited??0);a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped+" | limited "+(m.limited??0);$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";}finally{audioNode.port.postMessage({type:"status-ack",frames:m.frames});}};
+   audioNode.port.onmessage=({data:m})=>{if(node!==audioNode)return;try{const a=$("audio-status");signalLab?.meters(m);audioPreview.sample=m.previewSample??-1;audioPreview.position=m.previewPosition??0;a.dataset.frames=String(m.frames);a.dataset.limited=String(m.limited??0);a.dataset.audible=String(m.audible);a.dataset.voices=String(m.voices);a.dataset.playing=String(m.playing);a.textContent=ctx.sampleRate+" Hz | "+m.voices+" voices | peak "+m.peak.toFixed(3)+" | clips "+m.clipped+" | limited "+(m.limited??0);$("meter-fill").style.width=(m.peak*100)+"%";$("position").textContent=m.playing?"Playing order "+Math.floor(m.row/ROWS)+" / row "+(m.row%ROWS):"Stopped";}finally{audioNode.port.postMessage({type:"status-ack",frames:m.frames});}};
    node.onprocessorerror=()=>{panic();node.disconnect();node=null;monitor=null;const old=ctx;ctx=null;old?.close().catch(()=>{});$("enable").disabled=false;status("Audio processor failed. Enable audio to restart.");};
    ctx.onstatechange=()=>{if(ctx?.state!=="running"){panic();$("enable").disabled=false;}};
    bank();
@@ -121,12 +123,15 @@ $("export").onclick=()=>{
   worker.onerror=e=>{fail(new Error(e.message||"Render worker failed"));done();};worker.postMessage(project);
  }catch(e){worker?.terminate();worker=null;$("export").disabled=false;fail(e);}
 };
+quantumLab=mountQuantumForge({getProject:()=>project,getSample:()=>project.samples[sample],getSampleIndex:()=>sample,getAudioPreview:()=>audioPreview,
+ addSample:s=>{project=appendSample(project,s);sample=project.samples.length-1;bank();sync();mark();},
+ saveInstrument:s=>{const p=blank();p.title=s.name.slice(0,80);p.samples=[s];download(serialize(p),"application/json","instrument.qt.json");status("Portable instrument download requested; PCM and reproducibility receipt included.");},download,fail,status,focus:()=>$("grid").focus({preventScroll:true})});
 signalLab=mountSignalForge({getSample:()=>project.samples[sample],getProject:()=>project,
  replaceSample:s=>{const candidate={...project,samples:project.samples.map((old,i)=>i===sample?s:old)};validate(candidate);project=candidate;bank();sync();mark();},
  addSample:s=>{project=appendSample(project,{...s,original:s.pcm.slice()});sample=project.samples.length-1;bank();sync();mark();},
- configure:settings=>{const candidate={...project,...settings};validate(candidate);if(candidate.effects)validateEffects(candidate.effects,ctx?.sampleRate??48000);project=candidate;bank();mark();status("Mixer/effects applied; playback state reset.");},fail,status,focus:()=>$("grid").focus()});
+ configure:settings=>{const candidate={...project,...settings};validate(candidate);if(candidate.effects)validateEffects(candidate.effects,ctx?.sampleRate??48000);project=candidate;bank();mark();status("Mixer/effects applied; playback state reset.");},fail,status,focus:()=>$("grid").focus({preventScroll:true})});
 rawLab=mountRawForge({getSample:()=>project.samples[sample],
  validateCandidate:s=>validate({...project,samples:project.samples.map((old,i)=>i===sample?s:old)}),
  replaceSample:s=>{const candidate={...project,samples:project.samples.map((old,i)=>i===sample?s:old)};validate(candidate);project=candidate;bank();mark();},
- addSample:s=>{const candidate={...project,samples:[...project.samples,...(Array.isArray(s)?s:[s])]};validate(candidate);project=candidate;sample=project.samples.length-1;bank();sync();mark();},fail,status,focus:()=>$("grid").focus()});
+ addSample:s=>{const candidate={...project,samples:[...project.samples,...(Array.isArray(s)?s:[s])]};validate(candidate);project=candidate;sample=project.samples.length-1;bank();sync();mark();},fail,status,focus:()=>$("grid").focus({preventScroll:true})});
 sync();mark(false);
