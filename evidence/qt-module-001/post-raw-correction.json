@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "5c8138d104b8bbebd3a98188cef2567feeb292e6",
+  "baseline_tree": "59653d60a13ff115330f1ec30db717346f481aea",
+  "validated_source_commit": "c6fd63b9765d353861cc41e3f12db0df0490fa0a",
+  "validated_source_tree": "34dc5785431aec8ab373dcec3c5846aa42e85e9b",
+  "change": "Normal merge of predecessor provenance correction; documentation conflict resolved retaining both milestone evidence entries. No history rewrite.",
+  "bun": {
+    "pass": 69,
+    "fail": 0,
+    "assertions": 2981
+  },
+  "browser": "PASS all RAW and IT workflows",
+  "archive": "PASS unchanged",
+  "native": "IT parser/exporter source unchanged from bound native-observatory receipt; no new native equivalence claim"
+}

@@ -1,0 +1,84 @@
+bun test v1.4.5 (a7733435c)
+
+tests/keyjazz.test.js:
+(pass) physical key mapping spans exactly two octaves and bounds [0.29ms]
+(pass) raw interpretation, arbitrary text and bounds [0.52ms]
+(pass) project roundtrip preserves PCM and cells; reject malformed references [9.15ms]
+(pass) order sequence, rational row positions and stable channel ordering [0.25ms]
+(pass) live polyphony, note release and panic [0.86ms]
+(pass) live and offline use same engine; WAV header and samples [28.45ms]
+(pass) WAV PCM parsing and truncation [1.68ms]
+(pass) stereo PCM 8-bit, odd chunk padding, invalid align [0.14ms]
+(pass) sample bank bound and sample references [1.26ms]
+
+tests/module-engine.test.js:
+(pass) IT sample-mode OFF survives project serialization and differs explicitly from QT release [6.48ms]
+
+tests/worklet.test.js:
+(pass) worklet reuses status, bounds outstanding reports and coalesces stalled UI [6.05ms]
+
+tests/it.test.js:
+(pass) IT unsigned 8-bit 1 channel split-plane PCM [1.58ms]
+(pass) IT unsigned 8-bit 2 channel split-plane PCM [0.27ms]
+(pass) IT signed 8-bit 1 channel split-plane PCM [0.20ms]
+(pass) IT signed 8-bit 2 channel split-plane PCM [0.21ms]
+(pass) IT unsigned 16-bit 1 channel split-plane PCM [0.20ms]
+(pass) IT unsigned 16-bit 2 channel split-plane PCM [0.19ms]
+(pass) IT signed 16-bit 1 channel split-plane PCM [0.17ms]
+(pass) IT signed 16-bit 2 channel split-plane PCM [0.18ms]
+(pass) packed masks, field reuse, note-off and direct C5Speed pitch mapping [0.14ms]
+(pass) stable export, multiple patterns/orders, explicit empty 32-row patterns [0.29ms]
+(pass) forward and ping-pong half-open loop pointers survive [0.26ms]
+(pass) root transposition folds only representable C5Speed, fine tuning rejects rounding [0.18ms]
+(pass) QT release, long/unencodable titles and unknown musical extensions are never discarded [0.31ms]
+(pass) volume and effect field representation accepts only explicit redundant defaults [0.30ms]
+(pass) unsupported note semantics and implicit sample memory fail explicitly [0.31ms]
+(pass) packed malformed masks, duplicates, truncation, extra rows and channel overflow [0.43ms]
+(pass) header flags, modes, volume/pan, compressed and unsupported sample fields reject [0.34ms]
+(pass) all proper file prefixes are rejected without touching source bytes [1.73ms]
+(pass) overlapping regions, wild pointers, unknown extensions and resource counts fail [3.86ms]
+(pass) bad loops, bad order list and bank rejection preserve caller project [0.25ms]
+(pass) full-bank export succeeds at bounds and oversized aggregate rejects before output [37.44ms]
+(pass) independent Python fixture expectations and malformed fixture corpus [4.62ms]
+
+tests/raw-project.test.js:
+(pass) v1 migration preserves PCM, deterministic v2 roundtrip retains bytes and provenance [0.34ms]
+(pass) project rejects aggregate assets and invalid loop/tuning without changing input [113.24ms]
+(pass) forward loop halfopen endpoint, seam interpolation, large overshoot and noteoff [0.29ms]
+(pass) pingpong reflects at frame centers without repeated endpoints [0.15ms]
+
+tests/raw-forge.test.js:
+(pass) independent Python PCM/analysis/hash oracle: u8-le [0.57ms]
+(pass) independent Python PCM/analysis/hash oracle: u8-be [0.07ms]
+(pass) independent Python PCM/analysis/hash oracle: s8-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: s8-be [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u16-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u16-be [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: s16-le [0.04ms]
+(pass) independent Python PCM/analysis/hash oracle: s16-be [0.03ms]
+(pass) independent Python PCM/analysis/hash oracle: u24-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u24-be [0.10ms]
+(pass) independent Python PCM/analysis/hash oracle: s24-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: s24-be [0.06ms]
+(pass) independent Python PCM/analysis/hash oracle: u32-le [0.05ms]
+(pass) independent Python PCM/analysis/hash oracle: u32-be [0.06ms]
+(pass) independent Python PCM/analysis/hash oracle: s32-le [0.06ms]
+(pass) independent Python PCM/analysis/hash oracle: s32-be [0.03ms]
+(pass) independent Python PCM/analysis/hash oracle: f32-le [0.08ms]
+(pass) independent Python PCM/analysis/hash oracle: f32-be [0.06ms]
+(pass) unaligned offset, interleaved stereo, padding stride and incomplete tail have explicit semantics [0.06ms]
+(pass) RAW rejects invalid formats, empty and oversized inputs, offsets, strides and lengths before output [14.22ms]
+(pass) 24-bit sign extension is correct for every high byte and low boundary [3.07ms]
+(pass) byte transforms are immutable, invertible where specified and seeded [0.23ms]
+(pass) frame edits preserve interleaved channels and satisfy reverse/crop identities [0.25ms]
+(pass) gain, fades, normalization and DC removal have independently specified results [0.10ms]
+(pass) edit validation preserves input/history on every rejected proposal [2.26ms]
+(pass) undo/redo restores PCM and metadata, invalidates redo and obeys aggregate history capacity [0.22ms]
+(pass) spectrum matches an independent complex DFT and finite bounds [0.29ms]
+(pass) original RAW demonstrations are bounded, deterministic and portable source instruments [0.37ms]
+(pass) SHA-256 accepts maximum retained WAV source and rejects oversized inputs [3.00ms]
+
+ 66 pass
+ 0 fail
+ 2955 expect() calls
+Ran 66 tests across 6 files. [255.00ms]

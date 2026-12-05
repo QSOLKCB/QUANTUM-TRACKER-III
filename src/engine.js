@@ -41,7 +41,7 @@ export class Engine{
    if(this.plan&&this.pos>=this.plan.length)this.stop();
    if(this.plan){
     const es=this.plan.events;
-    while(this.event<es.length&&es[this.event].at===this.pos){const e=es[this.event++];if(e.note===-1)this.song.off(e.c);else this.song.on(e.c,this.bank[e.sample],e.note);}
+    while(this.event<es.length&&es[this.event].at===this.pos){const e=es[this.event++];if(e.note===-1){if(this.plan.playback!=="it-sample-v1")this.song.off(e.c);}else this.song.on(e.c,this.bank[e.sample],e.note);}
     if(this.row+1<this.plan.rowFrames.length&&this.pos===this.plan.rowFrames[this.row+1])this.row++;
     this.pos++;
    }

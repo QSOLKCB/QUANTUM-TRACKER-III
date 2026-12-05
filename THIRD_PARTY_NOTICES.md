@@ -13,3 +13,7 @@ For each admitted dependency record name, origin, exact version/commit, file/com
 ## RAW FORGE research admission
 
 The [reference catalog](research/REFERENCE-CATALOG.md) records exact identities and component restrictions for all supplied references. RAW conversion, editing, loops, analysis and Python fixtures are original implementations; demonstration bytes are newly authored text, integer patterns and deterministic noise. No research source, musical recording or external DSP code is incorporated. Schism/Psycle remain external GPL oracles. MPL/CC/mixed and ambiguous source licences are documented without blanket relicensing. Private SAW-1 laboratory assets are excluded.
+
+## MODULE HERITAGE
+
+The IT reader/writer and independently authored Python fixtures use public format layouts; no Schism/Impulse Tracker implementation is copied. Original IT fixtures contain generated tones and blank patterns under Apache-2.0. The verified GPL Schism executable remains external and unmodified; isolated temporary copies are used only by the optional local native-oracle script. No Schism WASM build or GPL browser payload is distributed.

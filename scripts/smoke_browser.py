@@ -154,11 +154,43 @@ def main():
                 assert "100 frames" in page.locator("#sample-info").inner_text()
                 page.locator("#selection-start").fill("0")
                 page.locator("#selection-end").fill("100")
+                # MODULE HERITAGE: original strict-subset fixture, actual UI import and export.
+                encoded_it = page.evaluate("""async () => {
+                    const {blank} = await import('./src/model.js');
+                    const {exportIT} = await import('./src/it.js');
+                    const p=blank();p.title='Browser IT';p.playback='it-sample-v1';
+                    p.samples=[{name:'IT sine',rate:22050,channels:1,pcm:Int16Array.from({length:22050},(_,i)=>Math.round(12000*Math.sin(2*Math.PI*220*i/22050)))}];
+                    p.patterns[0][0][0]=[60,0];p.patterns[0][4][0]=[-1,0];
+                    const bytes=new Uint8Array(exportIT(p).buffer);let text='';for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(text);
+                }""")
+                import base64
+                module = root / "original.it"
+                module.write_bytes(base64.b64decode(encoded_it))
+                page.locator("#it-file").set_input_files(str(module))
+                page.wait_for_function("document.querySelector('#title').value === 'Browser IT'")
+                assert page.locator("td[data-row='4'][data-channel='0']").inner_text() == "OFF .."
+                page.locator("#grid").focus()
+                page.keyboard.down("z")
+                page.wait_for_function("Number(document.querySelector('#audio-status').dataset.voices) === 1")
+                page.keyboard.up("z")
+                page.locator("#play").click()
+                page.wait_for_function("document.querySelector('#audio-status').dataset.playing === 'true'")
+                page.locator("#panic").click()
+                with page.expect_download() as d:
+                    page.locator("#it-export").click()
+                exported_it = root / "roundtrip.it"
+                d.value.save_as(exported_it)
+                assert exported_it.read_bytes() == module.read_bytes()
+                bad_it = root / "malformed.it"
+                bad_it.write_bytes(module.read_bytes()[:-1])
+                page.locator("#it-file").set_input_files(str(bad_it))
+                page.wait_for_function("document.querySelector('#status').textContent.startsWith('Error:')")
+                assert page.locator("#title").input_value() == "Browser IT"
                 if os.environ.get("QT_SCREENSHOT"):
                     page.screenshot(path=os.environ["QT_SCREENSHOT"], full_page=True)
                 assert not errors, errors
                 print("Chromium", browser.version, "PCM SHA-256", hashlib.sha256(output.read_bytes()).hexdigest())
-                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance")
+                print("PASS: subpath, actual worklet output, polyphonic audition/release, step edit, panic, raw/WAV import, failed import preservation, project roundtrip, WAV, raw reinterpret/loop/tune/crop/undo/redo/failed-edit/provenance, IT import/audition/play/export/rejection")
                 browser.close()
         finally:
             server.shutdown()

@@ -1,3 +1,4 @@
+import {importIT,exportIT,MAX_IT_FILE} from "./it.js";
 import {rawPCM} from "./raw-forge.js";
 import {mountRawForge} from "./raw-ui.js";
 import {blank,demo,validate,appendSample,emptyPattern,compile,serialize,deserialize,noteName,keyNote,KEYS,ROWS,CHANNELS,MAX_PATTERNS,MAX_PROJECT} from "./model.js";
@@ -61,6 +62,11 @@ async function enable(){
  }catch(e){const old=ctx;ctx=null;node=null;monitor=null;if(old)await old.close().catch(()=>{});fail(e);}
  finally{initializing=false;$("enable").disabled=!!ready();}
 }
+$("it-open").onclick=()=>{if(!busy)$("it-file").click();};
+$("it-file").onchange=async e=>{const input=e.target,file=input.files[0];input.value="";if(!file||busy)return;busy=true;
+ try{if(file.size>MAX_IT_FILE||file.size<192)throw Error("IT file exceeds supported bounds");const {project:p,report}=importIT(await file.arrayBuffer());if(safeReplace(p)){status("IT opened. "+report.warnings.join(" "));$("module-report").textContent=report.preserved+". "+report.warnings.join(" ");}}
+ catch(error){fail(error);}finally{busy=false;}};
+$("it-export").onclick=()=>{try{const {buffer,report}=exportIT(project);download(buffer,"application/octet-stream","song.it");status("IT download requested. Keep .qt.json to preserve source bytes, edit history and receipts. "+report.warnings.join(" "));}catch(error){fail(error);}};
 $("enable").onclick=enable;
 $("volume").oninput=()=>{if(monitor)monitor.gain.setTargetAtTime(Number($("volume").value),ctx.currentTime,.01);};
 $("play").onclick=()=>{if(!ready())return status("Enable audio first.");try{send({type:"start",plan:compile(project,ctx.sampleRate)});status("Playing a snapshot of the current arrangement.");}catch(e){fail(e);}};

@@ -1,6 +1,6 @@
 # Roadmap — The Art of Computation
 
-Status: foundation merged; v0.1.0 KEYJAZZ is merged; v0.2.0 RAW FORGE is the current review candidate. Subsequent milestones remain unaccepted until their own gates pass. Each milestone requires a separate reviewable implementation and evidence PR where appropriate; versions are targets, not published releases.
+Status: foundation merged; v0.1.0 KEYJAZZ is merged; v0.2.0 RAW FORGE and dependent v0.3.0 MODULE HERITAGE are stacked review candidates. Subsequent milestones remain unaccepted until their own gates pass. Each milestone requires a separate reviewable implementation and evidence PR where appropriate; versions are targets, not published releases.
 
 | Target | Mission | Acceptance deliverable |
 | --- | --- | --- |

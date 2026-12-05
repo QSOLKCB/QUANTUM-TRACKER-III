@@ -10,7 +10,7 @@ Classic tracker composition meets Keyjazz, arbitrary binary sample interpretatio
 
 ## Status
 
-**v0.2.0 candidate — RAW FORGE.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. The sample laboratory adds explicit PCM reinterpretation, immutable-source edits, tuning, loops, undo/redo, analysis and original procedural RAW instruments. Synthesis, module interoperability and quantum instruments remain later milestones. No public release or deployed demo is claimed.
+**v0.3.0 candidate — MODULE HERITAGE.** The original browser tracker supports WAV/raw PCM import, waveform preview, two-octave polyphonic keyboard audition, four-channel pattern editing, pattern orders, playback, portable projects and WAV export. The sample laboratory adds explicit PCM reinterpretation, immutable-source edits, tuning, loops, undo/redo, analysis and original procedural RAW instruments. A strict native IT sample-mode subset now supports bounded import/export and independent Schism validation. Synthesis and quantum instruments remain later milestones. No public release or deployed demo is claimed.
 
 ## Run locally
 
@@ -41,6 +41,8 @@ Native VST binaries cannot run directly in the browser. A local, opt-in native V
 
 ## Documentation
 
+- [IT compatibility matrix](docs/IT-COMPATIBILITY.md)
+- [MODULE HERITAGE](docs/MODULE-HERITAGE.md)
 - [RAW FORGE workflow and conversion contract](docs/RAW-FORGE.md)
 - [Research reference catalog](research/REFERENCE-CATALOG.md)
 - [Agent instructions](AGENTS.md)

@@ -1,0 +1,46 @@
+{
+  "mission": "QT-MODULE-001",
+  "baseline_commit": "ce04e68f39132d86da699fa2b1f916ea31f7a9f6",
+  "baseline_tree": "cde6edd9ef11105568da2aa26ee3ba0f4f806146",
+  "candidate_identity": "Post-commit PR report/external receipt",
+  "implementation": "Original strict IT 4-channel/32-row sample subset; no truncation; import/export UI; persisted it-sample-v1 OFF behavior",
+  "tests": {
+    "bun": {
+      "passed": 66,
+      "failed": 0,
+      "assertions": 2955
+    },
+    "browser": "PASS: actual IT sample audition/song playback/export and malformed rejection, all previous gates",
+    "native": {
+      "original_fixtures": 7,
+      "renders": 14,
+      "independent_semantic_roundtrips": 7,
+      "native_original_export_identical_wav_pairs": 7,
+      "qt_native_pcm_equivalence": false
+    }
+  },
+  "archive_tree": "612a9a671c36ec7e04a6e5149741ad53bc405e68",
+  "licence": "Original Apache-2.0 parser/writer and fixtures; GPL Schism external oracle only",
+  "limitations": [
+    "Exactly four channels and 32 rows; incompatible valid modules reject",
+    "Instrument mode, compression, effects and nondefault gain/pan rejected",
+    "IT note-off preserved as no-op in sample mode; ordinary QT release cannot export",
+    "QT/native audio equivalence not claimed",
+    "Schism WASM blocked by unavailable emcc; source feasibility only",
+    "No physical listening or latency measurement"
+  ],
+  "owner_checklist": [
+    "Open tests/fixtures/it/mono-mask-reuse.it",
+    "Audition selected sample, inspect OFF row, play song",
+    "Edit a pitched note, export IT and reopen it",
+    "Keep QT project for provenance",
+    "Confirm unsupported-tempo-effect.it rejects without replacing song"
+  ],
+  "artifacts": {
+    "unit.log": "d41d9749b17c557eea4031a39a300262c47bd370dc898953efb4f4f009679c3b",
+    "workbench.png": "63dbc15b81cfc1af9c74b8ef1ebdfa2bed4d3837ee16af6d170beaaf293bf9b0",
+    "browser.log": "1bac82006c364434d09688e4b69e13b57053fbc8564005e7e5a54ffd43f9cc44",
+    "negative-results.json": "1db94e5978723660c413d639be239365b08d8de1900754acad1241e14ae373f4",
+    "native-observatory.json": "f87ea6ce1b405c2254857d00793c00293e5a9946b03c0416c27a69579d8f4d62"
+  }
+}
